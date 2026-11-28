@@ -10,8 +10,8 @@ build:
 up:
 	docker-compose up -d
 # webpackを更新したらこれだけでいい
-re:
-	docker-compose restart
+restart:
+	docker-compose restart web
 # 停止
 stop:
 	docker-compose stop
@@ -52,11 +52,9 @@ md:
 	docker-compose exec web rails db:migrate:down VERSION=20220309035728
 ms:
 	docker-compose exec web rails db:migrate:status
+# 開発環境
 seed:
-	docker-compose exec -e RAILS_ENV=development -e DISABLE_DATABASE_ENVIRONMENT_CHECK=1 web rails db:seed:replant
-# 本番環境
-seed_pro:
-	docker compose run --rm --env-file .env.production -e RAILS_ENV=production web bundle exec rails db:seed
+	docker-compose exec -e RAILS_ENV=development web rails db:seed:replant
 
 # Rubocop
 rub:
@@ -83,7 +81,7 @@ rspech:
 # プッシュ
 p:
 	git add .
-	git commit -m "ゲストユーザー定義の一元化とユーザー削除のdelete_all化・アバター自動振り分けを実装"
+	git commit -m "ユーザー登録時のメールアドレス重複チェックSQLの二重発行を解消 & ユーザー詳細ページの投稿一覧でアバター画像を非表示にするオプションを追加"
 	git push origin map
 # ▶︎GitHub上で手動操作 Pullrequ & マージ
 me:
