@@ -21,7 +21,7 @@
         </div>
       </div>
 
-      <%# 画像 遅延読み込み posts_helper %>
+      <%# 画像 遅延読み込み posts(H) %>
       <%= image_tag streetview_image_ulr(post), alt: post.address, loading: "lazy" %>
 
       <%# 文章 %>
@@ -30,8 +30,10 @@
   </main>
 
   <footer class="card-footer p-1 bg-white">
-      <%# 画像 %>
-    <div><%= link_to gravatar_for(post.user, size: 30), post.user, data: { turbo_frame: "_top" } %></div>
+    <%# 画像 (users/show)のみ非表示 %>
+    <% if local_assigns.fetch(:show_avatar, true) %>
+      <div><%= link_to gravatar_for(post.user, size: 30), post.user, data: { turbo_frame: "_top" } %></div>
+    <% end %>
     <%# 3分前 %>
     <div class="timestamp ms-auto">
       <%= time_ago_in_words(post.created_at) %>前

@@ -1,8 +1,8 @@
 <%# (users/index.turbo_stream, users/show_follow.turbo_stream, users/show.turbo_stream, users/show_reviews.turbo_stream) %>
 
-<%# ul (list_id) の末尾に、新しい li (items) を追加 %>
+<%# ul (list_id) の末尾に、新しい li (items) を追加 / (users/show)のみアバター非表示 %>
 <%= turbo_stream.append list_id do %>
-  <%= render items %>
+  <%= render items, local_assigns.fetch(:item_locals, {}) %>
 <% end %>
 
 <%# ボタンエリアを、次のページのボタンで置換 %>

@@ -10,7 +10,8 @@ class User < ApplicationRecord
   geocoded_by :address # 緯度経度を算出
 
   # --- 2. コールバック ---------------
-  before_save { email.downcase! } # 6
+  # 保存時・検索時 に自動で小文字化・前後空白除去 Rails 7.1〜
+  normalizes :email, with: ->(email) { email.strip.downcase }
 
   # 住所変更時に緯度経度も変更 addressが変更されたときのみ かつ他のバリデーションに失敗していない場合のみ
   after_validation :geocode, if: ->(obj) { obj.address.present? && obj.address_changed? && obj.errors.blank? }
@@ -47,8 +48,7 @@ class User < ApplicationRecord
   validates :name, presence: true, length: { maximum: 50 }
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z\d-]+)*\.[a-z]+\z/i
   validates :email, presence: true, length: { maximum: 255 },
-                    format: { with: VALID_EMAIL_REGEX },
-                    uniqueness: { case_sensitive: false }
+                    format: { with: VALID_EMAIL_REGEX }
   # 10 入力必須はユーザー登録時のみにする
   validates :password, presence: true, on: :create, allow_nil: true
 
