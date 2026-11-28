@@ -18,8 +18,7 @@
     <%# SQL対策 %>
     <% if @posts.present? %>
       <div id="user_posts_list" class="posts">
-        <%# (posts/post) %>
-        <%= render @posts %>
+        <%= render partial: 'posts/post', collection: @posts, locals: { show_avatar: false } %>
       </div>
 
       <%# ボタンエリア pagination %>
