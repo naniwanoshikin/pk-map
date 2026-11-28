@@ -51,7 +51,7 @@ class UsersController < ApplicationController
     render 'show_follow'
   end
 
-  # ユーザー削除 管理者のみ
+  # ユーザー削除 管理者 && indexからのみ
   def destroy
     User.find(params.expect(:id)).destroy
     redirect_to users_url, alert: 'ユーザーが削除されました', status: :see_other

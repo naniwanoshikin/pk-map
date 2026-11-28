@@ -16,9 +16,9 @@ Rails.application.routes.draw do
     # テスト用で名前付きルート名のみ変更 9
     post '/users/sign_in', to: 'users/sessions#create', as: 'login'
     # ゲストログイン home(V) to Sesssions(C)
-    post '/users/guest1', to: 'users/sessions#guest_in1'
-    post '/users/guest2', to: 'users/sessions#guest_in2'
-    post '/users/guest3', to: 'users/sessions#guest_in3'
+    post '/users/guest0', to: 'users/sessions#guest0_in'
+    post '/users/guest1', to: 'users/sessions#guest1_in'
+    post '/users/guest2', to: 'users/sessions#guest2_in'
   end
 
   resources :users, only: [:index, :show, :destroy] do

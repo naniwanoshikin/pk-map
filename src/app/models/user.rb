@@ -21,13 +21,9 @@ class User < ApplicationRecord
   has_many :reviews, dependent: :destroy
   has_many :review_posts, -> { distinct }, through: :reviews, source: :post
 
-  # 高評価 / 低評価
-  has_many :goods, dependent: :destroy
-  has_many :bads, dependent: :destroy
-  # userが高評価 / 低評価したレビュー
-  # has_many :good_reviews, through: :goods, source: :review
-  # has_many :bad_reviews, through: :bads, source: :review
-
+  # 高評価 / 低評価 SQL対策
+  has_many :goods, dependent: :delete_all
+  has_many :bads, dependent: :delete_all
   # フォローする
   has_many :active_relationships, class_name: 'Relationship', foreign_key: 'follower_id',
                                   dependent: :destroy, inverse_of: :follower
@@ -37,11 +33,11 @@ class User < ApplicationRecord
                                    dependent: :destroy, inverse_of: :followed
   has_many :followers, through: :passive_relationships, source: :follower
 
-  # 自分からの通知 / 相手からの通知
+  # 自分からの通知 / 相手からの通知 SQL対策
   has_many :active_notifications, class_name: 'Notification', foreign_key: 'visitor_id',
-                                  dependent: :destroy, inverse_of: :visitor
+                                  dependent: :delete_all, inverse_of: :visitor
   has_many :passive_notifications, class_name: 'Notification', foreign_key: 'visited_id',
-                                   dependent: :destroy, inverse_of: :visited
+                                   dependent: :delete_all, inverse_of: :visited
 
   # --- 4. 属性・バリデーション ---------------
   # 10 ユーザ編集用 現在のパスワード
@@ -59,29 +55,29 @@ class User < ApplicationRecord
   # --- 5. クラスメソッド（ゲストログイン）  ---------------
   class << self
     # Sessions(C)
-    def guest1
-      find_or_create_by!(email: 'example@railstutorial.org') do |user|
+    def guest0
+      find_or_create_by!(email: 'example-0@traceur.org') do |user|
         # なければ下記の値になる
-        user.name = 'ジェイポ'
-        user.password = 'foobar'
-        user.address = '梅田'
+        user.name = 'Jason Pole'
+        user.password = 'parkour' # password_confirmationが未入力なら一致をスキップする動きになる
+        user.address = '大阪城公園'
         user.admin = true
       end
     end
 
-    def guest2
-      find_or_create_by!(email: 'example-1@railstutorial.org') do |user|
-        user.name = 'ドームトマト'
-        user.password = 'foobar'
-        user.address = '後楽園ホール'
+    def guest1
+      find_or_create_by!(email: 'example-1@traceur.org') do |user|
+        user.name = 'ドム🍅'
+        user.password = 'parkour'
+        user.address = '上汐町公園'
       end
     end
 
-    def guest3
-      find_or_create_by!(email: 'example-4@railstutorial.org') do |user|
-        user.name = 'アロヤーン'
-        user.password = 'password'
-        user.address = '東淀川'
+    def guest2
+      find_or_create_by!(email: 'example-2@traceur.org') do |user|
+        user.name = 'ティム'
+        user.password = 'parkour'
+        user.address = 'アルカイックホール'
       end
     end
   end
