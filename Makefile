@@ -53,7 +53,7 @@ md:
 ms:
 	docker-compose exec web rails db:migrate:status
 seed:
-	docker-compose exec -e RAILS_ENV=development web rails db:seed:replant
+	docker-compose exec -e RAILS_ENV=development -e DISABLE_DATABASE_ENVIRONMENT_CHECK=1 web rails db:seed:replant
 # 本番環境
 seed_pro:
 	docker compose run --rm --env-file .env.production -e RAILS_ENV=production web bundle exec rails db:seed
@@ -83,7 +83,7 @@ rspech:
 # プッシュ
 p:
 	git add .
-	git commit -m "Relationships(C)_create/destroyのクエリ最適化と堅牢化"
+	git commit -m "ゲストユーザー定義の一元化とユーザー削除のdelete_all化・アバター自動振り分けを実装"
 	git push origin map
 # ▶︎GitHub上で手動操作 Pullrequ & マージ
 me:

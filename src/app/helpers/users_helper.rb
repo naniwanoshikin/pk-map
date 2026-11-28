@@ -1,10 +1,14 @@
 # frozen_string_literal: true
 
 module UsersHelper
-  # プロフ画像 (users/show, reviews_review, posts)
+  # 5種類の自動生成イラスト一覧
+  GRAVATAR_DEFAULTS = %w[identicon monsterid wavatar retro robohash].freeze
+
+  # プロフ画像
   def gravatar_for(user, size: 80)
     gravatar_id = Digest::MD5.hexdigest(user.email.downcase)
-    gravatar_url = "https://secure.gravatar.com/avatar/#{gravatar_id}?s=#{size}"
-    image_tag(gravatar_url, alt: user.name, class: 'gravatar')
+    default_type = GRAVATAR_DEFAULTS[user.id.to_i % GRAVATAR_DEFAULTS.size]
+    gravatar_url = "https://secure.gravatar.com/avatar/#{gravatar_id}?s=#{size}&d=#{default_type}"
+    image_tag(gravatar_url, alt: user.name, class: 'gravatar rounded-circle')
   end
 end

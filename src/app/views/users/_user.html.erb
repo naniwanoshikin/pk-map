@@ -1,13 +1,18 @@
-<%# 個々のユーザー (users/index), (users/show_follow), (reviews/good_users) %>
+<%# 個々のユーザー (users/index), フォロー一覧(users/show_follow), (reviews/good_users) %>
 <li class="d-flex align-items-center justify-content-between py-2 border-bottom">
   <%= link_to gravatar_for(user, size: 50), user %>
   <div class="flex-grow-1 min-width-0">
     <div>
       <%= link_to user.name, user, class: "text-decoration-none fw-bold" %>
 
-      <% if current_user&.admin? && !current_user?(user) %>
+      <%# ユーザー一覧のみ表示 %>
+      <% if current_user&.admin? && !current_user?(user) && controller_name == 'users' && action_name == 'index' %>
         <span class="text-muted mx-1">|</span>
-        <%= link_to "delete", user, data: { turbo_method: :delete, turbo_confirm: "ユーザーを削除しますか？" } %>
+        <%= button_to 'delete', user,
+                  method: :delete,
+                  form: { class: "d-inline", data: { turbo: false } },
+                  onclick: "return confirm('ユーザーを削除しますか？')",
+                  class: "btn btn-link p-0 align-baseline text-decoration-none" %>
       <% end %>
     </div>
 

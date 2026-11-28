@@ -19,17 +19,17 @@ module Users
     #   super
     # end
 
-    # ゲストログイン routes
-    def guest_in1
-      guest_sign_in(User.guest1, '管理者ユーザー') # User(M)
+    # ゲストログイン routes User(M)
+    def guest0_in
+      guest_sign_in(User.guest0, 'ジェイポです')
     end
 
-    def guest_in2
-      guest_sign_in(User.guest2, 'ゲストユーザーとしてログインしました。')
+    def guest1_in
+      guest_sign_in(User.guest1, 'ゲストユーザーとしてログインしました。')
     end
 
-    def guest_in3
-      guest_sign_in(User.guest3, 'ユーザー3')
+    def guest2_in
+      guest_sign_in(User.guest2, 'Tim champion')
     end
 
     protected

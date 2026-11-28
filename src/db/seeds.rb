@@ -1,137 +1,117 @@
 # frozen_string_literal: true
 
 # 管理ユーザー
-user1 = User.find_or_create_by!(email: 'example@railstutorial.org') do |user|
-  user.name                  = 'Jason Pole'
-  user.password              = 'foobar' # spec
-  user.password_confirmation = 'foobar'
-  user.admin                 = true
-  user.address               = '大阪城公園'
-end
+user0 = User.guest0
+# ゲスト
+user1 = User.guest1
+# 一般ユーザー
+user2 = User.guest2
 
-# ゲストユーザー
-user2 = User.find_or_create_by!(email: 'example-1@railstutorial.org') do |user|
-  user.name                  = 'ゲストトレーサー'
-  user.password              = 'foobar'
-  user.password_confirmation = 'foobar'
-  user.address               = '上汐町公園'
-end
-
-# 一般ユーザー n=0
-28.times do |n|
-  email = "example-#{n + 2}@railstutorial.org"
+# 一般ユーザー n=0..27 -> example-3 ~ 30
+extra_users = 28.times.map do |n|
+  email = "example-#{n + 3}@traceur.org"
 
   User.find_or_create_by!(email: email) do |user|
     user.name                  = Faker::Name.name
-    user.password              = 'password'
-    user.password_confirmation = 'password'
+    user.password              = 'parkour'
     user.address               = Faker::Address.city
     # https://github.com/faker-ruby/faker
   end
 end
 
-users = User.all
-user3 = users[2]
-user4 = users[3]
-user5 = users[4]
-user6 = users[5]
-user7 = users[6]
-user8 = users[7]
-user9 = users[8]
+user3, user4, user5, user6, user7, user8, user9 = extra_users.first(7)
+# 全ユーザー
+users = [user0, user1, user2] + extra_users
 
 # -----------------------------------------------
-# followersがuserをフォロー
-[
-  [users[2..14].sample(10), user1], # (3~15) 10人
-  [users[3..9].sample(5), user2]
-].shuffle.each do |followers, user|
-  followers.shuffle.each do |follower|
-    # フォロー + 通知
-    follower.follow(user)
-    follower.notify_to_follow!(user)
-  end
-end
+follow_pairs = [
+  # active_users が user をフォロー
+  *users[1..18].sample(12).product([user0]), # user2~19 から12人
+  *users[2..13].sample(9).product([user1]), # user3~14 から9人
+  *users[3..12].sample(8).product([user2]), # user4~13 から8人
 
-# userがfollowingをフォロー
-[
-  [user1, users[1..15]], # (2~16) 15人
-  [user2, users[2..7] + [users[0]]]
-].shuffle.each do |user, following|
-  following.each do |followed|
-    user.follow(followed)
-    user.notify_to_follow!(followed)
-  end
+  # user が passive_users をフォロー
+  *[user0].product(users[1..15]), # (2~16) 15人
+  *[user1].product(users[2..7]),
+  *[user2].product([users[3]] + users[6..7])
+]
+
+# ランダムな順番で実行（uniq: ペアの重複を防止）
+follow_pairs.uniq.shuffle.each do |active_user, passive_user|
+  # フォロー, 通知
+  active_user.follow(passive_user)
+  active_user.notify_to_follow!(passive_user)
 end
 
 # -----------------------------------------------
 # 投稿
 [
-  [user4, '普通', '真田山公園', 'いろんな遊具がある。子供が多い。', [
-    [user1, 4, '行きたくなる', []]
+  [user1, '普通', '真田山公園', 'いろんな遊具がある。子供が多い。', [
+    [user0, 4, '行きたくなる', []]
   ]],
-  [user4, '普通', '天王寺公園', 'アクセスしやすい', [
-    [user1, 3, 'アクセスがしやすい', []]
+  [user3, '普通', '天王寺公園', 'アクセスしやすい', [
+    [user0, 3, 'アクセスがしやすい', []]
   ]],
-  [user4, '普通', '石が辻公園', 'グライダーで木の枝に止まりたい', [
-    [user4, 3, '自重トレもよさげ', [user4]]
+  [user3, '普通', '石が辻公園', 'グライダーで木の枝に止まりたい', [
+    [user3, 3, '自重トレもよさげ', [user4]]
   ]],
-  [user5, '悪い', '長居公園', 'かなり走れる', [
-    [user1, 1, 'スロープ硬いよ..', []],
-    [user8, 3, 'まぁまぁな鉄棒', []],
-    [user7, 3, 'ランニングしている人で行き交っている', []]
+  [user1, '悪い', '長居公園', 'かなり走れる', [
+    [user0, 1, 'スロープ硬いよ..', []],
+    [user7, 3, 'まぁまぁな鉄棒', []],
+    [user6, 3, 'ランニングしている人で行き交っている', []]
   ]],
-  [user4, '普通', 'パワーアーツ', 'ピンク色の床', [
-    [user3, 3, '去年ようやく2F行ったよ', []]
+  [user3, '普通', 'パワーアーツ', 'ピンク色の床', [
+    [user2, 3, '去年ようやく2F行ったよ', []]
   ]],
-  [user5, '普通', '浪速公園', '壁が多くて良い', [
-    [user6, 2, 'そんなにだった', []],
-    [user7, 3, '新しいスポットになる予感', []]
+  [user4, '普通', '浪速公園', '壁が多くて良い', [
+    [user1, 2, 'そんなにだった', []],
+    [user6, 3, '新しいスポットになる予感', []]
   ]],
-  [user3, '普通', '上汐町公園', 'グライダーがきつい', [
-    [user1, 3, 'キャット難しいよな', [user5]]
+  [user2, '普通', '上汐町公園', 'グライダーがきつい', [
+    [user0, 3, 'キャット難しいよな', [user4]]
   ]],
-  [user2, '良い', '犬山城', '犬山といえば紅葉', [
-    [user3, 3, 'いいなぁ愛知行きたくてしょうがない！', [user6]]
+  [user1, '普通', '大阪城公園', '坂道を登った先にある', [
+    [user0, 4, 'またチクタクしたい', []]
   ]],
-  [user5, '普通', '大阪城公園', '坂道を登った先にある', [
-    [user1, 4, '歴史を感じる', []]
-  ]],
-  [user4, '普通', '桃谷公園', '斜めのレールがある', [
-    [user3, 4, '秋には紅葉で映える', []]
+  [user1, '普通', '桃谷公園', '斜めのレールがある', [
+    [user7, 4, '秋には紅葉で映える', []]
   ]],
   [user1, '良い', '真田山公園', '低空グライダー12歩がある', [
-    [user3, 1, 'えぐい', [user1]]
+    [user2, 1, 'えぐい', [user0]]
   ]],
-  [user7, '普通', '杭全神社', '北にも公園がある', [
-    [user1, 3, '鉄棒はないぞ', [user5]]
+  [user2, '普通', '杭全神社', '北にも公園がある', [
+    [user0, 3, '鉄棒はないぞ', [user4]]
   ]],
-  [user6, '悪い', '服部緑地', 'ふらっと行ってみた', [
-    [user1, 3, '遠い', []]
+  [user2, '悪い', '服部緑地', 'ふらっと行ってみた', [
+    [user7, 3, '遠い', []]
   ]],
-  [user5, '普通', '久宝寺緑地', '鉄棒2つもあるよ', [
-    [user1, 3, '砂場もある', []],
+  [user2, '普通', '久宝寺緑地', '鉄棒2つもあるよ', [
+    [user7, 3, '砂場もある', []],
     [user3, 4, '鉄棒が1mくらいの高さでちょうどいい', []],
     [user9, 3, 'わいも', []]
   ]],
-  [user3, '普通', 'クラフトパーク', '高い壁がある', [
-    [user1, 4, 'トリックしたい', [user2]]
+  [user2, '普通', 'クラフトパーク', '高い壁がある', [
+    [user0, 4, 'トリックしたい', [user2]]
   ]],
   [user2, '普通', '鶴見緑地', '各国の土地がある', [
-    [user3, 1, '歩くのがしんどすぎる..', []],
-    [user1, 1, '夕方になると中の門が閉まるので要注意..', []]
+    [user5, 1, '歩くのがしんどすぎる..', []],
+    [user3, 1, '夕方になると中の門が閉まるので要注意..', []]
   ]],
   [user3, '良い', 'パルクール・アクロバット施設 PK Guild 鶴見店', '安全なマットがあるよ', [
-    [user1, 4, '久しぶりにダブルゲイナーしたい!!', []],
-    [user3, 5, 'スクートトリプルがんばるぞ', []]
+    [user0, 4, '久しぶりにダブルゲイナーしたい!!', []],
+    [user3, 5, 'スクートトリプルやるわ', []]
   ]],
   [user6, '普通', '小牧山城', '城周囲で動ける', [
     [user7, 5, '段差が多い', []],
     [user1, 4, '景色もいい', [user5]]
   ]],
-  [user6, '良い', '明治村', '自然がいい', [
-    [user3, 3, 'ここまでくるのに大変だった', []]
+  [user1, '良い', '明治村', '自然がいい', [
+    [user4, 3, 'ここまでくるのに大変だった', []]
   ]],
-  [user1, '普通', '鶴舞公園', 'ポール使えそう', [
+  [user1, '良い', '犬山城', '犬山といえば紅葉', [
+    [user2, 3, 'いいなぁ愛知行きたくてしょうがない！', [user5]]
+  ]],
+  [user0, '普通', '鶴舞公園', 'ポール使えそう', [
     [user5, 3, '火山ラーメン行きたい', [user3]],
     [user6, 2, '無断駐輪はダメ絶対', []]
   ]],
@@ -139,32 +119,32 @@ end
     [user4, 5, 'オシャレで可愛いcafeだよ', []],
     [user3, 5, 'また行きたい', []]
   ]],
-  [user3, '良い', '各務原市民公園', '噴水がある', [
-    [user1, 5, 'モンキーで段差超えられないよぉ', []]
+  [user1, '良い', '各務原市民公園', '噴水がある', [
+    [user0, 5, 'モンキーで段差超えられないよぉ', []]
   ]],
-  [user6, '良い', '岐阜公園', '滝や橋がある', [
+  [user1, '良い', '岐阜公園', '滝や橋がある', [
     [user4, 4, '柵ができたらしい', []],
     [user3, 3, 'ここは山の麓', [user1, user2]]
   ]],
   [user1, '普通', '矢場町', 'スロープ最高', [
     [user4, 5, 'レールフロー教えて下さい', []]
   ]],
-  [user3, '普通', 'エディオン久屋広場', '大きいパイプ', [
-    [user7, 1, '歩くのしんどい...', [user4]],
+  [user1, '普通', 'エディオン久屋広場', '大きいパイプ', [
+    [user8, 1, '歩くのしんどい...', [user3]],
     [user5, 4, '壁が噛みやすい', []],
     [user4, 5, 'レールしたい', [user2, user3, user1]]
   ]],
-  [user2, '良い', '学びの森', '良い芝生だった', [
+  [user1, '良い', '学びの森', '良い芝生だった', [
     [user4, 3, 'まぁまぁな壁', []],
-    [user3, 4, 'トリッキングバトルできる', [user1, user5, user6, user8]],
+    [user3, 4, 'トリッキングバトルできる', [user0, user5, user6, user8]],
     [user7, 4, 'とてもやりやすい^_^', []]
   ]],
-  [user3, '良い', 'MAXATTACK 岐阜', 'アパレルショップ', [
+  [user1, '良い', 'MAXATTACK 岐阜', 'アパレルショップ', [
     [user5, 5, '1Fがおしゃれ', [user1, user4, user6]],
     [user3, 5, '手作りだって^_^', [user7]],
-    [user1, 4, 'いいフローがしたい', [user3, user8]]
+    [user0, 4, 'いいフローがしたい', [user3, user8]]
   ]],
-  [user1, '普通', '久屋大通公園', 'ロサンゼルス広場があったんだ', [
+  [user0, '普通', '久屋大通公園', 'ロサンゼルス広場があったんだ', [
     [user5, 4, '枝もないんだよね...', [user3]],
     [user3, 4, 'スロープもうないんだな...', [user2, user5]],
     [user7, 5, '改装されて綺麗になったよね', [user7]]
@@ -191,3 +171,6 @@ end
     end
   end
 end
+
+# rubocop:disable-next Rails/Output
+puts "シードデータ投入完了（ユーザー: #{User.count}件, 投稿: #{Post.count}件, レビュー: #{Review.count}件）"
