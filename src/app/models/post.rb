@@ -26,7 +26,7 @@ class Post < ApplicationRecord
     # 存在チェック
     return 0.0 if reviews.empty?
 
-    # N+1問題対策 float 小数点1桁
+    # SQL対策 float 小数点1桁
     (reviews.sum(&:score).to_f / reviews.size).round(1)
   end
 
@@ -41,10 +41,21 @@ class Post < ApplicationRecord
     # DBに保存されている値が nil や 0 の場合
     return '取得エラー' if invalid_coordinates?
 
-    # 本来はDBに保存して使い回すべき（現状維持のためのHTTP処理）
-    fetch_munic_from_google_api
+    # 「post_munic_投稿ID_更新日時」という名前の付箋メモ（キャッシュ）
+    cache_key = "post_munic_#{id}_#{updated_at.to_i}"
+    # 1. すでに付箋メモがあれば、それをそのまま返す
+    cached_munic = Rails.cache.read(cache_key)
+    return cached_munic if cached_munic.present?
 
-  # 例外処理
+    # 2. メモがなければGoogleに聞く （Google API通信）を実行
+    # 本来はDBに保存して使い回すべき（現状維持のためのHTTP処理）
+    result = fetch_munic_from_google_api
+
+    # 3. エラー文字でなければ（＝正しい住所が取れたら）、30日間付箋メモに保存する
+    error_messages = %w[API接続エラー 住所を特定できません 住所取得エラー].freeze
+    Rails.cache.write(cache_key, result, expires_in: 30.days) unless error_messages.include?(result)
+
+    result
   rescue StandardError => e
     logger.error "Geocoding Error: #{e.message}"
     '住所取得エラー'

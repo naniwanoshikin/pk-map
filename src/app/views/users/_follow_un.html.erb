@@ -1,4 +1,7 @@
 <%# [フォロー中] ボタン relationship: (_follow_form) %>
 <%= form_with(model: relationship, method: :delete) do |f| %>
-  <%= f.submit "フォロー中", class: "btn btn-outline-secondary" %>
+  <%= f.button type: "submit", class: "btn btn-outline-secondary unfollow-btn w-100" do %>
+    <span class="label-following">フォロー中</span>
+    <span class="label-unfollow">フォロー解除</span>
+  <% end %>
 <% end %>
