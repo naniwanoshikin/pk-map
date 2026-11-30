@@ -11,7 +11,7 @@ class Post < ApplicationRecord
   validates :spot_quality, presence: true
   # validates :content, presence: true, length: { maximum: 140 }
 
-  # addressが変更され、かつバリデーションエラーがない場合のみジオコーディングを実行
+  # ジオコーディングを実行
   geocoded_by :address
   after_validation :geocode, if: -> { address.present? && will_save_change_to_address? && errors.blank? }
 
