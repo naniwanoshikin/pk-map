@@ -42,7 +42,6 @@ routeu:
 routep:
 	docker-compose exec web rails routes | grep posts
 
-# migrate
 m:
 	docker-compose exec web rails db:migrate
 # データの中身（テーブル）を削除
@@ -56,7 +55,7 @@ ms:
 seed:
 	docker-compose exec -e RAILS_ENV=development web rails db:seed:replant
 
-# Rubocop
+# 静的解析
 rub:
 	docker-compose exec web bundle exec rubocop
 rub1:
@@ -64,7 +63,7 @@ rub1:
 rub2:
 	docker-compose exec web bundle exec rubocop app/models/*
 
-# Rspec
+# テスト
 rspec:
 	docker-compose exec web bundle exec rspec
 rspecr:
@@ -78,12 +77,12 @@ rspech:
 
 
 # -----------------------------------------------
-# プッシュ
+# バージョン管理
 p:
 	git add .
-	git commit -m "ユーザー登録時のメールアドレス重複チェックSQLの二重発行を解消 & ユーザー詳細ページの投稿一覧でアバター画像を非表示にするオプションを追加"
+	git commit -m "Solid Cacheを導入しPost#municのGeocoding API呼び出しをDBキャッシュ化"
 	git push origin map
-# ▶︎GitHub上で手動操作 Pullrequ & マージ
+# ▶︎GitHub上でプルリク開始 〜 マージ後
 me:
 	git co main
 	git merge map

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Post < ApplicationRecord
-  default_scope -> { order(created_at: :desc) } # 要改善
+  scope :recent, -> { order(created_at: :desc) }
   belongs_to :user, counter_cache: true # posts_count SQL対策
 
   has_many :reviews, dependent: :destroy
@@ -26,7 +26,7 @@ class Post < ApplicationRecord
     # 存在チェック
     return 0.0 if reviews.empty?
 
-    # N+1問題対策 float 小数点1桁
+    # SQL対策 float 小数点1桁
     (reviews.sum(&:score).to_f / reviews.size).round(1)
   end
 
@@ -41,16 +41,26 @@ class Post < ApplicationRecord
     # DBに保存されている値が nil や 0 の場合
     return '取得エラー' if invalid_coordinates?
 
-    # 本来はDBに保存して使い回すべき（現状維持のためのHTTP処理）
-    fetch_munic_from_google_api
-
-  # 例外処理
+    # 付箋メモ（キャッシュ）「post_munic_投稿ID_更新日時」という名前
+    cache_key = "post_munic_#{id}_#{updated_at.to_i}"
+    # 付箋メモがあればそれを返し、なければ取得してメモする
+    Rails.cache.read(cache_key) || fetch_and_cache_munic(cache_key)
   rescue StandardError => e
     logger.error "Geocoding Error: #{e.message}"
     '住所取得エラー'
   end
 
   private
+
+  def fetch_and_cache_munic(cache_key)
+    # 1. Googleに聞く API通信
+    result = fetch_munic_from_google_api
+
+    # 2. エラー文字でなければ（＝正しい住所が取れたら）、30日間付箋メモに保存する
+    error_messages = %w[API接続エラー 住所を特定できません 住所取得エラー].freeze
+    Rails.cache.write(cache_key, result, expires_in: 30.days) unless error_messages.include?(result)
+    result
+  end
 
   def fetch_munic_from_google_api
     spot_name = URI.encode_www_form(

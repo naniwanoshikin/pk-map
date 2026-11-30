@@ -88,7 +88,7 @@ class User < ApplicationRecord
     # サブクエリ: 自身がフォローしているユーザー + 自身
     target_user_ids = active_relationships.pluck(:followed_id) << id
     # メインクエリ ()で埋め込んでるのがサブクエリ
-    Post.where(user_id: target_user_ids)
+    Post.where(user_id: target_user_ids).recent
   end
 
   # selfがother_userをフォロー Relationship(C)
