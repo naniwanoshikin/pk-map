@@ -13,8 +13,8 @@ class User < ApplicationRecord
   # 保存時・検索時 に自動で小文字化・前後空白除去 Rails 7.1〜
   normalizes :email, with: ->(email) { email.strip.downcase }
 
-  # 住所変更時に緯度経度も変更 addressが変更されたときのみ かつ他のバリデーションに失敗していない場合のみ
-  after_validation :geocode, if: ->(obj) { obj.address.present? && obj.address_changed? && obj.errors.blank? }
+  # 住所変更時に緯度経度も変更 addressが変更されたときのみ かつバリデーションエラーがない場合のみ
+  after_validation :geocode, if: -> { address.present? && will_save_change_to_address? && errors.blank? }
 
   # --- 3. アソシエーション ---------------
   # 投稿 / レビュー / userがレビューした投稿
@@ -47,8 +47,7 @@ class User < ApplicationRecord
   # 6
   validates :name, presence: true, length: { maximum: 50 }
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z\d-]+)*\.[a-z]+\z/i
-  validates :email, presence: true, length: { maximum: 255 },
-                    format: { with: VALID_EMAIL_REGEX }
+  validates :email, length: { maximum: 255 }, format: { with: VALID_EMAIL_REGEX }
   # 10 入力必須はユーザー登録時のみにする
   validates :password, presence: true, on: :create, allow_nil: true
 
@@ -56,39 +55,37 @@ class User < ApplicationRecord
   class << self
     # Sessions(C)
     def guest0
-      find_or_create_by!(email: 'example-0@traceur.org') do |user|
-        # なければ下記の値になる
-        user.name = 'Jason Pole'
-        user.password = 'parkour' # password_confirmationが未入力なら一致をスキップする動きになる
-        user.address = '大阪城公園'
-        user.admin = true
-      end
+      find_guest(email: 'example-0@traceur.org', name: 'Jason Pole', address: '大阪城公園', admin: true)
     end
 
     def guest1
-      find_or_create_by!(email: 'example-1@traceur.org') do |user|
-        user.name = 'ドム🍅'
-        user.password = 'parkour'
-        user.address = '上汐町公園'
-      end
+      find_guest(email: 'example-1@traceur.org', name: 'ドム🍅', address: '扇町公園')
     end
 
     def guest2
-      find_or_create_by!(email: 'example-2@traceur.org') do |user|
-        user.name = 'ティム'
-        user.password = 'parkour'
-        user.address = 'アルカイックホール'
+      find_guest(email: 'example-2@traceur.org', name: 'ティム', address: 'アルカイックホール')
+    end
+
+    private
+
+    def find_guest(email:, name:, address:, admin: false)
+      find_or_create_by!(email: email) do |user|
+        # なければ下記の値になる
+        user.name = name
+        user.password = 'parkour' # password_confirmationが未入力なら一致をスキップする動きになる
+        user.address = address
+        user.admin = admin
       end
     end
   end
 
   # --- 6. インスタンスメソッド ---------------
-  # HomePages(C)_home @feeds = user.feed
+  # HomePages(C)_@feeds = user.feed
   def feed
-    # サブクエリ: 自身がフォローしているユーザー + 自身
-    target_user_ids = active_relationships.pluck(:followed_id) << id
-    # メインクエリ ()で埋め込んでるのがサブクエリ
-    Post.where(user_id: target_user_ids).recent
+    # サブクエリ: 自身がフォローしているユーザー
+    target_user_ids = active_relationships.select(:followed_id)
+    # メインクエリ: (サブクエリ) + 自身の投稿
+    Post.where(user_id: target_user_ids).or(Post.where(user_id: id)).recent
   end
 
   # selfがother_userをフォロー Relationship(C)

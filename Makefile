@@ -80,7 +80,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "全モデルのdefault_scopeを廃止し明示的なscope(:recent)へ移行"
+	git commit -m "feedをselectによるサブクエリ化へ改善しクエリ数を6件に削減"
 	git push origin map
 	docker-compose restart web
 # ▶︎GitHub上でプルリク開始 〜 マージ後
