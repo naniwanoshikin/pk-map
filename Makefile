@@ -80,8 +80,9 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "Solid Cacheを導入しPost#municのGeocoding API呼び出しをDBキャッシュ化"
+	git commit -m "全モデルのdefault_scopeを廃止し明示的なscope(:recent)へ移行"
 	git push origin map
+	docker-compose restart web
 # ▶︎GitHub上でプルリク開始 〜 マージ後
 me:
 	git co main

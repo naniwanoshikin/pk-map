@@ -26,7 +26,7 @@ class ReviewsController < ApplicationController
     # @review
     @post = @review.post
     @review.destroy
-    @reviews = Review.where(post_id: @post.id)
+    @reviews = Review.where(post_id: @post.id).recent
 
     respond_to do |format|
       # Rails 7 移行のフォーム/ボタン送信リダイレクト
@@ -53,8 +53,8 @@ class ReviewsController < ApplicationController
     @review.association(:bads).target = []
     # 通知
     current_user.notify_to_review!(@post, @review.id)
-    # 最新のレビュー一覧 elseのものとは異なる
-    @reviews = @post.reviews
+    # 最新のレビュー一覧
+    @reviews = @post.reviews.recent
     # (reviews/form)
     respond_to do |format|
       format.html { redirect_to @post, notice: 'レビューを追加しました' }
@@ -65,7 +65,7 @@ class ReviewsController < ApplicationController
   # レビューの保存失敗 (星0のとき)
   def handle_create_failure
     # 実際のレビュー一覧
-    @reviews = Review.where(post_id: @post.id)
+    @reviews = Review.where(post_id: @post.id).recent
     flash.now[:alert] = 'レビュー投稿に失敗しました'
 
     respond_to do |format|

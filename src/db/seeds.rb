@@ -142,10 +142,10 @@ end
     [user3, 5, '手作りだって^_^', [user7]],
     [user0, 4, 'いいフローがしたい', [user3, user8]]
   ]],
-  [user0, '普通', '久屋大通公園', '改装されて綺麗になったよね', [
+  [user0, '普通', '久屋大通公園', 'ロサンゼルス広場があったなぁ...', [
     [user5, 4, '枝もないんだね...', [user3]],
     [user3, 4, '橋はあるけどスロープもうないんだな...', [user2, user5]],
-    [user7, 5, 'ロサンゼルス広場があったなぁ...', [user1, user5, user7, user8]]
+    [user7, 5, '改装されて綺麗になったよね', [user1, user5, user7, user8]]
   ]]
 ].each do |author, quality, address, content, reviews|
   # authorがpostする (場所:, 投稿文:)

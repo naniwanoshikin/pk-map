@@ -151,7 +151,7 @@ class User < ApplicationRecord
   # selfがそのpostをしたユーザーにreviewを通知 複数回通知可 Reviews(C), seed
   def notify_to_review!(post, review_id)
     # そのpostにレビューしたことのある自分以外のユーザーid
-    visitor_ids = post.reviews.where.not(user_id: id).unscope(:order).distinct.pluck(:user_id)
+    visitor_ids = post.reviews.where.not(user_id: id).distinct.pluck(:user_id)
     # 通知を送る相手のIDリスト 自分の投稿へは除外
     # そのpostの過去のレビュアー全員へ、誰もレビューしていなければ投稿者へ
     target_ids = (visitor_ids.presence || [post.user_id]) - [id]

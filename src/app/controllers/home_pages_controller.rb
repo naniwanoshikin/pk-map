@@ -21,7 +21,7 @@ class HomePagesController < ApplicationController
     return unless user_signed_in?
 
     # SQL対策 通知の件数を action ごとに1回でまとめて取得
-    notification_counts = Notification.unscope(:order).group(:action).count
+    notification_counts = Notification.group(:action).count
 
     # SQL対策 usersテーブルへの1回のアクセスでまとめて取得
     users_count, posts_count, reviews_count = User.pick(
