@@ -12438,8 +12438,31 @@ aside section .user_stats_box strong {
   width: 100%;
   min-width: 120px;
 }
-:is(.profile_edit, .profile_follow) .btn-follow {
+:is(.profile_edit, .profile_follow) .follow-btn {
   background: #487c38;
+}
+:is(.profile_edit, .profile_follow) .unfollow-btn .label-unfollow {
+  display: none;
+}
+@media (hover: none) {
+  :is(.profile_edit, .profile_follow) .unfollow-btn:hover {
+    color: var(--bs-btn-color);
+    background-color: transparent;
+    border-color: var(--bs-btn-border-color);
+  }
+}
+@media (hover: hover) {
+  :is(.profile_edit, .profile_follow) .unfollow-btn:hover {
+    color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.1);
+    border-color: #dc3545;
+  }
+  :is(.profile_edit, .profile_follow) .unfollow-btn:hover .label-following {
+    display: none;
+  }
+  :is(.profile_edit, .profile_follow) .unfollow-btn:hover .label-unfollow {
+    display: inline;
+  }
 }
 
 .spot_list {

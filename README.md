@@ -8,23 +8,23 @@
 
 ## 公開ページ
 [公開ページ](https://pkmap.onrender.com)
-※無料プランのため初回起動にやや時間がかかります。<br>
+※無料プランのため初回起動にやや時間がかかります。
 
 |スポット一覧|スポット詳細|
 | :---: | :---: |
 |![map1-2](https://user-images.githubusercontent.com/67915047/158372178-f114d3a2-51a9-4719-8618-ad869ae6a670.jpg)|![map2-2](https://user-images.githubusercontent.com/67915047/159012821-92dee965-7d5c-4892-b2d0-cbc16d7b5c10.jpg)|
 
 <!-- ## パフォーマンス・運用コスト最適化の取り組み
-サーバーレスDB（Neon）とのネットワーク往復回数（RTT）および転送データ量を削減するため、Bullet によるクエリ監視のもと全主要画面のチューニングを実施しました。
+サーバーレスDB（Neon）とのネットワーク往復回数（RTT）および外部APIコストを削減するため、Bullet によるクエリ監視のもと全主要画面のチューニングを実施しました。
 
 * **N+1問題の解消 & Eager Loading**: `includes` の適切な適用や、一覧画面でのフォロー関係の一括配列先読みにより、無駄な個別クエリを排除。
 * **サブクエリ化によるSQL高速化**: ホームフィードの多重 `LEFT OUTER JOIN` ＋ `DISTINCT` をサブクエリへ改善し、投稿取得SQLの実行時間を **57.3ms ➔ 1.8ms（約32倍速）** に短縮。
-* **一括処理・キャッシュ活用**: `counter_cache` の導入、kaminari の `.without_count` 活用、さらに `insert_all` / `delete_all` / `delete_by` による一括DB操作でデータ増大時もクエリ数が増えない設計を実現。
+* **DBキャッシュによる外部API課金・通信量削減（Solid Cache）**: 詳細住所取得（Geocoding API）の結果を PostgreSQL（`solid_cache_entries`）に永続キャッシュ化し、再デプロイ後もAPI再通信ゼロ・描画時間を **378.7ms ➔ 219.9ms（約42%短縮）** に改善。
+* **一括処理・カウンターキャッシュ活用**: `counter_cache` の導入、kaminari の `.without_count` 活用、さらに `insert_all` / `delete_all` / `delete_by` による一括DB操作でデータ増大時もクエリ数が増えない設計を実現。
   * ユーザー一覧（`users/index`）: **16クエリ ➔ 4クエリ（75%削減）**
   * ユーザー詳細（`users/show`）: **19クエリ ➔ 5クエリ（約74%削減）**
   * フォロー・フォロワー一覧（`following` / `followers`）: **19クエリ ➔ 6クエリ（約68%削減）**
-  * レビュー削除（`reviews/destroy`）: **12クエリ ➔ 9クエリ / 完了時間 1850ms ➔ 319ms（約5.8倍速）**
-* **モダン化・技術的負債の解消**: Ruby 2.7 ➔ 3.4、Rails 6.0 ➔ 8.0 への段階的アップグレード、および jQuery / Webpacker / Slim の廃止（Turbo / Stimulus / ERB へ移行）を実施。 -->
+  * レビュー削除（`reviews/destroy`）: **12クエリ ➔ 9クエリ / 完了時間 1850ms ➔ 319ms（約5.8倍速）** -->
 
 ---
 ## 実装機能
@@ -45,11 +45,12 @@
   * レビューの投稿/削除 (非同期)
 
 ### その他
-* ドロワー Bootstrap
-* フラッシュ Stimulus
+* ドロワー （Bootstrap）
+* フラッシュ （Stimulus）
 * ページネーション （kaminari + Turbo Streams）
 * 通知 (フォロー・レビュー・高評価)
 * クエリ最適化 N+1対策 （Bullet）
+* 外部API 通信量削減 （Solid Cache）
 
 ---
 
@@ -98,7 +99,7 @@
 <!-- | **Rspec** | 3.10 | 6.1.5 | 7.x  | -->
 
 ## 今後の課題
-* ホームフィードなど住所取得処理 の通信量・API課金削減
-* クエリ最適化 Users(C)_編集アクション
+* 通信量・API課金削減• （地図検索・オートコンプリート周りのリクエスト最適化など）
 * Rails バージョン上げ 非推奨警告の修正
+* クエリ最適化 Users(C)_編集アクション
 <!-- * 地図 ボタン機能の実装 -->
