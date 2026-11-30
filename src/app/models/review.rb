@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Review < ApplicationRecord
-  default_scope -> { order(created_at: :desc) }
+  scope :recent, -> { order(created_at: :desc) }
   belongs_to :user, counter_cache: true # SQL対策
   belongs_to :post, counter_cache: true # SQL対策
 

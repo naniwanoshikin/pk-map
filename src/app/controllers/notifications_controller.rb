@@ -16,7 +16,8 @@ class NotificationsController < ApplicationController
     @unchecked_notifications = []
 
     # 通知一覧を一括取得 SQL減らす対策
-    @notifications = unconfirms.includes(:visitor, :post, review: :post)
+    @notifications = unconfirms.recent
+                               .includes(:visitor, :post, review: :post)
                                .page(params[:page]).per(8)
                                .without_count
 

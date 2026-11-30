@@ -9,7 +9,7 @@ class PostsController < ApplicationController
   def show
     # @post 下記
     # 投稿に対するレビュー集
-    @reviews = @post.reviews.includes(:user, :goods, :bads)
+    @reviews = @post.reviews.recent.includes(:user, :goods, :bads)
     # レビューを新規作成
     @review = if user_signed_in?
                 current_user.reviews.build
