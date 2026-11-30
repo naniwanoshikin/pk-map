@@ -16,7 +16,7 @@ module NotificationsHelper
   # 未読通知を検索 (header/footer)▶︎(layouts/circle)
   def unchecked_notifications
     # @メモ化 = 複数回呼ばれても1回しか評価しない
-    @unchecked_notifications ||= current_user.passive_notifications.unscope(:order).where(checked: false).pluck(:id)
+    @unchecked_notifications ||= current_user.passive_notifications.where(checked: false).pluck(:id)
   end
 
   # (notifications/_notification)
