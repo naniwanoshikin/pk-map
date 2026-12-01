@@ -20,7 +20,7 @@ rm -f tmp/pids/server.pid
 if [ "${RAILS_ENV}" = "development" ]
 then
   echo "=== 開発環境：Webpackのファイル自動監視（--watch）を裏で起動するお ==="
-  # 「&」をつけることで、バックグラウンドで実行
+  # 「&」バックグラウンドで実行
   yarn build --watch &
 fi
 
