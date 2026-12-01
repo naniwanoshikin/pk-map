@@ -26,7 +26,7 @@ class GoodsController < ApplicationController
     return head :no_content unless good
 
     @review = good.review
-    good.destroy
+    good.delete # トランザクション省略
 
     respond_to do |format|
       format.html { redirect_back_or_to(root_url) }

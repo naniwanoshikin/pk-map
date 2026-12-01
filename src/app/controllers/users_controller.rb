@@ -13,7 +13,6 @@ class UsersController < ApplicationController
   end
 
   def show
-    # @user
     @posts = @user.posts.recent.includes(:reviews).page(params[:page]).per(6).without_count # SQL対策
 
     respond_to do |format|
@@ -27,14 +26,12 @@ class UsersController < ApplicationController
 
   # レビュー一覧
   def show_reviews
-    @user_review_posts = @user.review_posts # @userがレビューした投稿集 User(M)
-                              .joins(:reviews) # レビューの表を連結 日時を見れる様
-                              .where(reviews: { user_id: @user.id }) # @userがレビューした日時順
+    @user_review_posts = @user.review_posts # userがレビューした投稿集 User(M) + INNER JOIN レビューの表も連結
                               .select('posts.*, reviews.created_at AS reviewed_at') # 投稿データ+レビュー日時(reviewd_at)だけを選ぶ
-                              .preload(:reviews, :user) # SQL減らす 一括で先読み
+                              .preload(:reviews, :user) # 一括で先読み SQL対策
                               .order('reviews.created_at DESC') # レビュー順に並び替え
-                              .page(params[:page]).per(6) # 6件ずつ小分け
-                              .without_count # SQL減らす 「もっと見る」用の高速化
+                              .page(params[:page]).per(6) # 小分け
+                              .without_count # 「もっと見る」ボタン SQL対策
   end
 
   # 一覧共用

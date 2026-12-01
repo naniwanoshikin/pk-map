@@ -80,7 +80,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "feedをselectによるサブクエリ化へ改善しクエリ数を6件に削減"
+	git commit -m "Goods/Badの削除時のトランザクションを省略して高速化"
 	git push origin map
 	docker-compose restart web
 # ▶︎GitHub上でプルリク開始 〜 マージ後
