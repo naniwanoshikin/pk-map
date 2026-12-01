@@ -29,7 +29,7 @@
     <% end %>
   </main>
 
-  <footer class="card-footer p-1 bg-white">
+  <footer class="card-footer p-0 bg-white">
     <%# 画像 (users/show)のみ非表示 %>
     <% if local_assigns.fetch(:show_avatar, true) %>
       <div><%= link_to gravatar_for(post.user, size: 30), post.user, data: { turbo_frame: "_top" } %></div>

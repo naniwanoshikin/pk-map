@@ -1,4 +1,4 @@
-<%# (users/index.turbo_stream, users/show_follow.turbo_stream, users/show.turbo_stream, users/show_reviews.turbo_stream) %>
+<%# (users/index.turbo_stream, */show_follow.*, */show.*, */show_reviews.*) %>
 
 <%# ul (list_id) の末尾に、新しい li (items) を追加 / (users/show)のみアバター非表示 %>
 <%= turbo_stream.append list_id do %>

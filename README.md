@@ -49,8 +49,8 @@
 * フラッシュ （Stimulus）
 * ページネーション （kaminari + Turbo Streams）
 * 通知 (フォロー・レビュー・高評価)
-* クエリ最適化 N+1対策 （Bullet）
-* 外部API 通信量削減 （Solid Cache）
+* 各ページ_クエリ最適化 N+1対策 （Bullet）
+* 外部APIの通信量削減 （Solid Cache）
 
 ---
 
@@ -60,15 +60,19 @@
 * **言語**: JavaScript
 * **フレームワーク**: Stimulus
 * **ビルドツール**: webpack
-* **外部API**: Maps JavaScript API / Places API (New) / Street View Static API
 
 ### バックエンド
 * **言語**: Ruby 3.4.13
 * **フレームワーク**: Ruby on Rails 8.0.5.2
 * **認証**: Devise 5.0.4
-* **外部API**: Google Geocoding API
+* **キャッシュ**: Solid Cache (PostgreSQL)
 * **静的解析**: RuboCop (rubocop-rails)
 * **テスト**: RSpec 6.1.5
+
+### 外部API: Google Cloud
+* **ブラウザ側（リファラ制限）**: Maps JavaScript API / Places API (New) / Street View Static API
+* **サーバー側（Solid Cache）**: Geocoding API
+
 ### データベース & インフラ
 * **データベース**: PostgreSQL 17 / Neon (Serverless PostgreSQL)
 * **開発環境**: Docker 20.10.17 / docker-compose 2.3.3
@@ -99,7 +103,5 @@
 <!-- | **Rspec** | 3.10 | 6.1.5 | 7.x  | -->
 
 ## 今後の課題
-* 通信量・API課金削減• （地図検索・オートコンプリート周りのリクエスト最適化など）
-* Rails バージョン上げ 非推奨警告の修正
-* クエリ最適化 Users(C)_編集アクション
-<!-- * 地図 ボタン機能の実装 -->
+* Rails 8.1 へのバージョンアップおよび非推奨警告の修正
+* 地図検索・オートコンプリートのJSファイル（Stimulusコントローラー）の課金最小化

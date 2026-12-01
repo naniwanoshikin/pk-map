@@ -10,7 +10,7 @@ class User < ApplicationRecord
   geocoded_by :address # 緯度経度を算出
 
   # --- 2. コールバック ---------------
-  # 保存時・検索時 に自動で小文字化・前後空白除去 Rails 7.1〜
+  # 保存時・検索時 に自動で小文字化・前後空白除去 Rails 7.1
   normalizes :email, with: ->(email) { email.strip.downcase }
 
   # 住所変更時に緯度経度も変更 addressが変更されたときのみ かつバリデーションエラーがない場合のみ
@@ -107,7 +107,7 @@ class User < ApplicationRecord
   # end
 
   # ------------------------------
-  # userがreviewを高,低評価 / Goods,Bads(C) (seeds.rb)
+  # userがreviewを各評価 / Goods,Bads(C) (seeds.rb)
   def good(review)
     goods.create(review: review)
   end

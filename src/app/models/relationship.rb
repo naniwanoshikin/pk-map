@@ -6,7 +6,7 @@ class Relationship < ApplicationRecord
   belongs_to :follower, class_name: 'User', counter_cache: :following_count
   # フォローされる側: Bさんの followers_count が+1増える
   belongs_to :followed, class_name: 'User', counter_cache: :followers_count
-  # 自己フォローを禁止する (users/user)
+  # 自己フォローを禁止 (users/user)
   validate :cannot_follow_self
 
   private
