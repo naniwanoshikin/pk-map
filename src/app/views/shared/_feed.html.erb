@@ -1,7 +1,7 @@
 <%# (home_pages/home_login) 非同期 %>
 <%= turbo_frame_tag "home_feed" do %>
   <%# stimulus_初めてここで発火 ピンが表示 ページネーション用 %>
-  <div data-map-home-target="feedUpdater" data-feeds="<%= @feed_items ? @feed_items.to_json : '[]' %>"></div>
+  <div data-map-home-target="feedUpdater" data-feeds="<%= @feed_items ? @feed_items.to_json(only: [:id, :address, :latitude, :longitude]) : '[]' %>"></div>
   <div class="posts">
     <%= render @feed_items %>
     <%# (posts/_post) %>
