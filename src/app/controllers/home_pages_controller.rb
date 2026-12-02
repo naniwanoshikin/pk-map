@@ -6,13 +6,8 @@ class HomePagesController < ApplicationController
 
     @post = current_user.posts.build
     @url = root_path
-    # (shared/feed) 投稿検索 (地図のピン & タイムライン共通)
+    # (shared/feed) 投稿フィード, 検索, 地図のピン
     @feed_items = fetch_feed_items
-
-    respond_to do |format|
-      format.html
-      format.turbo_stream
-    end
   end
 
   def help; end
