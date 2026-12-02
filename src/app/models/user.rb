@@ -22,7 +22,7 @@ class User < ApplicationRecord
   has_many :reviews, dependent: :destroy
   has_many :review_posts, -> { distinct }, through: :reviews, source: :post
 
-  # 高評価 / 低評価 SQL対策
+  # 高/低評価 SQL対策
   has_many :goods, dependent: :delete_all
   has_many :bads, dependent: :delete_all
   # フォローする
@@ -34,7 +34,7 @@ class User < ApplicationRecord
                                    dependent: :destroy, inverse_of: :followed
   has_many :followers, through: :passive_relationships, source: :follower
 
-  # 自分からの通知 / 相手からの通知 SQL対策
+  # 自分からの通知 / 相手からの通知
   has_many :active_notifications, class_name: 'Notification', foreign_key: 'visitor_id',
                                   dependent: :delete_all, inverse_of: :visitor
   has_many :passive_notifications, class_name: 'Notification', foreign_key: 'visited_id',

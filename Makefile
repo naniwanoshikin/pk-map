@@ -80,7 +80,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "Goods/Badの削除時のトランザクションを省略して高速化"
+	git commit -m "ページネーション時の地図再作成を廃止しピン差分更新とTurbo Frameへ一本化"
 	git push origin map
 	docker-compose restart web
 # ▶︎GitHub上でプルリク開始 〜 マージ後

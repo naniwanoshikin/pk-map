@@ -1,4 +1,5 @@
 <%# (home_pages/home) ホーム画面 ログイン後 %>
+<%# 検索エリア<aside> と地図・タイムライン<main> の両方を、1人の司令官（map-home コントローラー）でまとめて操縦するため先頭に置いている %>
 <div class="row"
   id="home_dashboard_container"
   data-controller="map-home"
@@ -8,12 +9,9 @@
   data-map-home-user-lng-value="<%= current_user.longitude %>"
   data-map-home-user-address-value="<%= current_user.address %>"
   data-map-home-api-key-value="<%= ENV['GOOGLE_MAP_API'] %>"
-  <%# ② みんなの投稿フィード「すべてのタイムライン」 %>
+  <%# ② 投稿フィード「タイムライン」 %>
   data-map-home-feeds-value="<%= @feed_items ? @feed_items.to_json : '[]' %>"
 >
-  <%# Turbo Stream で更新されるデータ受け渡し用エリア %>
-  <div id="map_feeds_updater"></div>
-
   <aside class="col-md-4">
     <h2>スポットを調べる</h2>
     <%# 住所・スポット名入力 (home_login) %>
@@ -30,9 +28,9 @@
           data-action="gmp-select->map-home#handlePlaceSelect">
         </gmp-place-autocomplete>
         <%# 虫眼鏡ボタン %>
-        <%= button_tag type: "button", 
-                      class: "btn btn-primary", 
-                      data: { action: "click->map-home#searchByText" } do %>
+        <%= button_tag type: "button",
+                       class: "btn btn-primary",
+                       data: { action: "click->map-home#searchByText" } do %>
           <i class="fas fa-search"></i>
         <% end %>
       </div>
@@ -48,8 +46,18 @@
     </div>
 
     <h2>スポット一覧</h2>
-    <div id="timeline_feed">
-      <%= render 'shared/feed' %>
+    <div>
+      <% if @feed_items.present? %>
+       <div id="timeline_feed">
+          <%= render 'shared/feed' %>
+        </div>
+      <% else %>
+        <h2 class="mt-5">あなたの知るスポットを投稿したり、<br>ユーザーをフォローしましょう！</h2>
+        <div class="text-center">
+          <p><%= link_to "投稿する", new_post_path %></p>
+          <p><%= link_to "ユーザーを探す", users_path %></p>
+        </div>
+      <% end %>
     </div>
   </main>
 </div>
