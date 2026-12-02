@@ -7,15 +7,15 @@ class NotificationsController < ApplicationController
     # 未確認通知の一覧 User(M)
     unconfirms = current_user.passive_notifications
 
-    # 全件既読にする (意図的にrubocop許可)
+    # 全件既読にする (rubocop 許可)
     # rubocop:disable-next Rails/SkipsModelValidations
     unconfirms.where(checked: false).update_all(checked: true)
 
-    # 未読チェック用キャッシュ = 「未読は空[]だよ」というメモ箱
+    # 未読チェック用キャッシュ = 未読は空[]だよ、というメモ箱
     # helper_右辺にいかない = SQLは走らない
     @unchecked_notifications = []
 
-    # 通知一覧を一括取得 SQL減らす対策
+    # 通知一覧を一括取得 SQL対策
     @notifications = unconfirms.recent
                                .includes(:visitor, :post, review: :post)
                                .page(params[:page]).per(8)

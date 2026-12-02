@@ -6,7 +6,7 @@ class Review < ApplicationRecord
   belongs_to :post, counter_cache: true # SQL対策
 
   # 高, 低評価 / 通知
-  has_many :goods, dependent: :delete_all # SQL対策
+  has_many :goods, dependent: :delete_all
   has_many :bads, dependent: :delete_all
   has_many :notifications, dependent: :delete_all
   # reviewを高評価したユーザー seedのみ

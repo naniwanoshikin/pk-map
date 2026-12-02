@@ -169,10 +169,13 @@ _application__WEBPACK_IMPORTED_MODULE_0__.application.register("star-review", _s
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
 /* harmony import */ var _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @hotwired/stimulus */ "./node_modules/@hotwired/stimulus/dist/stimulus.js");
 
 
-/* harmony default export */ __webpack_exports__["default"] = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
 
   // 検索① ターゲット
   static targets = ["canvas", "autocomplete", "feedUpdater"]
@@ -190,7 +193,7 @@ __webpack_require__.r(__webpack_exports__);
     // this.feedMarkers = [] // フィードのピンを管理する配列
     this.initMapOnLoad()
   }
-  // this: このコントローラー自身 letの代わり
+  // this: コントローラー全体の持ち物 / let(メソッドの中だけのメモ)の代わり
   // this.element: <div id='pkmap'>のこと
   // Google Maps API のロード完了を待って初期化
   initMapOnLoad() {
@@ -200,14 +203,13 @@ __webpack_require__.r(__webpack_exports__);
     }
     // 地図初期化
     this.initMap()
-    // 検索② 自動補完
-    this.initAutocompleteElement()
+    // console.log('Places API (New)')
   }
 
   initMap() {
     // console.log('home 地図初期化');
     // (home_pages/home_map)_data-map-home-xxx-value
-    // static values から安全に値を取得 (this.userLatValue のようにアクセス)
+    // static values の値を取得 (this.userLatValue のようにアクセス)
     // 自身の住所
     const userLat = this.userLatValue || 0
     const userLng = this.userLngValue || 0
@@ -257,7 +259,7 @@ __webpack_require__.r(__webpack_exports__);
       glyphColor: "#ffffff",  // ピンの中央のドット色
     })
 
-    // あなた自身の住所マーカー
+    // 自分の住所マーカー
     const userMarker = new AdvancedMarkerElement({
       map: this.map,
       position: user_LatLng,
@@ -269,66 +271,89 @@ __webpack_require__.r(__webpack_exports__);
     // 吹き出しの生成 実物(インスタンス)
     this.infowindow = new InfoWindow()
 
-    // あなた自身のピンをクリックしたとき
+    // ★ ピンを並べる（初回表示）
+    this.renderFeedMarkers()
+
+    // 自分のピンをクリックしたとき
     userMarker.addEventListener('gmp-click', (event) => {
       // 他のフィードのクリックイベントと衝突・相殺を防ぐ
       event.stopPropagation();
-      // あなた自身の位置と全く同じ座標(住所)のフィードを1つ特定
-      const matchedFeed = feeds.find(feed => feed.address === userAddress)
-
-      if (matchedFeed) {
-        // 吹き出しを出す フィード情報付き
-        this.openBalloon(userMarker, matchedFeed)
+      if (this.matchedFeed) {
+        // 吹き出しを表示
+        this.openBalloon(userMarker, this.matchedFeed)
       } else {
-        // 投稿データがまだ無い場合は、 current_user から安全に住所を表示（クラッシュを防止）
+        // 投稿データがまだ無い場合、current_user から住所を表示（クラッシュを防止）
         this.infowindow.setContent(`
           <div class="infowindow">
             <span>${userAddress}</span>
-            <img src='https://maps.googleapis.com/maps/api/streetview?size=640x480&heading=160&fov=120&location=${user_LatLng.lat},${user_LatLng.lng}&key=${this.apiKeyValue}' >
+            ${this.streetViewImgTag(user_LatLng.lat, user_LatLng.lng)}
           </div>
         `)
         // 吹き出しを表示
         this.infowindow.open({ anchor: userMarker, map: this.map })
       }
     })
+  }
 
-    // ② 各フィードのマーカー配置
+  // ★ ピンだけを並べ替えるメソッド（地図は作り直さない）
+  renderFeedMarkers() {
+    // 地図の描画が遅いため初回はここで終了
+    if (!this.map) return
+    // console.log('---ピンを更新---')
+    // 前回のピンが箱に入っていたら、全部片付ける
+    if (this.feedMarkers) {
+      this.feedMarkers.forEach(marker => { marker.map = null })
+    }
+    // 立てたピンをしまっておく箱
+    this.feedMarkers = []
+    // 自分の住所と一致するフィードを控えておくメモ
+    this.matchedFeed = null
+
+    const feeds = this.feedsValue || []
+    const userAddress = this.userAddressValue
+    const { AdvancedMarkerElement } = google.maps.marker
+
+    // （新しいピンを並べる）
     feeds.forEach(feed => {
+      // 自身の位置と全く同じ座標(住所)のフィードを1つメモ
+      if (feed.address === userAddress) {
+        this.matchedFeed = feed
+        return
+      }
+      console.log(feed.address)
+      // 自身の住所とフィードが違っている場合、
       const feedLat = parseFloat(feed.latitude)
       const feedLng = parseFloat(feed.longitude)
 
       if (isNaN(feedLat) || isNaN(feedLng)) {
-        console.warn(`警告:住所: ${feed.address} (feedID ${feed.id}) の座標が不正なため表示できません`)
+        console.warn(`${feed.address} (feedID ${feed.id}) の座標が不正で表示できません`)
         return
       }
+      const targetMarker = new AdvancedMarkerElement({
+        map: this.map,
+        position: { lat: feedLat, lng: feedLng },
+        title: feed.address,
+        gmpClickable: true,
+      })
+      // 作ったピンを箱にしまっておく
+      this.feedMarkers.push(targetMarker)
 
-      // あなた自身の住所とフィードが重複しないよう
-      if (feed.address !== userAddress) {
-        const targetMarker = new AdvancedMarkerElement({
-          map: this.map,
-          position: { lat: feedLat, lng: feedLng },
-          title: feed.address,
-          gmpClickable: true,
-        })
-        targetMarker.addEventListener('gmp-click', (event) => {
-          event.stopPropagation();
-          // 吹き出しを表示
-          this.openBalloon(targetMarker, feed)
-        })
-      }
+      targetMarker.addEventListener('gmp-click', (event) => {
+        event.stopPropagation();
+        // 吹き出しを表示
+        this.openBalloon(targetMarker, feed)
+      })
     })
   }
 
-  // ★ オートコンプリートの初期化
-  async initAutocompleteElement() {
-    // ターゲットが存在しない画面はスキップ
-    if (!this.hasAutocompleteTarget) return
 
-    console.log('Places API (New) ')
-    await google.maps.importLibrary("places")
-    // ▶︎<gmp-place-autocomplete> が起動
+  // ★ (shared/feed_paginate)_更新時 「ピンの入れ替え」実行
+  feedUpdaterTargetConnected(element) {
+    this.feedsValue = JSON.parse(element.dataset.feeds || "[]")
+    // console.log('ピンの更新')
+    // ピンの入れ替え（既存のピンを消して新しい feeds のピンに更新）
+    this.renderFeedMarkers()
   }
-
 
   // ★ 1. 候補から場所が選択されたとき
   // (home_login)_(gmp-select)
@@ -349,7 +374,7 @@ __webpack_require__.r(__webpack_exports__);
     setTimeout(() => { this.isSelectingFromList = false; }, 300)
   }
 
-  // ★ 2. 候補を選ばず、いきなりEnterキーを押したとき
+  // ★ 2. 候補リストから選ばず、Enterキーを押したとき
   handleEnterSearch(event) {
     // 検索フォームのEnterキーによる暴発リロードを防止
     event.preventDefault()
@@ -366,19 +391,20 @@ __webpack_require__.r(__webpack_exports__);
   async searchByText() {
     if (!this.hasAutocompleteTarget) return
 
-    // <gmp-place-autocomplete> の入力値を取得
+    // <gmp-place-autocomplete> の入力値
     const query = this.autocompleteTarget.value?.trim()
-    if (!query) return;
+    // 空文字や1文字だけの誤爆Enterでは通信しない（節約）
+    if (!query || query.length < 2) return
 
     try {
-      const { Place } = await google.maps.importLibrary("places")
+      console.log(query)
       // Googleマップと同じ高精度なテキスト検索を実行
-      const { places } = await Place.searchByText({
+      const { places } = await google.maps.places.Place.searchByText({
         textQuery: query,
         fields: ["location", "displayName"],
         region: "jp",
         maxResultCount: 1
-      });
+      })
 
       if (places?.[0]?.location) {
         this.moveMapAndSetMarker(places[0].location, places[0].displayName)
@@ -392,7 +418,7 @@ __webpack_require__.r(__webpack_exports__);
 
   // ★ 4. 地図の移動 + ピン立て 共通
   moveMapAndSetMarker(location, title) {
-    if (!this.map) return;
+    if (!this.map) return
     // 選択された位置へスムース移動＆ズーム
     this.map.panTo(location)
     this.map.setZoom(15)
@@ -409,28 +435,25 @@ __webpack_require__.r(__webpack_exports__);
   }
 
 
-  // ★ Turbo Stream #map_feeds_updater 更新時にピンだけを再描画
-  feedUpdaterTargetConnected(element) {
-    this.feedsValue = JSON.parse(element.dataset.feeds || "[]")
-    // 地図のピンを再描画（既存のピンを消して新しい feeds で立て直す）
-    this.initMap()
-  }
-
-
   // 吹き出し表示 共通
   openBalloon(targetMarker, feedData) {
-    console.log(feedData.address + 'をクリック')
+    console.log(feedData.address + 'ピン')
     this.infowindow.setContent(`
       <div class="infowindow">
         <a href="/posts/${feedData.id}">${feedData.address}</a>
-        <img src="https://maps.googleapis.com/maps/api/streetview?size=640x480&heading=160&fov=120&location=${feedData.latitude},${feedData.longitude}&key=${this.apiKeyValue}" >
+        ${this.streetViewImgTag(feedData.latitude, feedData.longitude)}
       </div>
     `);
-    // 吹き出しを表示
+    // 表示
     this.infowindow.open({
       anchor: targetMarker,
       map: this.map,
     });
+  }
+
+  // Street View画像のHTMLを作る共通部品
+  streetViewImgTag(lat, lng) {
+    return `<img src="https://maps.googleapis.com/maps/api/streetview?size=640x480&heading=160&fov=120&location=${lat},${lng}&key=${this.apiKeyValue}" loading="lazy">`
   }
 }) }.default;
 

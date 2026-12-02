@@ -7,7 +7,6 @@ class PostsController < ApplicationController
 
   # 投稿詳細
   def show
-    # @post 下記
     # 投稿に対するレビュー集
     @reviews = @post.reviews.recent.includes(:user, :goods, :bads)
     # レビューを新規作成
@@ -29,8 +28,7 @@ class PostsController < ApplicationController
     if @post.save
       redirect_to root_url, notice: 'スポット情報が追加されました'
     else
-      # Rails7 Turbo
-      render :new, status: :unprocessable_content # 422エラー
+      render :new, status: :unprocessable_content # Rails7 422エラー
     end
   end
 
