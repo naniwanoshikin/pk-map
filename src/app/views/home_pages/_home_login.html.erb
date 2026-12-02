@@ -5,12 +5,12 @@
   data-controller="map-home"
   <%# data-コントローラー名-属性名-value %>
   <%# ① あなた自身の座標と住所 %>
+  data-map-home-user-address-value="<%= current_user.address %>"
   data-map-home-user-lat-value="<%= current_user.latitude %>"
   data-map-home-user-lng-value="<%= current_user.longitude %>"
-  data-map-home-user-address-value="<%= current_user.address %>"
   data-map-home-api-key-value="<%= ENV['GOOGLE_MAP_API'] %>"
   <%# ② 投稿フィード「タイムライン」 %>
-  data-map-home-feeds-value="<%= @feed_items ? @feed_items.to_json : '[]' %>"
+  data-map-home-feeds-value="<%= @feed_items ? @feed_items.to_json(only: [:id, :address, :latitude, :longitude]) : '[]' %>"
 >
   <aside class="col-md-4">
     <h2>スポットを調べる</h2>

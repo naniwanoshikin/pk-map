@@ -25,7 +25,7 @@ pr:
 # シェル 出る時: exit
 bash:
 	docker-compose run --rm web bash
-# コンソール
+# コンソール ⇆ exit
 c:
 	docker-compose exec web rails c
 cs:
@@ -80,9 +80,11 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "ページネーション時の地図再作成を廃止しピン差分更新とTurbo Frameへ一本化"
+	git commit -m "地図用JSONの出力項目を4カラムに限定しデータ量約71%削減およびposts.created_atへのインデックス追加"
 	git push origin map
-	docker-compose restart web
+# ログ削除
+	docker-compose down
+	docker-compose up -d
 # ▶︎GitHub上でプルリク開始 〜 マージ後
 me:
 	git co main
