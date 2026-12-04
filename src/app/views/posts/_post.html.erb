@@ -1,8 +1,32 @@
 <%# 投稿単体 (shared/_feed), (users/_show_posts) 引数: post %>
 
 <div id="<%= dom_id(post) %>">
-  <header id="<%= dom_id(post, :header) %>">
+  <header id="<%= dom_id(post, :header) %>" class="d-flex align-items-center justify-content-between">
     <h5 class="m-0 text-truncate" title="<%= post.address %>"><%= post.address %></h5>
+    <%# 削除する %>
+    <% if current_user?(post.user) %>
+      <div class="dropdown ms-2">
+        <button class="btn btn-sm btn-link text-muted text-decoration-none p-0"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="メニュー">
+          <i class="fas fa-ellipsis-h"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li>
+            <%= button_to post, method: :delete, class: "dropdown-item text-danger",
+                form: { data: { turbo_confirm: 'この投稿を削除しますか？' } },
+                params: {
+                  page: params[:page], # ページネーション
+                  from_timeline_feed: local_assigns.fetch(:show_avatar, true) # ホーム画面から削除したら true
+                } do %>
+              <i class="far fa-trash-alt me-2"></i>削除する
+            <% end %>
+          </li>
+        </ul>
+      </div>
+    <% end %>
   </header>
 
   <main class="mb-1">
@@ -30,7 +54,7 @@
   </main>
 
   <footer class="card-footer p-0 bg-white">
-    <%# 画像 (users/show)のみ非表示 %>
+    <%# アバター画像を表示 ⇆ (users/show)にて非表示に設定 %>
     <% if local_assigns.fetch(:show_avatar, true) %>
       <div><%= link_to gravatar_for(post.user, size: 30), post.user, data: { turbo_frame: "_top" } %></div>
     <% end %>

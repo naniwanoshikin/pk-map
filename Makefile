@@ -80,7 +80,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "地図用JSONの出力項目を4カラムに限定しデータ量約71%削減およびposts.created_atへのインデックス追加"
+	git commit -m "ホーム画面とユーザー詳細画面の非同期投稿削除・地図ピン連動・統計更新を実装"
 	git push origin map
 # ログ削除
 	docker-compose down

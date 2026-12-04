@@ -5,28 +5,26 @@
 
   <%= render 'profile_sidebar' %>
 
-  <%# 投稿一覧 %>
   <div class="col-md-7">
     <div class="spot_list d-flex justify-content-around">
       <h2 class="text-dark">投稿一覧</h2>
-      <% if @user.reviews.any? %>
-        <%= link_to show_reviews_user_path(@user) do %>
-          <h2>レビュー一覧</h2>
-        <% end %>
+      <%= link_to show_reviews_user_path(@user) do %>
+        <h2>レビュー一覧</h2>
       <% end %>
     </div>
     <%# SQL対策 %>
-    <% if @posts.present? %>
-      <div id="user_posts_list" class="posts">
-        <%= render partial: 'posts/post', collection: @posts, locals: { show_avatar: false } %>
-      </div>
-
-      <%# ボタンエリア pagination %>
-      <div id="view_more_container" class="text-center mt-4 mb-4">
-        <%= render 'shared/view_more_button', items: @posts %>
-      </div>
-    <% else %>
-      <p class="text-muted text-center">まだ投稿していません</p>
-    <% end %>
+    <div id="user_posts_area">
+      <% if @posts.present? %>
+        <div id="user_posts_list" class="posts">
+          <%= render partial: 'posts/post', collection: @posts, locals: { show_avatar: false } %>
+        </div>
+        <%# もっと見るボタン %>
+        <div id="view_more_container" class="text-center mt-4 mb-4">
+          <%= render 'shared/view_more_button', items: @posts %>
+        </div>
+      <% else %>
+        <%= render 'no_posts', user: @user %>
+      <% end %>
+    </div>
   </div>
 </div>

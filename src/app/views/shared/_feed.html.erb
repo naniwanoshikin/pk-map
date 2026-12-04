@@ -1,12 +1,20 @@
-<%# (home_pages/home_login) 非同期 %>
-<%= turbo_frame_tag "home_feed" do %>
-  <%# stimulus_初めてここで発火 ピンが表示 ページネーション用 %>
-  <div data-map-home-target="feedUpdater" data-feeds="<%= @feed_items ? @feed_items.to_json(only: [:id, :address, :latitude, :longitude]) : '[]' %>"></div>
-  <div class="posts">
-    <%= render @feed_items %>
-    <%# (posts/_post) %>
+<%# (home_pages/home_login) (post/destroy.turbo_stream)のためelse文も含めた %>
+<% if @feed_items.present? %>
+  <%= turbo_frame_tag "home_feed" do %>
+    <%# stimulus_初めてここで発火 ピンが表示 ページネーション用 %>
+    <div data-map-home-target="feedUpdater" data-feeds="<%= @feed_items ? @feed_items.to_json(only: [:id, :address, :latitude, :longitude]) : '[]' %>"></div>
+    <div class="posts">
+      <%= render @feed_items %>
+      <%# (posts/_post) %>
+    </div>
+    <%= paginate @feed_items,
+      params: { controller: :home_pages, action: :home }
+    %>
+  <% end %>
+<% else %>
+  <h2 class="mt-4">スポットを投稿したり、<br>ユーザーをフォローしましょう！</h2>
+  <div class="d-flex justify-content-center gap-3 mt-3">
+    <%= link_to "投稿する", new_post_path, class: "btn btn-primary rounded-pill px-4" %>
+    <%= link_to "ユーザーを探す", users_path, class: "btn btn-success rounded-pill px-4" %>
   </div>
-  <%= paginate @feed_items,
-    params: { controller: :home_pages, action: :home }
-  %>
 <% end %>

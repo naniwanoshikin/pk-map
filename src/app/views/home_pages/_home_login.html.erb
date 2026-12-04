@@ -38,26 +38,16 @@
   </aside>
 
   <main class="col-md-8">
-    <%# 地図 (map_home_controller.js) %>
     <h2>PKmap</h2>
+    <%# 地図 (map_home_controller.js) %>
     <div id='pkmap'
         class="w-100 home-map-canvas"
         data-map-home-target="canvas">
     </div>
 
     <h2>スポット一覧</h2>
-    <div>
-      <% if @feed_items.present? %>
-       <div id="timeline_feed">
-          <%= render 'shared/feed' %>
-        </div>
-      <% else %>
-        <h2 class="mt-5">あなたの知るスポットを投稿したり、<br>ユーザーをフォローしましょう！</h2>
-        <div class="text-center">
-          <p><%= link_to "投稿する", new_post_path %></p>
-          <p><%= link_to "ユーザーを探す", users_path %></p>
-        </div>
-      <% end %>
+    <div id="timeline_feed">
+      <%= render 'shared/feed' %>
     </div>
   </main>
 </div>

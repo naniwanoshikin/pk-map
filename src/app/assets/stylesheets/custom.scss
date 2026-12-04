@@ -1,7 +1,18 @@
 /* universal */
 
 body {
-  padding-top: 60px;
+  padding-top: 70px;
+}
+
+#logo {
+  // text-transform: uppercase;
+  font-size: 1.5em; // これでヘッダーの高さが決まる
+  letter-spacing: 2px;
+  font-family: monospace;
+  color: #eaeaea;
+  &:hover {
+    text-decoration: none;
+  }
 }
 
 section {
@@ -69,6 +80,17 @@ footer {
 /* layouts_container (Main & Footer) */
 /* ---------------------------------------------- */
 .container {
+  // アイコンの色
+  & > header .navbar {
+    z-index: 1050; // Offcanvas(1045)より手前に固定して×ボタンを押せるようにする
+    .nav-link {
+      color: lightgray; // PCでは
+      &.active {
+        color: yellowgreen;
+      }
+    }
+  }
+
   // (posts/post)
   & > main {
     margin-bottom: 75px; // footerナビに重ならないよう
@@ -93,28 +115,6 @@ footer {
       .active {
         color: green;
       }
-    }
-  }
-}
-
-#logo {
-  // text-transform: uppercase;
-  font-size: 1.6em;
-  letter-spacing: 2px;
-  font-family: monospace;
-  color: #eaeaea;
-  &:hover {
-    text-decoration: none;
-  }
-}
-
-// アイコンの色
-header .navbar {
-  z-index: 1050; // Offcanvas(1045)より手前に固定して×ボタンを押せるようにする
-  .nav-link {
-    color: lightgray; // PCでは
-    &.active {
-      color: yellowgreen;
     }
   }
 }
