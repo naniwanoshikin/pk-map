@@ -39,24 +39,26 @@
 * フォロー / フォロワー
 
 ### スポット関連
-|タイムライン|ユーザー|
-| :---: | :---: |
-|![タイムライン](https://user-images.githubusercontent.com/67915047/158372178-f114d3a2-51a9-4719-8618-ad869ae6a670.jpg)|![ユーザー](https://github.com/user-attachments/assets/87ebd7d6-b7e1-4853-a8f3-fa710a25b67c)|
-| **投稿・ピンの削除** (Turbo Streams) | **投稿の削除・投稿数の更新** (Turbo Streams) |
-| **ページ番号切り替え** (Turbo Frames) | **もっと見るボタン** (Turbo Streams) |
-
 * **タイムライン**
   * 地図・ピン・吹き出しの表示
   * 検索 オートコンプリート (Places API New)
   * ストリートビュー
-* **ユーザー**
-  * 投稿一覧 / レビュー一覧
-* **投稿詳細**
-  ![投稿詳細](https://user-images.githubusercontent.com/67915047/159012821-92dee965-7d5c-4892-b2d0-cbc16d7b5c10.jpg)
-  <!-- * 国内の住所の抽出 -->
-  * 住所名のメモ化 外部APIの通信量削減 （Solid Cache）
-  * モーダル画面の開閉 (Stimulus)
-  * レビューの投稿/削除 (非同期)
+* **投稿一覧ページ**
+
+|タイムライン|ユーザー|
+| :---: | :---: |
+|![タイムライン](https://user-images.githubusercontent.com/67915047/158372178-f114d3a2-51a9-4719-8618-ad869ae6a670.jpg)|![ユーザー](https://github.com/user-attachments/assets/87ebd7d6-b7e1-4853-a8f3-fa710a25b67c)|
+| **投稿・ピンの削除** (Turbo Streams) | **投稿の削除・投稿数の更新** (Turbo Streams) |
+| **ページ切替ボタン** (Turbo Frames) | **もっと見るボタン** (Turbo Streams) |
+
+
+* **投稿詳細ページ**
+
+|投稿詳細|モーダル画面|
+| :---: | :---: |
+|![投稿詳細](https://user-images.githubusercontent.com/67915047/159012821-92dee965-7d5c-4892-b2d0-cbc16d7b5c10.jpg)|![レビュー](https://github.com/user-attachments/assets/2247d83f-d83c-4cb7-9d07-1b3c3c7ab23c)|
+| **住所名のメモ化** (Solid Cache) | **レビューする** (Turbo Streams) |
+
 
 ### その他
 * クエリ最適化 N+1対策 （Bullet）

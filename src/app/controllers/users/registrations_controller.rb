@@ -2,14 +2,12 @@
 
 module Users
   class RegistrationsController < Devise::RegistrationsController
-    # guest_user_not
+    # ゲストユーザーは更新・削除ができない
     GUEST_EMAILS = %w[
-      example-1@railstutorial.org
-      example-4@railstutorial.org
-      example@railstutorial.org
+      example-1@traceur.org
+      example-2@traceur.org
     ].freeze
 
-    # ゲストユーザーは更新・削除できない
     # rubocop:disable-next Rails/LexicallyScopedActionFilter
     before_action :guest_user_not, only: %i[update destroy]
     # before_action :configure_sign_up_params, only: [:create]
@@ -57,7 +55,7 @@ module Users
       resource.update_without_password(params)
     end
 
-    # 編集後のパス
+    # 編集後
     def after_update_path_for(resource)
       user_path(resource)
     end

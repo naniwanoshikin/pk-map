@@ -101,7 +101,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "レビュー一覧画面からの非同期投稿削除を実装"
+	git commit -m "フラッシュメッセージの出現・消滅アニメーションとDOM削除処理を改善し、ヘッダー高さ基準をSCSS変数化"
 	git push origin map
 # ログ削除
 	docker-compose down
