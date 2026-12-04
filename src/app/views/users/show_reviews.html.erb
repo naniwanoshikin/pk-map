@@ -12,18 +12,19 @@
       <% end %>
       <h2 class="text-dark">レビュー一覧</h2>
     </div>
-    <%# SQL対策 %>
-    <% if @user_review_posts.present? %>
-      <div id="user_posts_list" class="posts">
-        <%# (posts/post) %>
-        <%= render @user_review_posts %>
-      </div>
-      <%# もっと見るボタン %>
-      <div id="view_more_container" class="text-center mt-4 mb-4">
-        <%= render 'shared/view_more_button', items: @user_review_posts %>
-      </div>
-    <% else %>
-      <h2 class="text-muted text-center">まだレビューしていません。</h2>
-    <% end %>
+    <div id="user_posts_area">
+      <% if @user_review_posts.present? %>
+        <div id="user_posts_list" class="posts">
+
+          <%= render partial: 'posts/post', collection: @user_review_posts, locals: { from_timeline_feed: false } %>
+        </div>
+        <%# もっと見るボタン %>
+        <div id="view_more_container" class="text-center mt-4 mb-4">
+          <%= render 'shared/view_more_button', items: @user_review_posts %>
+        </div>
+      <% else %>
+        <h2 class="text-muted text-center">まだレビューしていません。</h2>
+      <% end %>
+    </div>
   </div>
 </div>

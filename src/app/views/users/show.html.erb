@@ -12,11 +12,11 @@
         <h2>レビュー一覧</h2>
       <% end %>
     </div>
-    <%# SQL対策 %>
     <div id="user_posts_area">
       <% if @posts.present? %>
         <div id="user_posts_list" class="posts">
-          <%= render partial: 'posts/post', collection: @posts, locals: { show_avatar: false } %>
+          <%# SQL対策 @posts非同期削除用フラグ ホーム画面からではありません %>
+          <%= render partial: 'posts/post', collection: @posts, locals: { from_timeline_feed: false } %>
         </div>
         <%# もっと見るボタン %>
         <div id="view_more_container" class="text-center mt-4 mb-4">

@@ -22,7 +22,7 @@ down:
 pr:
 	docker system prune
 
-# シェル 出る時: exit
+# シェル ⇆ exit
 bash:
 	docker-compose run --rm web bash
 # コンソール ⇆ exit
@@ -54,6 +54,27 @@ ms:
 # 開発環境
 seed:
 	docker-compose exec -e RAILS_ENV=development web rails db:seed:replant
+# サンプル rails c ⇆ exit or cntrl + D
+sample:
+	docker-compose exec web bin/rails runner "
+		user = User.find_by!(email: 'example-26@traceur.org')
+		user.posts.create!(
+			address: '枇杷島',
+			spot_quality: '悪い'
+		)
+		6.times do
+			user.posts.create!(
+				address: '栄生',
+				spot_quality: '悪い'
+			)
+			user.posts.create!(
+				address: '久屋大通',
+				spot_quality: '普通'
+			)
+		end
+	"
+
+
 
 # 静的解析
 rub:
@@ -80,7 +101,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "ホーム画面とユーザー詳細画面の非同期投稿削除・地図ピン連動・統計更新を実装"
+	git commit -m "レビュー一覧画面からの非同期投稿削除を実装"
 	git push origin map
 # ログ削除
 	docker-compose down

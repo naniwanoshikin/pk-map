@@ -1,4 +1,4 @@
-<%# 投稿単体 (shared/_feed), (users/_show_posts) 引数: post %>
+<%# 投稿単体 (shared/_feed), (users/show) 引数: post %>
 
 <div id="<%= dom_id(post) %>">
   <header id="<%= dom_id(post, :header) %>" class="d-flex align-items-center justify-content-between">
@@ -19,7 +19,7 @@
                 form: { data: { turbo_confirm: 'この投稿を削除しますか？' } },
                 params: {
                   page: params[:page], # ページネーション
-                  from_timeline_feed: local_assigns.fetch(:show_avatar, true) # ホーム画面から削除したら true
+                  from_timeline_feed: local_assigns.fetch(:from_timeline_feed, true) # ホーム画面から削除したらtrue Post(C)_destroy
                 } do %>
               <i class="far fa-trash-alt me-2"></i>削除する
             <% end %>
@@ -54,8 +54,8 @@
   </main>
 
   <footer class="card-footer p-0 bg-white">
-    <%# アバター画像を表示 ⇆ (users/show)にて非表示に設定 %>
-    <% if local_assigns.fetch(:show_avatar, true) %>
+    <%# 自分の投稿以外ならアバター画像を表示 %>
+    <% unless current_user?(post.user) %>
       <div><%= link_to gravatar_for(post.user, size: 30), post.user, data: { turbo_frame: "_top" } %></div>
     <% end %>
     <%# 3分前 %>
