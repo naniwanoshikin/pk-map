@@ -1,23 +1,33 @@
-<%# 投稿を削除 SQL対策 %>
+<%# 一覧画面から投稿を削除 SQL対策 %>
 <%# 1. ホーム画面から削除した時 %>
 <% if params[:from_timeline_feed] == 'true' %>
-  <%# タイムライン一覧を新たに更新 %>
+  <%# タイムラインを新たに更新 %>
   <%= turbo_stream.update "timeline_feed" do %>
     <%= render 'shared/feed' %>
   <% end %>
 <% else %>
-  <%# 2. ユーザー詳細画面から削除した時 %>
+  <%# 2. ユーザー詳細・レビュー一覧画面から削除した時 %>
   <%# 2-1. 該当の投稿カード1枚をDOMから消す %>
   <%= turbo_stream.remove @post %>
-  <%# 2-2. 最後の1件を消したとき %>
-  <% if current_user.posts_count.zero? %>
+
+  <%# 2-2. |投稿数|の更新 %>
+  <%= turbo_stream.replace "user_stats_#{current_user.id}", partial: "shared/stats", locals: { user: current_user } %>
+
+  <%# 2-3. 最後の1件を消したとき %>
+  <% if request.referer&.include?('/show_reviews') %>
+    <%# レビュー一覧なら %>
+    <% if current_user.reviews_count.zero? %>
+      <%= turbo_stream.update "user_posts_area" do %>
+        <h2 class="text-muted text-center">まだレビューしていません。</h2>
+      <% end %>
+    <% end %>
+  <% elsif current_user.posts_count.zero? %>
+    <%# ユーザー一覧なら %>
     <%= turbo_stream.update "user_posts_area", partial: 'users/no_posts', locals: { user: current_user } %>
   <% end %>
-  <%# 2-3. |投稿数|の更新 %>
-  <%= turbo_stream.replace "user_stats_#{current_user.id}", partial: "shared/stats", locals: { user: current_user } %>
 <% end %>
 
-<%# 2. フラッシュメッセージ %>
+<%# 3. フラッシュメッセージ %>
 <%= turbo_stream.update "flash_messages" do %>
   <%= render 'layouts/flash' %>
 <% end %>
