@@ -14,7 +14,7 @@
     <%= render @review %>
   <% end %>
 
-  <%# 2. フラッシュメッセージを表示 %>
+  <%# 2. フラッシュメッセージ %>
   <%= turbo_stream.update "flash_messages" do %>
     <%= render 'layouts/flash' %>
     <%# モーダル内のお片付け Stimulus %>

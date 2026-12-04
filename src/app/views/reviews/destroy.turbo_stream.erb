@@ -1,11 +1,8 @@
 <%# (posts/show)_レビューを削除 %>
-
 <%# 1. レビュー一覧 削除した1件のliだけをDOMから消す %>
 <%= turbo_stream.remove @review %>
 
-<%# 2. フラッシュメッセージエリアを更新 %>
+<%# 2. フラッシュメッセージ %>
 <%= turbo_stream.update "flash_messages" do %>
   <%= render 'layouts/flash' %>
-  <%# Stimulus (flash_behavior_controller.js) %>
-  <div data-controller="flash-behavior"></div>
 <% end %>

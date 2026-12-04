@@ -41,9 +41,9 @@ class Post < ApplicationRecord
     # DBに保存されている値が nil や 0 の場合
     return '取得エラー' if invalid_coordinates?
 
-    # 付箋メモ（キャッシュ）「post_munic_投稿ID_更新日時」という名前
+    # 「post_munic_投稿ID_更新日時」という名前
     cache_key = "post_munic_#{id}_#{updated_at.to_i}"
-    # 付箋メモがあればそれを返し、なければ取得してメモする
+    # 付箋メモ（キャッシュ）があればそれを返し、なければ取得してメモする
     Rails.cache.read(cache_key) || fetch_and_cache_munic(cache_key)
   rescue StandardError => e
     logger.error "Geocoding Error: #{e.message}"

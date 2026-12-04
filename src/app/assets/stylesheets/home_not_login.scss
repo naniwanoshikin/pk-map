@@ -1,6 +1,27 @@
+// ログイン前
+.sotonideyo {
+  // Sprockets では image-url('mie.JPG')
+  background: center/cover url("../images/mie.JPG") rgba(255, 255, 255, 0.7); // webpack
+  background-blend-mode: lighten;
+  height: 55vh;
+  h1 {
+    // font-family: "Yu Gothic", "游ゴシック";
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-weight: 600;
+  }
+}
+
+// (home/about)
+.rails_svg {
+  background: center/cover url("../images/rails.svg") no-repeat  rgba(255, 255, 255, 0.93); // webpack
+  background-blend-mode: lighten;
+  background-size: 75% auto;
+}
+
+
+/* loading */
 // https://qiita.com/nakachan1994/items/87c5b021ab7adb1f22f7
 
-// home
 #loading {
   position: fixed;
   top: 0;

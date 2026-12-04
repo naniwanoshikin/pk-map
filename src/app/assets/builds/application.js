@@ -177,7 +177,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
 
-  // 検索① ターゲット
+  // [地図, 検索, ピン更新(shared/feed), ピン削除(post/destroy)]
   static targets = ["canvas", "autocomplete", "feedUpdater"]
 
   // 型変換 HTMLの data-map-home-xxx-value から自動的に型変換
@@ -188,9 +188,7 @@ __webpack_require__.r(__webpack_exports__);
     apiKey: String,
     feeds: Array
   }
-
   connect() {
-    // this.feedMarkers = [] // フィードのピンを管理する配列
     this.initMapOnLoad()
   }
   // this: コントローラー全体の持ち物 / let(メソッドの中だけのメモ)の代わり
@@ -201,14 +199,12 @@ __webpack_require__.r(__webpack_exports__);
       setTimeout(() => this.initMapOnLoad(), 100)
       return
     }
-    // 地図初期化
     this.initMap()
-    // console.log('Places API (New)')
   }
 
   initMap() {
-    // console.log('home 地図初期化');
-    // (home_pages/home_map)_data-map-home-xxx-value
+    // console.log('地図初期化');
+    // (home_login)_data-map-home-xxx-value
     // static values の値を取得 (this.userLatValue のようにアクセス)
     // 自身の住所
     const userLat = this.userLatValue || 0
@@ -271,6 +267,7 @@ __webpack_require__.r(__webpack_exports__);
     // 吹き出しの生成 実物(インスタンス)
     this.infowindow = new InfoWindow()
 
+    // console.log('Places API (New)')
     // ★ ピンを並べる（初回表示）
     this.renderFeedMarkers()
 
@@ -295,11 +292,11 @@ __webpack_require__.r(__webpack_exports__);
     })
   }
 
-  // ★ ピンだけを並べ替えるメソッド（地図は作り直さない）
+  // ★ ピンだけを並べ替えるメソッド
   renderFeedMarkers() {
     // 地図の描画が遅いため初回はここで終了
     if (!this.map) return
-    // console.log('---ピンを更新---')
+    // console.log('---ピン更新---')
     // 前回のピンが箱に入っていたら、全部片付ける
     if (this.feedMarkers) {
       this.feedMarkers.forEach(marker => { marker.map = null })
@@ -329,6 +326,7 @@ __webpack_require__.r(__webpack_exports__);
         console.warn(`${feed.address} (feedID ${feed.id}) の座標が不正で表示できません`)
         return
       }
+      // 新しいピン
       const targetMarker = new AdvancedMarkerElement({
         map: this.map,
         position: { lat: feedLat, lng: feedLng },
@@ -346,12 +344,10 @@ __webpack_require__.r(__webpack_exports__);
     })
   }
 
-
-  // ★ (shared/feed_paginate)_更新時 「ピンの入れ替え」実行
+  // ★ (shared/feed_paginate)_更新時
   feedUpdaterTargetConnected(element) {
     this.feedsValue = JSON.parse(element.dataset.feeds || "[]")
-    // console.log('ピンの更新')
-    // ピンの入れ替え（既存のピンを消して新しい feeds のピンに更新）
+    // console.log('ピンの入れ替え') // （既存のピンを消して新しい feeds のピンに更新）
     this.renderFeedMarkers()
   }
 

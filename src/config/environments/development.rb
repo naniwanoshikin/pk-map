@@ -79,7 +79,7 @@ Rails.application.configure do
   # SQL対策
   config.after_initialize do
     Bullet.enable = true
-    Bullet.alert = true          # ブラウザにポップアップで警告を出す
+    # Bullet.alert = true          # ポップアップで警告を出す
     Bullet.bullet_logger = true  # log/bullet.log に記録する
     Bullet.console = true        # ブラウザの検証ツール(Console)に警告を出す
     Bullet.rails_logger = true   # Railsのサーバーログに記録する

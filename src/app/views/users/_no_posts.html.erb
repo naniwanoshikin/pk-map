@@ -1,0 +1,9 @@
+<%# (users/show) (posts/destroy.turbo_stream) %>
+<% if current_user?(user) %>
+  <h2 class="mt-4">あなたの知るスポットを投稿しましょう！</h2>
+  <div class="text-center mt-3">
+    <%= link_to "投稿する", new_post_path, class: "btn btn-primary rounded-pill px-4" %>
+  </div>
+<% else %>
+  <h2 class="text-muted text-center mt-4">まだ投稿していません。</h2>
+<% end %>
