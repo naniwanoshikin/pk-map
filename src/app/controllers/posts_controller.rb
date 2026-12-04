@@ -37,9 +37,10 @@ class PostsController < ApplicationController
     respond_to do |format|
       format.turbo_stream do
         flash.now[:alert] = '投稿を削除しました'
-        # ホーム画面からの削除したら (users/show)ではなく
+        # ホーム画面から削除したら
         @feed_items = fetch_updated_feed if params[:from_timeline_feed] == 'true'
       end
+      # 投稿詳細画面から削除したら
       format.html { redirect_to root_url, alert: '投稿を削除しました', status: :see_other }
     end
   end

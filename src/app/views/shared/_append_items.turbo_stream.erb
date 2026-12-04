@@ -1,6 +1,6 @@
 <%# (users/index.turbo_stream, */show_follow.*, */show.*, */show_reviews.*) %>
 
-<%# ul (list_id) の末尾に、新しい li (items) を追加 / (users/show)のみアバター非表示 %>
+<%# ul (list_id) の末尾に、新しい li (items) を追加 / 一覧の追加・削除用 %>
 <%= turbo_stream.append list_id do %>
   <%= render items, local_assigns.fetch(:item_locals, {}) %>
 <% end %>

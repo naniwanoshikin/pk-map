@@ -76,12 +76,15 @@ Rails.application.configure do
   # web-console gem がDockerのネットワークIPをブロックしているだけのメッセージを非表示
   config.web_console.allowed_ips = '172.16.0.0/12'
 
+  # ビュー（パーシャル）の細かい描画ログを非表示にしてSQLを見やすくする
+  config.action_view.logger = nil
+
   # SQL対策
   config.after_initialize do
     Bullet.enable = true
     # Bullet.alert = true          # ポップアップで警告を出す
-    Bullet.bullet_logger = true  # log/bullet.log に記録する
-    Bullet.console = true        # ブラウザの検証ツール(Console)に警告を出す
+    # Bullet.bullet_logger = true  # log/bullet.log に記録する
+    # Bullet.console = true        # ブラウザの検証ツールに警告を出す
     Bullet.rails_logger = true   # Railsのサーバーログに記録する
   end
 end
