@@ -7,8 +7,8 @@
 // サブファイル（../../assets/stylesheets/）
 @use "../../assets/stylesheets/custom";
 @use "../../assets/stylesheets/form";
+@use "../../assets/stylesheets/home_not_login";
 @use "../../assets/stylesheets/home_pages";
-@use "../../assets/stylesheets/loading";
 @use "../../assets/stylesheets/notifications";
 @use "../../assets/stylesheets/posts";
 @use "../../assets/stylesheets/reviews";
@@ -42,24 +42,4 @@ h2 {
 p {
   font-size: 1.1em;
   line-height: 1.7em;
-}
-
-// (home/ログイン前)
-.sotonideyo {
-  // Sprockets では image-url('mie.JPG')
-  background: center/cover url("../images/mie.JPG") rgba(255, 255, 255, 0.7); // webpack
-  background-blend-mode: lighten;
-  height: 55vh;
-  h1 {
-    // font-family: "Yu Gothic", "游ゴシック";
-    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font-weight: 600;
-  }
-}
-
-// (home/about)
-.rails_svg {
-  background: center/cover url("../images/rails.svg") no-repeat  rgba(255, 255, 255, 0.93); // webpack
-  background-blend-mode: lighten;
-  background-size: 75% auto;
 }

@@ -31,7 +31,7 @@ class ReviewsController < ApplicationController
     respond_to do |format|
       # Rails 7 移行のフォーム/ボタン送信リダイレクト
       format.html { redirect_to @post, alert: 'レビューを削除しました', status: :see_other }
-      # JSを介さず、直感的なHTML断片で非同期処理を行う
+      # JSを介さず、直感的なHTML断片で非同期処理
       format.turbo_stream { flash.now[:alert] = 'レビューを削除しました' }
     end
   end

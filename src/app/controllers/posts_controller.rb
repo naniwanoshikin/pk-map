@@ -34,8 +34,14 @@ class PostsController < ApplicationController
 
   def destroy
     @post.destroy
-    flash[:alert] = '投稿を削除しました'
-    redirect_to root_url, status: :see_other
+    respond_to do |format|
+      format.turbo_stream do
+        flash.now[:alert] = '投稿を削除しました'
+        # ホーム画面からの削除したら (users/show)ではなく
+        @feed_items = fetch_updated_feed if params[:from_timeline_feed] == 'true'
+      end
+      format.html { redirect_to root_url, alert: '投稿を削除しました', status: :see_other }
+    end
   end
 
   private
@@ -62,5 +68,16 @@ class PostsController < ApplicationController
   def set_current_user_post
     @post = current_user.posts.find_by(id: params[:id])
     redirect_to root_url if @post.nil?
+  end
+
+  # 削除後のタイムライン6件を取得（空になった2ページ目以降は1つ前のページへ戻す）
+  def fetch_updated_feed
+    base_feed = current_user.feed.includes(:user, :reviews)
+    # 今いるページ (0ページは存在しない = 1ページ目になる)
+    current_page = [params[:page].to_i, 1].max
+
+    items = base_feed.page(current_page).per(6)
+    # 1つ前のページ（例: 5ページ目→4ページ目）に戻す
+    items.to_a.empty? && current_page > 1 ? base_feed.page(current_page - 1).per(6) : items
   end
 end

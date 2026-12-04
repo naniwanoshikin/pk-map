@@ -35,13 +35,17 @@
       <ul id="users_list" class="ps-2">
         <%= render @users %>
       </ul>
-
       <%# もっと見るボタン %>
       <div id="view_more_container" class="text-center mt-4 mb-4">
         <%= render 'shared/view_more_button', items: @users %>
       </div>
     <% else %>
       <p class="text-muted text-center">ユーザーはまだいません</p>
+      <% if current_user?(@user) %>
+      <div class="text-center mt-3">
+        <%= link_to "ユーザーを探す", users_path, class: "btn btn-success rounded-pill px-4" %>
+      </div>
+      <% end %>
     <% end %>
   </div>
 </div>
