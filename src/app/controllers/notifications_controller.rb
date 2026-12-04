@@ -11,7 +11,7 @@ class NotificationsController < ApplicationController
     # rubocop:disable-next Rails/SkipsModelValidations
     unconfirms.where(checked: false).update_all(checked: true)
 
-    # 未読チェック用キャッシュ = 未読は空[]だよ、というメモ箱
+    # 未読チェック用キャッシュ メモ箱 = 未読は空[]だよ
     # helper_右辺にいかない = SQLは走らない
     @unchecked_notifications = []
 

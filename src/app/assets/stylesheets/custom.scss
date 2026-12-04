@@ -1,7 +1,10 @@
+// ヘッダーの高さ基準
+$header_height: 62px;
+
 /* universal */
 
 body {
-  padding-top: 70px;
+  padding-top: $header_height + 8px; // 余白を足す
 }
 
 #logo {
@@ -15,114 +18,10 @@ body {
   }
 }
 
-section {
-  overflow: auto;
-}
-
-footer {
-  ul li a {
-    text-decoration: none;
-  }
-}
-
-/* layouts_container */
-
-// ログイン/アウト, Post, Review 後
-#flash_messages {
-  width: 95%;
-  max-width: 900px;
-  top: 65px;
-  z-index: 1050; // ナビバー(1030)より手前、モーダル(1055)より奥に調整
-  .alert {
-    position: relative; // .btn-close の absolute 基準
-    padding: 12px 36px 12px 14px;
-    color: #696969;
-    &-notice {
-      background: rgba(179, 230, 174, 0.9);
-    }
-    &-alert {
-      background: rgba(255, 208, 208, 0.9);
-    }
-    // [x]ボタン
-    .btn-close {
-      font-size: 0.85rem;
-    }
-  }
-}
-
-// 5秒後に1秒で上がる
-.hidden_up {
-  animation: move 1s ease 5s forwards;
-}
-@keyframes move {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-170px); // 真上にだけ移動
-  }
-}
-
-// ふわっと消える animationが上書き防止用に.hidden_up より下
-.hidden_out {
-  animation: fadeout 0.5s ease-in forwards;
-}
-@keyframes fadeout {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* ---------------------------------------------- */
-/* layouts_container (Main & Footer) */
-/* ---------------------------------------------- */
-.container {
-  // アイコンの色
-  & > header .navbar {
-    z-index: 1050; // Offcanvas(1045)より手前に固定して×ボタンを押せるようにする
-    .nav-link {
-      color: lightgray; // PCでは
-      &.active {
-        color: yellowgreen;
-      }
-    }
-  }
-
-  // (posts/post)
-  & > main {
-    margin-bottom: 75px; // footerナビに重ならないよう
-  }
-
-  & > footer {
-    color: lightgray;
-
-    a {
-      color: gray;
-      &:hover {
-        color: darkgray;
-      }
-    }
-
-    // ログイン後 レスポンシブ スマホのみ
-    .signed_in {
-      height: 70px; // 高さ
-      background: #b0e7d7;
-      padding-bottom: 10px; // ← ここで数値を調整（8px〜12px程度）
-      // アイコンの色
-      .active {
-        color: green;
-      }
-    }
-  }
-}
-
 // サイドバー
 #offcanvasNavbar {
   --bs-offcanvas-width: 70%;
-  top: 64px; // ヘッダーの高さ(60px)に合わせる
+  top: $header_height; // ヘッダーの高さに合わせる
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 
   // スマホで開いた時の文字サイズと色
@@ -138,9 +37,9 @@ footer {
   }
 }
 
-// 背景の暗転（オーバーレイ）もヘッダーの下から適用
+// 背景の暗転（オーバーレイ）: ヘッダーの下から適用
 .offcanvas-backdrop {
-  top: 64px;
+  top: $header_height;
 }
 
 // ハンバーガーボタンのスタイル
@@ -179,19 +78,93 @@ footer {
   }
 }
 
-// (shared/_view_more_button.html)
-// もっと見るボタン
-#view_more_container {
-  // https://jajaaan.co.jp/css/button/
-  a.btn-border {
-    border: 2px solid #000;
-    border-radius: 0;
-    background: #fff;
-    -webkit-box-shadow: 4px 4px 0 #000;
-    box-shadow: 4px 4px 0 #000;
-    &:hover {
-      -webkit-box-shadow: -4px -4px 0 #000;
-      box-shadow: -4px -4px 0 #000;
+section {
+  overflow: auto;
+}
+
+footer {
+  ul li a {
+    text-decoration: none;
+  }
+}
+
+/* layouts_container */
+
+// ログイン/アウト, Post, Review 後
+#flash_messages {
+  width: 95%;
+  max-width: 900px;
+  top: $header-height + 8px; // ヘッダーのすぐ下に少し余白を空けて浮かせる
+  z-index: 1050; // ナビバー(1030)より手前、モーダル(1055)より奥に調整
+  .alert {
+    position: relative; // .btn-close の absolute 基準
+    padding: 12px 36px 12px 14px;
+    color: #696969;
+
+    // ★ 最初は少し上にあって透明にしておく
+    opacity: 0;
+    transform: translateY(-15px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+
+    // ★ JS 元の位置にフワッと降りてくる
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    &-notice {
+      background: rgba(179, 230, 174, 0.9);
+    }
+    &-alert {
+      background: rgba(255, 208, 208, 0.9);
+    }
+    // [x]ボタン
+    .btn-close {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+/* ---------------------------------------------- */
+/* layouts_container (Main & Footer) */
+/* ---------------------------------------------- */
+.container {
+  // アイコンの色
+  & > header .navbar {
+    z-index: 1050; // Offcanvas(1045)より手前に固定して×ボタンを押せるようにする
+    .nav-link {
+      color: lightgray; // PCでは
+      &.active {
+        color: yellowgreen;
+      }
+    }
+  }
+
+  // (posts/post)
+  & > main {
+    margin-bottom: 75px; // footerナビに重ならないよう
+  }
+
+  & > footer {
+    color: lightgray;
+    a {
+      color: gray;
+      &:hover {
+        color: darkgray;
+      }
+    }
+
+    // ログイン後 レスポンシブ スマホのみ
+    .signed_in {
+      height: 70px; // 高さ
+      background: #b0e7d7;
+      padding-bottom: 10px; // ← ここで数値を調整（8px〜12px程度）
+      // アイコンの色
+      .active {
+        color: green;
+      }
     }
   }
 }

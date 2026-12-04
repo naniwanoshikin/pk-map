@@ -55,10 +55,10 @@ class UsersController < ApplicationController
 
   private
 
-  # 対象のユーザーが存在するか確認
+  # 対象のユーザーを確認
   def set_user
     if user_signed_in? && current_user.id == params[:id].to_i
-      # 自分自身ならDB問い合わせをスキップ SQL対策
+      # (DB問い合わせをスキップ SQL対策)
       @user = current_user
     else
       @user = User.find_by(id: params[:id])

@@ -4,48 +4,39 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   // このHTML要素が画面（DOM）に配置された瞬間に自動で1回だけ実行
   connect() {
-    this.initFlash()
+    this.duration = 8000 // 8秒で自動消去
+    this.startTimer()
+
+    // (layouts/_flash) <div data-controller> を、
+    // フワッと出現させる （is-visible）
+    requestAnimationFrame(() => {
+      this.element.classList.add('is-visible')
+    })
   }
 
   // 画面から消える瞬間に自動実行（タイマーの漏れ防止）
   disconnect() {
-    if (this.autoDeleteTimer) {
-      clearTimeout(this.autoDeleteTimer)
-      // console.log('clearTimeout');
-    }
-    if (this.fadeOutTimer) {
-      clearTimeout(this.fadeOutTimer)
-    }
+    // console.log('clearTimeout');
+    clearTimeout(this.autoDeleteTimer)
+    clearTimeout(this.fadeOutTimer)
   }
 
-  initFlash() {
-    // (layouts/_flash) <div data-controller> のこと
-    const flash = this.element;
-
-    // 過去に付与されたCSSクラスをリセット
-    flash.classList.remove('hidden_up', 'hidden_out');
-    // Flashメッセージを表示 review_ajax2回目以降も
-    flash.style.display = "block";
-
-    // 7秒後に自動で隠すタイマー
+  startTimer() {
+    // ?秒後に自動実行
     this.autoDeleteTimer = setTimeout(() => {
-      flash.classList.add('hidden_up'); // CSS 上がる
-    }, 7000);
-
+      this.close()
+    }, this.duration)
   }
 
-  // [×] ボタンが押されたときに実行（data-action="click->flash-behavior#close"）
+  // [×] ボタンが押されたときに実行 (layouts/flash)_action
   close() {
-    const flash = this.element;
-    // console.log("Stimulus [x]が押されました");
-    flash.classList.add('hidden_out'); // CSS 消える
-    clearTimeout(this.autoDeleteTimer); // タイマーをキャンセル
+    // console.log("[x]を押しました");
+    this.element.classList.remove('is-visible') // 表示スイッチをオフ
+    clearTimeout(this.autoDeleteTimer) // タイマーをキャンセル
 
     this.fadeOutTimer = setTimeout(() => {
-      if (flash.classList.contains('hidden_out')) {
-        // console.log("0.5秒後にメッセージ削除");
-        flash.style.display = "none"; // CSSよりも優先される
-      }
-    }, 500); // CSSのアニメーション時間に合わせる
+      // console.log("0.5秒後にHTMLから削除");
+      this.element.remove()
+    }, 500) // 実行時間
   }
 }
