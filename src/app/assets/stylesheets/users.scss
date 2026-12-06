@@ -54,16 +54,15 @@ aside section {
 :is(.profile_edit, .profile_follow) {
   margin: 3px 20px;
   // [フォローする/フォロー中]ボタン
-  input[type="submit"],
-  button.btn {
+  input[type="submit"] {
     margin: 0;
     padding: 6px 8px;
+    width: 100%;
     min-width: 120px; // ボタン幅（110px〜130px）
   }
   // [フォローする] ボタン
   .follow-btn {
     background: #487c38;
-    border: #487c38;
     color: #fff;
   }
   // [フォロー中] ボタン
@@ -71,14 +70,6 @@ aside section {
     // 通常時は「フォロー解除」を隠す
     .label-unfollow {
       display: none;
-    }
-    // タッチ端末（スマホ）でタップ後に色が張り付くのを防ぐ
-    @media (hover: none) {
-      &:hover {
-        color: var(--bs-btn-color);
-        background-color: transparent;
-        border-color: var(--bs-btn-border-color);
-      }
     }
     // マウスがある端末（PC）でホバーしたときだけ「フォロー解除」に切り替える
     @media (hover: hover) {

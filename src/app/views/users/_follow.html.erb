@@ -1,7 +1,7 @@
 <%# [フォローする] ボタン %>
 <%= form_with(model: current_user.active_relationships.build) do |f| %>
   <div><%= hidden_field_tag :followed_id, user.id %></div>
-  <%= f.button type: "submit", class: "btn follow-btn w-100" do %>
+  <%= f.button type: "submit", class: "btn btn-outline-primary follow-btn w-100" do %>
     フォローする
   <% end %>
 <% end %>
