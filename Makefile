@@ -101,7 +101,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "フラッシュメッセージの出現・消滅アニメーションとDOM削除処理を改善し、ヘッダー高さ基準をSCSS変数化"
+	git commit -m "スマホ実機でフォローするボタンが透明になる不具合を修正"
 	git push origin map
 # ログ削除
 	docker-compose down
