@@ -1,4 +1,4 @@
-<%# [follow]ボタン (users/show),(shared/user)  %>
+<%# [follow]ボタン (users/_profile_sidebar.html, */user)  %>
 <div id="follow_form_<%= user.id %>">
   <%# SQL対策 @は配列 Users(C), Relationship(C)より取得 なければDBに問い合わせ %>
   <% relationship = @my_relationships ? @my_relationships.find { |r| r.followed_id == user.id } : current_user.active_relationships.find_by(followed_id: user.id) %>
