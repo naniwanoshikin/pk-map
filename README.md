@@ -10,27 +10,6 @@
 [公開ページ](https://pkmap.onrender.com)
 ※無料プランのため初回起動にやや時間がかかります。
 
-<!-- ## パフォーマンス・運用コスト最適化の取り組み
-サーバーレスDB（Neon）とのネットワーク往復回数（RTT）および外部APIコストを削減するため、Bullet によるクエリ監視のもと全主要画面のチューニングを実施しました。
-
-<details>
-<summary><strong>具体的な改善実績と数値（クリックで詳細を表示）</strong></summary>
-
-* 投稿削除（`posts/destroy`・ホーム画面）: **11クエリ ➔ 10クエリ / 完了時間 565ms ➔ 173ms（約3.3倍速）**
-* 投稿削除（`posts/destroy`・ユーザー詳細）: **11クエリ ➔ 6クエリ（約45%削減） / 完了時間 325ms ➔ 94ms（約3.5倍速）**
-* **単一カラムインデックスによるソート負荷軽減**: ホームタイムラインの新着順取得（`ORDER BY created_at DESC`）に合わせ `posts.created_at` へ単一カラムインデックスを追加し、投稿一覧取得SQL（`Post Load`）の実行時間を **4.1ms ➔ 1.9ms（約54%短縮）** に改善。データ増加時も全件ソート（フルスキャン）が発生しない設計を実現。
-* **HTML通信量の削減（JSONシリアライズ最適化）**: 地図用JSONの出力項目を必須4カラムに限定し、データサイズを **1,743バイト ➔ 509バイト（約71%削減）** に低減。
-* **Google Maps API 課金・通信量の削減**: Turbo Frames ＋ Stimulus によるピン（`AdvancedMarkerElement`）の差分更新。画面遷移時のマップ読み込み課金を初回1回のみに抑制。
-* **サブクエリ化によるSQL高速化**: ホームフィードの多重 `LEFT OUTER JOIN` ＋ `DISTINCT` をサブクエリへ改善し、投稿取得SQLの実行時間を **57.3ms ➔ 1.8ms（約32倍速）** に短縮。
-* **DBキャッシュによる外部API課金・通信量削減（Solid Cache）**: 詳細住所取得（Geocoding API）の結果を PostgreSQL（`solid_cache_entries`）に永続キャッシュ化し、再デプロイ後もAPI再通信ゼロ・描画時間を **378.7ms ➔ 219.9ms（約42%短縮）** に改善。
-* **一括処理・カウンターキャッシュ活用**: `counter_cache` の導入、kaminari の `.without_count` 活用、さらに `insert_all` / `delete_all` / `delete_by` による一括DB操作でデータ増大時もクエリ数が増えない設計を実現。
-  * ユーザー一覧（`users/index`）: **16クエリ ➔ 4クエリ（75%削減）**
-  * ユーザー詳細（`users/show`）: **19クエリ ➔ 5クエリ（約74%削減）**
-  * フォロー一覧（`following` / `followers`）: **19クエリ ➔ 6クエリ（約68%削減）**
-  * レビュー削除（`reviews/destroy`）: **12クエリ ➔ 9クエリ / 完了時間 1850ms ➔ 319ms（約5.8倍速）**
-</details> -->
-
-
 ## 実装機能
 
 ### ユーザー関連
@@ -43,13 +22,14 @@
   * 地図・ピン・吹き出しの表示
   * 検索 オートコンプリート (Places API New)
   * ストリートビュー
+  * 投稿とピンの削除 (Turbo Streams)
 * **投稿一覧ページ**
 
-|タイムライン|ユーザー|
+|タイムライン|ユーザー画面|
 | :---: | :---: |
-|![タイムライン](https://user-images.githubusercontent.com/67915047/158372178-f114d3a2-51a9-4719-8618-ad869ae6a670.jpg)|![ユーザー](https://github.com/user-attachments/assets/87ebd7d6-b7e1-4853-a8f3-fa710a25b67c)|
-| **投稿・ピンの削除** (Turbo Streams) | **投稿の削除・投稿数の更新** (Turbo Streams) |
+|![タイムライン](https://user-images.githubusercontent.com/67915047/158372178-f114d3a2-51a9-4719-8618-ad869ae6a670.jpg)|![ユーザー画面](https://github.com/user-attachments/assets/87ebd7d6-b7e1-4853-a8f3-fa710a25b67c)|
 | **ページ切替ボタン** (Turbo Frames) | **もっと見るボタン** (Turbo Streams) |
+| **単一の索引** | **複合の索引** |
 
 
 * **投稿詳細ページ**
@@ -94,17 +74,166 @@
 * **本番環境**: Render (Docker Web Service / Auto-Deploy)
 * **バージョン管理 / CI**: Git / GitHub / GitHub Actions
 
+<details>
+<summary><strong>インフラ構成図</strong></summary>
+
+```mermaid
+graph LR
+  User["ユーザー<br>(ブラウザ)"]
+
+  subgraph GitHub
+    Repo["GitHub リポジトリ"]
+    Actions["GitHub Actions<br>(RuboCop)"]
+  end
+
+  subgraph Render["Render (Docker Web Service)"]
+    Rails["Ruby on Rails 8.0<br>(Puma / Hotwire)"]
+  end
+
+  subgraph Neon["Neon (Serverless PostgreSQL 17)"]
+    DB[("PostgreSQL<br>アプリデータ")]
+    Cache[("Solid Cache<br>Geocodingキャッシュ")]
+  end
+
+  subgraph GCP["Google Cloud Platform"]
+    BrowserAPI["ブラウザ用API (リファラ制限)<br>・Maps JavaScript API<br>・Places API (New)<br>・Street View Static API"]
+    ServerAPI["サーバー用API<br>・Geocoding API"]
+  end
+
+  User -->|HTTPSリクエスト| Rails
+  User -->|地図・検索・画像表示| BrowserAPI
+  Rails <-->|SQLクエリ| DB
+  Rails <-->|キャッシュ読み書き| Cache
+  Rails -->|初回のみ住所変換| ServerAPI
+  Repo -->|Push| Actions
+  Repo -->|Auto-Deploy| Rails
+```
+</details>
+
+<details>
+<summary><strong>ER図</strong></summary>
+カウンターキャッシュ（`posts_count`, `reviews_count`, `following_count`, `followers_count`）によるクエリ削減と、`solid_cache_entries` による外部API（Geocoding API）レスポンスの永続キャッシュを組み込んだ設計です。
+
+```mermaid
+erDiagram
+  users ||--o{ posts : "投稿する"
+  users ||--o{ reviews : "レビューする"
+  posts ||--o{ reviews : "レビューされる"
+  users ||--o{ goods : "高評価する"
+  reviews ||--o{ goods : "高評価される"
+  users ||--o{ bads : "低評価する"
+  reviews ||--o{ bads : "低評価される"
+  users ||--o{ relationships : "フォロー・フォロワー"
+  users ||--o{ notifications : "通知を送る・受け取る"
+  posts ||--o{ notifications : "通知対象"
+  reviews ||--o{ notifications : "通知対象"
+
+  users {
+    bigint id PK
+    string name
+    string email "UK"
+    string address
+    float latitude
+    float longitude
+    boolean admin
+    integer posts_count "カウンターキャッシュ"
+    integer reviews_count "カウンターキャッシュ"
+    integer following_count "カウンターキャッシュ"
+    integer followers_count "カウンターキャッシュ"
+  }
+
+  posts {
+    bigint id PK
+    bigint user_id FK
+    text content
+    string address
+    float latitude
+    float longitude
+    string spot_quality
+    text_array spot_type "PostgreSQL配列(公園/スロープ/鉄棒)"
+    integer reviews_count "カウンターキャッシュ"
+  }
+
+  reviews {
+    bigint id PK
+    bigint user_id FK
+    bigint post_id FK
+    string content
+    integer score
+  }
+
+  goods {
+    bigint id PK
+    bigint user_id FK
+    bigint review_id FK
+  }
+
+  bads {
+    bigint id PK
+    bigint user_id FK
+    bigint review_id FK
+  }
+
+  relationships {
+    bigint id PK
+    integer follower_id "UK(複合)"
+    integer followed_id "UK(複合)"
+  }
+
+  notifications {
+    bigint id PK
+    integer visitor_id
+    integer visited_id
+    integer post_id
+    integer review_id
+    string action
+    boolean checked
+  }
+
+  solid_cache_entries {
+    bigint id PK
+    binary key "Geocoding APIリクエストキー"
+    binary value "キャッシュ済み市区町村名"
+    bigint key_hash "UK"
+    integer byte_size
+  }
+```
+</details>
+
+## 今後の課題
+* Rails 8.1 へのバージョンアップ、構造化イベントレポートの導入
+* **スポット評価による絞り込み検索の実装**: ラジオボタン（砂場・スロープ・鉄棒）によるリアルタイム抽出と、`spot_quality` カラムへのインデックス最適化
+
 <!-- * その他 -->
   <!-- * Visual Studio Code -->
   <!-- インフラ構成図 -->
-  <!-- * drawio -->
   <!-- ファビコン -->
   <!-- * Adobe Fresco -->
   <!-- * System spec -->
   <!-- * Request spec -->
 
----
+<!-- ## パフォーマンス・運用コスト最適化の取り組み
+サーバーレスDB（Neon）とのネットワーク往復回数（RTT）および外部APIコストを削減するため、Bullet によるクエリ監視のもと全主要画面のチューニングを実施しました。
 
+<details>
+<summary><strong>具体的な改善実績と数値（クリックで詳細を表示）</strong></summary>
+
+* 投稿削除（`posts/destroy`・ホーム画面）: **11クエリ ➔ 10クエリ / 完了時間 565ms ➔ 173ms（約3.3倍速）**
+* 投稿削除（`posts/destroy`・ユーザー詳細）: **11クエリ ➔ 6クエリ（約45%削減） / 完了時間 325ms ➔ 94ms（約3.5倍速）**
+* **単一カラムインデックスによるソート負荷軽減**: ホームタイムラインの新着順取得（`ORDER BY created_at DESC`）に合わせ `posts.created_at` へ単一カラムインデックスを追加し、投稿一覧取得SQL（`Post Load`）の実行時間を **4.1ms ➔ 1.9ms（約54%短縮）** に改善。データ増加時も全件ソート（フルスキャン）が発生しない設計を実現。
+* **HTML通信量の削減（JSONシリアライズ最適化）**: 地図用JSONの出力項目を必須4カラムに限定し、データサイズを **1,743バイト ➔ 509バイト（約71%削減）** に低減。
+* **Google Maps API 課金・通信量の削減**: 画面遷移時のマップ読み込み課金を初回1回のみに抑制。
+* **サブクエリ化によるSQL高速化**: ホームフィードの多重 `LEFT OUTER JOIN` ＋ `DISTINCT` をサブクエリへ改善し、投稿取得SQLの実行時間を **57.3ms ➔ 1.8ms（約32倍速）** に短縮。
+* **DBキャッシュによる外部API課金・通信量削減（Solid Cache）**: 詳細住所取得（Geocoding API）の結果を PostgreSQL（`solid_cache_entries`）に永続キャッシュ化し、再デプロイ後もAPI再通信ゼロ・描画時間を **378.7ms ➔ 219.9ms（約42%短縮）** に改善。
+* **一括処理・カウンターキャッシュ活用**: `counter_cache` の導入、kaminari の `.without_count` 活用、さらに `insert_all` / `delete_all` / `delete_by` による一括DB操作でデータ増大時もクエリ数が増えない設計を実現。
+  * ユーザー一覧（`users/index`）: **16クエリ ➔ 4クエリ（75%削減）**
+  * ユーザー詳細（`users/show`）: **19クエリ ➔ 5クエリ（約74%削減）**
+  * フォロー一覧（`following` / `followers`）: **19クエリ ➔ 6クエリ（約68%削減）**
+  * レビュー削除（`reviews/destroy`）: **12クエリ ➔ 9クエリ / 完了時間 1850ms ➔ 319ms（約5.8倍速）**
+</details> -->
+
+
+---
 ## バージョン移行履歴
 | 環境 | 初期 | 現在 | 今後 |
 | :--- | :--- | :--- | :--- |
@@ -116,8 +245,3 @@
 | **テンプレート** | slim | **ERB** | -  |
 | **本番環境** | heroku | Render + Neon | AWS (ECS)  |
 <!-- | **Rspec** | 3.10 | 6.1.5 | 7.x  | -->
-
-## 今後の課題
-* Rails 8.1 へのバージョンアップ、構造化イベントレポートの導入
-* **スポット評価による絞り込み検索の実装**: ラジオボタン（砂場・スロープ・鉄棒）によるリアルタイム抽出と、`spot_quality` カラムへのインデックス最適化
-* ER図 (カウンターキャッシュやSolid Cacheの仕組み)
