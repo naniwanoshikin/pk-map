@@ -12427,6 +12427,7 @@ aside section .user_stats_box strong {
 }
 :is(.profile_edit, .profile_follow) .follow-btn {
   background: #487c38;
+  border: #487c38;
   color: #fff;
 }
 :is(.profile_edit, .profile_follow) .unfollow-btn .label-unfollow {
