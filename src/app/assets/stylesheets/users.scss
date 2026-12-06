@@ -54,10 +54,10 @@ aside section {
 :is(.profile_edit, .profile_follow) {
   margin: 3px 20px;
   // [フォローする/フォロー中]ボタン
-  input[type="submit"] {
+  input[type="submit"],
+  button.btn {
     margin: 0;
     padding: 6px 8px;
-    width: 100%;
     min-width: 120px; // ボタン幅（110px〜130px）
   }
   // [フォローする] ボタン
