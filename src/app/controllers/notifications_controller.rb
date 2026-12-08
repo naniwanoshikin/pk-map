@@ -22,7 +22,7 @@ class NotificationsController < ApplicationController
                                .without_count
 
     respond_to do |format|
-      format.html # ▶︎初回(index.html)
+      format.html # 初回
       format.turbo_stream # 「もっと見る」が押された時
     end
   end

@@ -101,7 +101,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "スマホ実機でフォローするボタンが透明になる不具合を修正"
+	git commit -m "Upgrade Rails to 8.1.4.1"
 	git push origin map
 # ログ削除
 	docker-compose down
