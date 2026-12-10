@@ -6,21 +6,21 @@
 人気のスポットを紹介するサービスです。
 ```
 
-## 公開ページ
-[公開ページ](https://pkmap.onrender.com)
+### [公開ページ](https://pkmap.onrender.com)
 ※無料プランのため初回起動にやや時間がかかります。
 
 ## 実装機能
 
 ### ユーザー関連
 * ユーザー登録・編集 Devise
+* ユーザー一覧・検索 Turbo Frames
 * ゲストログイン
 * フォロー / フォロワー
 
 ### スポット関連
 * **タイムライン**
   * 地図・ピン・吹き出しの表示
-  * 検索 オートコンプリート (Places API New)
+  * オートコンプリート (Places API New)
   * ストリートビュー
   * 投稿とピンの削除 (Turbo Streams)
 * **投稿一覧ページ**
@@ -50,13 +50,11 @@
 ---
 
 ## 今後の課題
-* **スポット評価による絞り込み検索の実装**: ラジオボタン（砂場・スロープ・鉄棒）によるリアルタイム抽出と、`spot_quality` カラムへのインデックス最適化
-* 構造化イベントレポートの導入
-
+* **スポット評価による絞り込み検索(AND)の実装**: チェックボックス（砂場・スロープ・鉄棒）によるリアルタイム抽出と、`spot_type` カラムへのGINインデックス最適化
 
 ## 使用技術
 ### フロントエンド
-* **マークアップ / CSS**: HTML, ERB / Sass / Bootstrap 5.3.8
+* **マークアップ / スタイリング**: HTML, ERB / Sass / Bootstrap 5.3.8
 * **言語**: JavaScript
 * **フレームワーク**: Stimulus
 * **ビルドツール**: webpack
@@ -92,7 +90,7 @@ graph LR
   end
 
   subgraph Render["Render (Docker Web Service)"]
-    Rails["Ruby on Rails 8.0<br>(Puma / Hotwire)"]
+    Rails["Ruby on Rails 8.1<br>(Puma / Hotwire)"]
   end
 
   subgraph Neon["Neon (Serverless PostgreSQL 17)"]

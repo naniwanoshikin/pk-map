@@ -134,6 +134,11 @@ class User < ApplicationRecord
   #   bads.find_by(review_id: review.id)&.destroy
   # end
 
+  # Ransackで検索を許可するカラム
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[name]
+  end
+
   # --- 7. 通知 ---------------
 
   # selfがuserにフォローを通知 Relationships(C)

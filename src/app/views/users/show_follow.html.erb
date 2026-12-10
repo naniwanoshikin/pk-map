@@ -2,33 +2,9 @@
 <% provide(:title, @title) %>
 
 <div class="row">
-  <aside class="col-md-5">
-
-    <section class="mt-3">
-      <%= render 'shared/user_info', user: @user %>
-    </section>
-
-    <%# 統計情報 %>
-    <section class="mt-0">
-      <%= render 'shared/stats', user: @user %>
-    </section>
-
-    <%# アイコン一覧群 %>
-    <% if @users.present? %>
-      <div class="d-flex flex-wrap align-items-center mt-2 mb-2  ms-1">
-        <% @users.each do |user| %>
-          <%= link_to gravatar_for(user, size: 30), user %>
-        <% end %>
-
-        <%# 総件数が表示件数(Users(C)_per())より多い場合 %>
-        <% if @users.total_count > @users.limit_value %>
-          <span class="text-muted small ms-1" title="他 <%= @users.total_count - @users.limit_value %> 人">ほか</span>
-        <% end %>
-
-      </div>
-    <% end %>
-  </aside>
-
+  <%# 左側 %>
+  <%= render 'users/profile_sidebar', show_avatars: true %>
+  <%# 右側 %>
   <div class="col-md-7">
     <h2 class="mt-3 mb-3"><%= @title %></h2>
     <% if @users.present? %>
