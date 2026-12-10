@@ -5,16 +5,15 @@
 外で運動できる所を探しませんか。
 人気のスポットを紹介するサービスです。
 ```
-
 ### [公開ページ](https://pkmap.onrender.com)
-※無料プランのため初回起動にやや時間がかかります。
+無料プランのため初回起動にやや時間がかかります。
+ゲストログインボタンがあります。
 
 ## 実装機能
 
 ### ユーザー関連
-* ユーザー登録・編集 Devise
-* ユーザー一覧・検索 Turbo Frames
-* ゲストログイン
+* ユーザー登録・編集 (Devise)
+* ユーザー一覧・検索 (Turbo Frames)
 * フォロー / フォロワー
 
 ### スポット関連
@@ -41,7 +40,7 @@
 
 
 ### その他
-* クエリ最適化 N+1対策 （Bullet）
+* クエリ最適化・N+1対策 (Bullet)
 * ドロワー (Bootstrap)
 * ページネーション (kaminari)
 * フラッシュ (Stimulus)
@@ -50,7 +49,7 @@
 ---
 
 ## 今後の課題
-* **スポット評価による絞り込み検索(AND)の実装**: チェックボックス（砂場・スロープ・鉄棒）によるリアルタイム抽出と、`spot_type` カラムへのGINインデックス最適化
+* **スポット評価による絞り込み検索の実装**: チェックボックス（砂場・スロープ・鉄棒）によるリアルタイム抽出 (AND検索) と、`spot_type` カラムへのGINインデックス最適化
 
 ## 使用技術
 ### フロントエンド
@@ -65,9 +64,10 @@
 * **認証**: Devise 5.0.4
 * **キャッシュ**: Solid Cache (PostgreSQL)
 * **静的解析**: RuboCop (rubocop-rails)
-* **テスト**: RSpec 6.1.5
+* **テスト**: RSpec 8.1.0
 
 ### 外部API: Google Cloud
+* **APIコスト・不正利用対策**: 1日300回のリクエスト上限（割り当て）を設定
 * **ブラウザ側（リファラ制限）**: Maps JavaScript API / Places API (New) / Street View Static API
 * **サーバー側（Solid Cache）**: Geocoding API
 
@@ -107,7 +107,7 @@ graph LR
   User -->|地図・検索・画像表示| BrowserAPI
   Rails <-->|SQLクエリ| DB
   Rails <-->|キャッシュ読み書き| Cache
-  Rails -->|初回のみ住所変換| ServerAPI
+  Rails -->|未キャッシュ時のみ住所変換| ServerAPI
   Repo -->|Push| Actions
   Repo -->|Auto-Deploy| Rails
 ```
@@ -242,4 +242,4 @@ erDiagram
 | **ビルド** | Webpacker | **webpack** | -  |
 | **テンプレート** | slim | **ERB** | -  |
 | **本番環境** | heroku | Render + Neon | AWS (ECS)  |
-<!-- | **Rspec** | 3.10 | 6.1.5 | 7.x  | -->
+<!-- | **Rspec** | 3.10 | 8.1.0 | - | -->

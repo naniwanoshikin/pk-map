@@ -237,7 +237,7 @@ export default class extends Controller {
     }
   }
 
-  // ★ 4. 地図の移動 + ピン立て 共通
+  // ★ 地図を移動 + ピン立てメソッド
   moveMapAndSetMarker(location, title) {
     if (!this.map) return
     // 選択された位置へスムース移動＆ズーム

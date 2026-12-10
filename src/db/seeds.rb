@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# Geocodingを一時的に無効化 最後に一旦戻す
+# Post.skip_callback(:validation, :after, :geocode, raise: false)
+
 # 管理ユーザー
 user0 = User.guest0
 # ゲスト
@@ -8,14 +11,17 @@ user1 = User.guest1
 user2 = User.guest2
 
 # 一般ユーザー n=0..27 -> example-3 ~ 30
+last_names  = %w[佐藤 鈴木 高橋 田中 伊藤 渡辺 山本 中村 小林 加藤 吉田 山田 佐々木 山口 松本]
+first_names = %w[翔太 蓮 大翔 陽翔 湊 樹 悠真 結衣 陽菜 葵 凛 紬 芽依 美咲 健太]
+pk_cities = %w[大阪市 住之江 扇町 鶴見緑地 天王寺 アルカイックホール 明治村 犬山城 名古屋市 岐阜市 神戸市 尼崎市 八尾市 大垣市]
+
 extra_users = 28.times.map do |n|
   email = "example-#{n + 3}@traceur.org"
 
   User.find_or_create_by!(email: email) do |user|
-    user.name                  = Faker::Name.name
-    user.password              = 'parkour'
-    user.address               = Faker::Address.city
-    # https://github.com/faker-ruby/faker
+    user.name     = "#{last_names.sample} #{first_names.sample}"
+    user.password = 'parkour'
+    user.address  = pk_cities[n % pk_cities.size]
   end
 end
 
@@ -155,7 +161,7 @@ end
 
   reviews.each do |reviewer, score, his_content, good_users|
     # 複数のreviewerがそのpostにreviewする
-    review = reviewer.reviews.create!(
+    review = reviewer.reviews.find_or_create_by!(
       post_id: post.id,     # レビュー先の投稿
       content: his_content, # レビュー文
       score: score          # 点数
@@ -164,6 +170,9 @@ end
 
     # good_userがそのreviewを高評価
     good_users.each do |good_user|
+      # すでに評価していたら以下をスキップ
+      next if good_user.good?(review)
+
       good_user.good(review)
       good_user.notify_to_good!(review) # 通知
     end
@@ -172,3 +181,6 @@ end
 
 # rubocop:disable-next Rails/Output
 puts "seed 投入完（User: #{User.count}件, Post: #{Post.count}件, Review: #{Review.count}件）"
+
+# Post(M)
+Post.set_callback(:validation, :after, :geocode, if: -> { address.present? && will_save_change_to_address? && errors.blank? })

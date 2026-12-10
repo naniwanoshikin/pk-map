@@ -103,7 +103,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "ユーザー一覧にRansackとTurboFrameを用いた非同期検索機能を追加"
+	git commit -m "シードデータの脱Faker化・Geocoderのキャッシュ有効化"
 	git push origin map
 # ログ削除
 	docker-compose down

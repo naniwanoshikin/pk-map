@@ -30,13 +30,12 @@ gem 'geocoder'    # 緯度経度
 gem 'net-smtp', require: false
 gem 'net-imap', require: false
 gem 'net-pop', require: false
-
-gem 'faker'       # 10
-# gem 'image_processing', '~> 1.2'
+# gem 'image_processing', '~> 1.2' # 画像のリサイズ
 # gem 'html2slim'   # 6 Slim変換
 
 
 group :development, :test do
+  gem 'faker'       # 10
   gem 'debug', platforms: [:mri, :windows]
   gem 'pry-rails'         # 5
   gem 'pry-byebug'        # 7

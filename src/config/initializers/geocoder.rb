@@ -23,8 +23,10 @@ Geocoder.configure(
   # distances: :linear          # :spherical or :linear
 
   # Cache configuration
-  # cache_options: {
-  #   expiration: 2.days,
-  #   prefix: 'geocoder:'
-  # }
+  # 投稿時の座標取得
+  cache: Rails.cache,
+  cache_options: {
+    expiration: 30.days,
+    prefix: 'geocoder:'
+  }
 )

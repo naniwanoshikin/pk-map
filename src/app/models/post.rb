@@ -41,8 +41,8 @@ class Post < ApplicationRecord
     # DBに保存されている値が nil や 0 の場合
     return '取得エラー' if invalid_coordinates?
 
-    # 「post_munic_投稿ID_更新日時」という名前
-    cache_key = "post_munic_#{id}_#{updated_at.to_i}"
+    # （同じ住所なら他の人の投稿でもAPIを叩かない）
+    cache_key = "post_munic_address_#{address}"
     # 付箋メモ（キャッシュ）があればそれを返し、なければ取得してメモする
     Rails.cache.read(cache_key) || fetch_and_cache_munic(cache_key)
   rescue StandardError => e
