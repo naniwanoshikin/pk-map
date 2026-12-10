@@ -12419,26 +12419,18 @@ aside section .user_stats_box strong {
 :is(.profile_edit, .profile_follow) {
   margin: 3px 20px;
 }
-:is(.profile_edit, .profile_follow) input[type=submit],
-:is(.profile_edit, .profile_follow) button.btn {
+:is(.profile_edit, .profile_follow) input[type=submit] {
   margin: 0;
   padding: 6px 8px;
+  width: 100%;
   min-width: 120px;
 }
 :is(.profile_edit, .profile_follow) .follow-btn {
   background: #487c38;
-  border: #487c38;
   color: #fff;
 }
 :is(.profile_edit, .profile_follow) .unfollow-btn .label-unfollow {
   display: none;
-}
-@media (hover: none) {
-  :is(.profile_edit, .profile_follow) .unfollow-btn:hover {
-    color: var(--bs-btn-color);
-    background-color: transparent;
-    border-color: var(--bs-btn-border-color);
-  }
 }
 @media (hover: hover) {
   :is(.profile_edit, .profile_follow) .unfollow-btn:hover {

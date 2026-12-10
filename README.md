@@ -6,21 +6,21 @@
 人気のスポットを紹介するサービスです。
 ```
 
-## 公開ページ
-[公開ページ](https://pkmap.onrender.com)
+### [公開ページ](https://pkmap.onrender.com)
 ※無料プランのため初回起動にやや時間がかかります。
 
 ## 実装機能
 
 ### ユーザー関連
 * ユーザー登録・編集 Devise
+* ユーザー一覧・検索 Turbo Frames
 * ゲストログイン
 * フォロー / フォロワー
 
 ### スポット関連
 * **タイムライン**
   * 地図・ピン・吹き出しの表示
-  * 検索 オートコンプリート (Places API New)
+  * オートコンプリート (Places API New)
   * ストリートビュー
   * 投稿とピンの削除 (Turbo Streams)
 * **投稿一覧ページ**
@@ -49,16 +49,19 @@
 
 ---
 
+## 今後の課題
+* **スポット評価による絞り込み検索(AND)の実装**: チェックボックス（砂場・スロープ・鉄棒）によるリアルタイム抽出と、`spot_type` カラムへのGINインデックス最適化
+
 ## 使用技術
 ### フロントエンド
-* **マークアップ / CSS**: HTML, ERB / Sass / Bootstrap 5.3.8
+* **マークアップ / スタイリング**: HTML, ERB / Sass / Bootstrap 5.3.8
 * **言語**: JavaScript
 * **フレームワーク**: Stimulus
 * **ビルドツール**: webpack
 
 ### バックエンド
 * **言語**: Ruby 3.4.13
-* **フレームワーク**: Ruby on Rails 8.0.5.2
+* **フレームワーク**: Ruby on Rails 8.1.4.1
 * **認証**: Devise 5.0.4
 * **キャッシュ**: Solid Cache (PostgreSQL)
 * **静的解析**: RuboCop (rubocop-rails)
@@ -87,7 +90,7 @@ graph LR
   end
 
   subgraph Render["Render (Docker Web Service)"]
-    Rails["Ruby on Rails 8.0<br>(Puma / Hotwire)"]
+    Rails["Ruby on Rails 8.1<br>(Puma / Hotwire)"]
   end
 
   subgraph Neon["Neon (Serverless PostgreSQL 17)"]
@@ -200,13 +203,8 @@ erDiagram
 ```
 </details>
 
-## 今後の課題
-* Rails 8.1 へのバージョンアップ、構造化イベントレポートの導入
-* **スポット評価による絞り込み検索の実装**: ラジオボタン（砂場・スロープ・鉄棒）によるリアルタイム抽出と、`spot_quality` カラムへのインデックス最適化
-
 <!-- * その他 -->
   <!-- * Visual Studio Code -->
-  <!-- インフラ構成図 -->
   <!-- ファビコン -->
   <!-- * Adobe Fresco -->
   <!-- * System spec -->
@@ -237,7 +235,7 @@ erDiagram
 ## バージョン移行履歴
 | 環境 | 初期 | 現在 | 今後 |
 | :--- | :--- | :--- | :--- |
-| **Rails** | 6.0.4 | **8.0.5.2** | 8.1 |
+| **Rails** | 6.0.4 | **8.1.4.1** | - |
 | **Ruby** | 2.7.6 | **3.4.13** | - |
 | **Bootstrap** | 3.4.1, 4.6.1 | **5.3.8** | - |
 | **JS** | jQuery 3.6.0| **バニラJS Stimulus** | -  |

@@ -3,12 +3,35 @@
 
 <h2>ユーザー一覧</h2>
 
-<ul id="users_list" class="list-unstyled m-0 px-2">
-  <%= render @users %>
-  <%# (users/_user) %>
-</ul>
+<%= turbo_frame_tag "users_results", target: "_top" do %>
+  <%# 検索フォーム %>
+  <div class="px-2 mb-3">
+    <%= search_form_for @q, url: users_path do |f| %>
+      <div class="input-group">
+        <%= f.text_field :name_cont, placeholder: "ユーザー名", class: "form-control" %>
+        <% if params[:q].present? %>
+          <%= link_to users_path, class: "btn btn-outline-secondary" do %>
+            <i class="fas fa-times"></i>
+          <% end %>
+        <% end %>
+        <%= button_tag type: "submit", class: "btn btn-primary" do %>
+          <i class="fas fa-search"></i>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
 
-<%# もっと見るボタン %>
-<div id="view_more_container" class="text-center my-4">
-  <%= render 'shared/view_more_button', items: @users %>
-</div>
+  <% if @users.present? %>
+    <ul id="users_list" class="list-unstyled m-0 px-2">
+      <%= render @users %>
+      <%# (users/_user) %>
+    </ul>
+
+    <%# もっと見るボタン %>
+    <div id="view_more_container" class="text-center my-4">
+      <%= render 'shared/view_more_button', items: @users %>
+    </div>
+  <% else %>
+    <p class="text-center text-muted my-5">該当するユーザーが見つかりませんでした。</p>
+  <% end %>
+<% end %>

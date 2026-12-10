@@ -8,7 +8,7 @@ Bundler.require(*Rails.groups)
 
 module App
   class Application < Rails::Application
-    # Rails 7.1 オートロード設定を追加
+    # Rails 7.1 オートロード設定
     config.autoload_lib(ignore: %w(assets tasks))
 
     # Initialize configuration defaults for originally generated Rails version.
@@ -35,7 +35,6 @@ module App
 
     # 認証トークンをremoteフォームに埋め込む 14
     config.action_view.embed_authenticity_token_in_remote_forms = true
-
 
     # バリデーションエラー時の class="field_with_errors" 生成をしない
     config.action_view.field_error_proc = Proc.new { |html_tag, instance| html_tag.html_safe }
