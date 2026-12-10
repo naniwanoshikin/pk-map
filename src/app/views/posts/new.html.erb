@@ -14,11 +14,22 @@
             <%# application_helper %>
             <%= f.label :address, 'スポット名', class: form_label_class(@post, :address) %>
             <small class="text-danger">＊必須</small>
-            <%= f.text_field :address, placeholder: "例: 鶴見緑地", autocomplete: "off",
+            <%= f.text_field :address, placeholder: "つるみ公園", autocomplete: "off",
             class: form_control_class(@post, :address) %>
           </div>
 
-          <%# 2. ラジオボタン %>
+          <%# 2. チェックボックス %>
+          <div class="mb-3">
+            <%= f.label :spot_type, 'スポットの系統', class: "fw-bold form-label d-block" %>
+            <% %w(ジャンプ ラシェ 鉄棒 レール 壁).each do |spot| %>
+              <div class="form-check form-check-inline">
+                <%= f.check_box :spot_type, { multiple: true, class: "form-check-input" }, spot, false %>
+                <%= f.label :spot_type, spot, value: spot, class: "form-check-label" %>
+              </div>
+            <% end %>
+          </div>
+
+          <%# 3. ラジオボタン %>
           <div class="mb-3">
             <div>
               <%= f.label :spot_quality, 'スポットの質', class: form_label_class(@post, :spot_quality) %>
@@ -32,21 +43,10 @@
             <% end %>
           </div>
 
-          <%# 3. チェックボックス %>
-          <div class="mb-3">
-            <%= f.label :spot_type, 'タイプ', class: "fw-bold form-label d-block" %>
-            <% %w(公園 スロープ 鉄棒).each do |spot| %>
-              <div class="form-check form-check-inline">
-                <%= f.check_box :spot_type, { multiple: true, class: "form-check-input" }, spot, false %>
-                <%= f.label :spot_type, spot, value: spot, class: "form-check-label" %>
-              </div>
-            <% end %>
-          </div>
-
           <%# 4. テキストエリア %>
           <div class="mb-3">
             <%= f.label :content, 'スポット詳細', class: "fw-bold form-label" %>
-            <%= f.text_area :content, placeholder: "鉄棒がきれい", class: "form-control" %>
+            <%= f.text_area :content, placeholder: "高い鉄棒がある", class: "form-control" %>
           </div>
 
           <div class="mt-4">
