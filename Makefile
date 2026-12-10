@@ -55,8 +55,8 @@ ms:
 seed:
 	docker-compose exec -e RAILS_ENV=development web rails db:seed:replant
 # サンプル rails c ⇆ exit or cntrl + D
-sample:
-	docker-compose exec web bin/rails runner "
+sample1:
+	docker-compose exec web bin/rails runner '
 		user = User.find_by!(email: 'example-26@traceur.org')
 		user.posts.create!(
 			address: '枇杷島',
@@ -72,7 +72,9 @@ sample:
 				spot_quality: '普通'
 			)
 		end
-	"
+	'
+sample2:
+	docker-compose exec web bin/rails runner '20.times { |i| User.create!(name: "鮫島 #{i + 1}", email: "samejima#{i + 1}@traceur.org", password: "parkour", password_confirmation: "parkour") }'
 
 
 
@@ -101,7 +103,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "Upgrade Rails to 8.1.4.1"
+	git commit -m "ユーザー一覧にRansackとTurboFrameを用いた非同期検索機能を追加"
 	git push origin map
 # ログ削除
 	docker-compose down

@@ -9,11 +9,13 @@ class UsersController < ApplicationController
 
   # ユーザー一覧
   def index
-    @users = User.order(:id).page(params[:page]).per(12).without_count
+    # 検索
+    @q = User.ransack(params[:q])
+    @users = @q.result.order(:id).page(params[:page]).per(12).without_count
   end
 
   def show
-    @posts = @user.posts.recent.includes(:reviews).page(params[:page]).per(6).without_count # SQL対策
+    @posts = @user.posts.recent.includes(:reviews).page(params[:page]).per(6).without_count
 
     respond_to do |format|
       format.html
@@ -55,18 +57,18 @@ class UsersController < ApplicationController
 
   private
 
-  # 対象のユーザーを確認
+  # 対象のユーザーを確認 SQL対策として分岐
   def set_user
     if user_signed_in? && current_user.id == params[:id].to_i
-      # (DB問い合わせをスキップ SQL対策)
       @user = current_user
     else
+      # (DB問い合わせ)
       @user = User.find_by(id: params[:id])
       redirect_to root_url if @user.nil?
     end
   end
 
-  # SQL対策 フォロー中のデータを一括先読み (users/_follow_form)
+  # フォロー中のデータを一括先読み (users/_follow_form) SQL対策
   def set_my_relationships
     @my_relationships = current_user.active_relationships.to_a if user_signed_in?
   end

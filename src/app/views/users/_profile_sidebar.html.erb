@@ -1,4 +1,4 @@
-<%# (/show, /show_reviews) %>
+<%# (/show, /show_reviews, /show_follow) %>
 <%# プロフィール %>
 <aside class="col-md-5">
   <%# ユーザー情報 %>
@@ -21,6 +21,20 @@
     <%# [follow] ボタン %>
     <div class="profile_follow">
       <%= render 'follow_form', user: @user if user_signed_in? %>
+    </div>
+  <% end %>
+
+  <%# アイコン一覧群 (show_follow)のみ適用 %>
+  <% if local_assigns[:show_avatars] && @users.present? %>
+    <div class="d-flex flex-wrap align-items-center mt-4 mb-2 ms-1">
+      <% @users.each do |user| %>
+        <%= link_to gravatar_for(user, size: 30), user %>
+      <% end %>
+
+      <%# 総件数が表示件数(Users(C)_per())より多い場合 %>
+      <% if @users.total_count > @users.limit_value %>
+        <span class="text-muted small ms-1" title="他 <%= @users.total_count - @users.limit_value %> 人">ほか</span>
+      <% end %>
     </div>
   <% end %>
 </aside>
