@@ -2,8 +2,8 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
 
-  // [地図, 検索, ピン更新(shared/feed), ピン削除(post/destroy)]
-  static targets = ["canvas", "autocomplete", "feedUpdater"]
+  // [地図(div id='pkmap'), 検索, ピン更新(shared/feed), 現在へジャンプボタン]
+  static targets = ["canvas", "autocomplete", "feedUpdater", "currentLocationBtn"]
 
   // 型変換 HTMLの data-map-home-xxx-value から自動的に型変換
   static values = {
@@ -115,6 +115,10 @@ export default class extends Controller {
         this.infowindow.open({ anchor: userMarker, map: this.map })
       }
     })
+    // 現在地へジャンプボタンの配置場所
+    if (this.hasCurrentLocationBtnTarget) {
+      this.map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(this.currentLocationBtnTarget)
+    }
   }
 
   // ★ ピンだけを並べ替えるメソッド
@@ -237,6 +241,61 @@ export default class extends Controller {
     }
   }
 
+  // ★ 現在地へジャンプ（ブラウザ標準GPS機能のみ使用・API課金ゼロ）
+  moveToCurrentLocation(event) {
+    if (!navigator.geolocation) {
+      alert('お使いのブラウザは現在地の取得に対応していません')
+      return
+    }
+
+    // 押されたボタン
+    const button = event.currentTarget
+    const originalHtml = button.innerHTML
+    // ボタンを読み込み中表示に切り替える
+    button.disabled = true
+    button.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> 現在地を取得中...'
+
+    // ボタンを元の表示に戻す関数 成功失敗関わらず
+    const resetButton = () => {
+      button.disabled = false
+      button.innerHTML = originalHtml
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        // 箱も地図本体も揃っていなければ何もしない（Turbo対策）
+        if (!this.hasCanvasTarget || !this.map) return
+
+        const currentLocation = {
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        }
+
+        // 地図を移動してピンを立てるメソッド
+        this.moveMapAndSetMarker(currentLocation, '現在地')
+
+        resetButton()
+      },
+      (error) => {
+        console.warn('現在地取得エラー:', error.code, error.message)
+        if (error.code === 1) {
+          alert('位置情報の利用がブロックされています。位置情報を「許可」してください。')
+        } else if (error.code === 2) {
+          alert('現在地を特定できませんでした。Wi-Fiがオンになっているか、OSの位置情報サービスがオンか確認してください。')
+        } else if (error.code === 3) {
+          alert('現在地の取得がタイムアウトしました。もう一度お試しください。')
+        } else {
+          alert('現在地を取得できませんでした。')
+        }
+        resetButton()
+      },
+      {
+        enableHighAccuracy: true, // できるだけ正確な位置を取る
+        timeout: 10000            // 10秒待ってダメなら諦める
+      }
+    )
+  }
+
   // ★ 地図を移動 + ピン立てメソッド
   moveMapAndSetMarker(location, title) {
     if (!this.map) return
@@ -254,7 +313,6 @@ export default class extends Controller {
       title: title
     })
   }
-
 
   // 吹き出し表示 共通
   openBalloon(targetMarker, feedData) {
