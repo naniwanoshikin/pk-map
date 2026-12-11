@@ -11900,7 +11900,6 @@ body {
 #offcanvasNavbar {
   --bs-offcanvas-width: 70%;
   top: 62px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 @media (max-width: 767.98px) {
   #offcanvasNavbar .nav-link {
@@ -11949,6 +11948,28 @@ section {
 
 footer ul li a {
   text-decoration: none;
+}
+
+/* dropdown-toggle */
+[id^=post_] .dropdown-menu,
+header[role=banner] .dropdown-menu {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  pointer-events: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: auto;
+}
+[id^=post_] .dropdown-menu.show,
+header[role=banner] .dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* layouts_container */
