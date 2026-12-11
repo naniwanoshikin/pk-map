@@ -20,6 +20,7 @@
 * **タイムライン**
   * 地図・ピン・吹き出しの表示
   * オートコンプリート (Places API New)
+  * 現在地へジャンプ
   * ストリートビュー
   * 投稿とピンの削除 (Turbo Streams)
 * **投稿一覧ページ**
@@ -49,8 +50,22 @@
 ---
 
 ## 今後の課題
-* **スポット評価による絞り込み検索の実装**: チェックボックス（砂場・スロープ・鉄棒）によるリアルタイム抽出 (AND検索) と、`spot_type` カラムへのGINインデックス最適化
+* 地図上の「このエリアで再検索」ボタン
+* **スポット評価による絞り込み検索の実装**: チェックボックス（ラシェ・レール・鉄棒）によるリアルタイム抽出 (AND検索) と、`spot_type` カラムへのGINインデックス最適化
 
+### バージョン移行履歴
+| 環境 | 初期 | 現在 | 今後 |
+| :--- | :--- | :--- | :--- |
+| **Rails** | 6.0.4 | **8.1.4.1** | - |
+| **Ruby** | 2.7.6 | **3.4.13** | - |
+| **Bootstrap** | 3.4.1, 4.6.1 | **5.3.8** | - |
+| **JS** | jQuery 3.6.0| **バニラJS Stimulus** | -  |
+| **ビルド** | Webpacker | **webpack** | -  |
+| **テンプレート** | slim | **ERB** | -  |
+| **本番環境** | heroku | Render + Neon | AWS (ECS)  |
+<!-- | **Rspec** | 3.10 | 8.1.0 | - | -->
+
+---
 ## 使用技術
 ### フロントエンド
 * **マークアップ / スタイリング**: HTML, ERB / Sass / Bootstrap 5.3.8
@@ -67,7 +82,7 @@
 * **テスト**: RSpec 8.1.0
 
 ### 外部API: Google Cloud
-* **APIコスト・不正利用対策**: 1日300回のリクエスト上限（割り当て）を設定
+* **コスト・不正利用対策**: リクエスト上限（1日300回まで）を設定
 * **ブラウザ側（リファラ制限）**: Maps JavaScript API / Places API (New) / Street View Static API
 * **サーバー側（Solid Cache）**: Geocoding API
 
@@ -153,7 +168,7 @@ erDiagram
     float latitude
     float longitude
     string spot_quality
-    text_array spot_type "PostgreSQL配列(公園/スロープ/鉄棒)"
+    text_array spot_type "PostgreSQL配列(ラシェ/レール/鉄棒)"
     integer reviews_count "カウンターキャッシュ"
   }
 
@@ -229,17 +244,3 @@ erDiagram
   * フォロー一覧（`following` / `followers`）: **19クエリ ➔ 6クエリ（約68%削減）**
   * レビュー削除（`reviews/destroy`）: **12クエリ ➔ 9クエリ / 完了時間 1850ms ➔ 319ms（約5.8倍速）**
 </details> -->
-
-
----
-## バージョン移行履歴
-| 環境 | 初期 | 現在 | 今後 |
-| :--- | :--- | :--- | :--- |
-| **Rails** | 6.0.4 | **8.1.4.1** | - |
-| **Ruby** | 2.7.6 | **3.4.13** | - |
-| **Bootstrap** | 3.4.1, 4.6.1 | **5.3.8** | - |
-| **JS** | jQuery 3.6.0| **バニラJS Stimulus** | -  |
-| **ビルド** | Webpacker | **webpack** | -  |
-| **テンプレート** | slim | **ERB** | -  |
-| **本番環境** | heroku | Render + Neon | AWS (ECS)  |
-<!-- | **Rspec** | 3.10 | 8.1.0 | - | -->
