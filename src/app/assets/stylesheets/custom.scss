@@ -22,12 +22,11 @@ body {
 #offcanvasNavbar {
   --bs-offcanvas-width: 70%;
   top: $header_height; // ヘッダーの高さに合わせる
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
 
-  // スマホで開いた時の文字サイズと色
+  // スマホで開いた時
   @media (max-width: 767.98px) {
     .nav-link {
-      font-size: 1.3em; // スマホメニューの文字サイズ
+      font-size: 1.3em;
       color: #222;
 
       &:hover {
@@ -88,6 +87,38 @@ footer {
   }
 }
 
+/* dropdown-toggle */
+// (posts/_post)_投稿カード内, ヘッダー（PC歯車メニュー）
+
+// ドロップダウンボタン メニューが滑らかに開閉
+[id^="post_"] .dropdown-menu,
+header[role="banner"] .dropdown-menu {
+  // メニューが閉じている状態
+  display: block; // 常に配置（アニメーションさせるため）
+  opacity: 0; // 最初は透明
+  visibility: hidden; // 透明なときに誤ってクリックできないようにする
+  transform: translateY(-6px); // 少しだけ上にずらして待機
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s; // 0.2秒かけて滑らかに変化
+  pointer-events: none; // 閉じている間はマウス反応を無効化
+
+  // ⬇︎メニューの横ズレを防止
+  position: absolute;
+  top: 100%; // ボタンの真下に固定
+  right: 0; // 右端にピタッと固定（これで横にズレなくなる）
+  left: auto; // BootstrapのJSによる横位置の上書きを防ぐ
+
+  // メニューが開いている状態 Bootstrapが自動で「.show」をつけている
+  &.show {
+    opacity: 1; // くっきり表示
+    visibility: visible; // クリックできるようにする
+    transform: translateY(0); // 元の正しい位置にスーッと降りてくる
+    pointer-events: auto; // マウス反応を有効化
+  }
+}
+
 /* layouts_container */
 
 // ログイン/アウト, Post, Review 後
@@ -135,7 +166,7 @@ footer {
   & > header .navbar {
     z-index: 1050; // Offcanvas(1045)より手前に固定して×ボタンを押せるようにする
     .nav-link {
-      color: lightgray; // PCでは
+      color: lightgray; // PC
       &.active {
         color: yellowgreen;
       }
