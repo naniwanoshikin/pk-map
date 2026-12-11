@@ -103,7 +103,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "シードデータの脱Faker化・Geocoderのキャッシュ有効化"
+	git commit -m "ホーム画面の地図に現在地へジャンプするボタンを追加"
 	git push origin map
 # ログ削除
 	docker-compose down

@@ -45,6 +45,19 @@
         data-map-home-target="canvas">
     </div>
 
+    <%# 現在地へ移動するボタン %>
+    <div class="d-grid mt-3">
+      <%= button_tag type: "button",
+                      class: "btn btn-primary btn-sm shadow-sm m-2",
+                      title: "現在地へ移動",
+                      data: {
+                      map_home_target: "currentLocationBtn",
+                      action: "click->map-home#moveToCurrentLocation"
+                      } do %>
+        <i class="fas fa-location-arrow"></i>
+      <% end %>
+    </div>
+
     <h2>スポット一覧</h2>
     <div id="timeline_feed">
       <%= render 'shared/feed' %>
