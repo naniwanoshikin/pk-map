@@ -12256,10 +12256,19 @@ footer .n-circle {
 
 .posts {
   list-style: none;
-  margin-top: 20px;
+  margin-top: 18px;
   display: grid;
   gap: 10px 5px;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+@media (min-width: 992px) {
+  .posts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.posts [id^=post_] {
+  display: flex;
+  flex-direction: column;
 }
 .posts > div {
   padding: 10px;
@@ -12291,6 +12300,7 @@ footer .n-circle {
 .posts footer {
   display: flex;
   align-items: flex-end;
+  margin-top: auto;
 }
 .posts footer .gravatar {
   margin-right: 10px;
@@ -12469,6 +12479,10 @@ aside section .user_stats_box strong {
 
 .spot_list {
   font-size: 1em;
+}
+.spot_list h2 {
+  margin-top: 18px;
+  margin-bottom: 12px;
 }
 
 #view_more_container a.btn-border {

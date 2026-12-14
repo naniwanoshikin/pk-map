@@ -20,8 +20,11 @@
 
           <%# 2. チェックボックス %>
           <div class="mb-3">
-            <%= f.label :spot_type, 'スポットの系統', class: "fw-bold form-label d-block" %>
-            <% %w(ジャンプ ラシェ 鉄棒 レール 壁).each do |spot| %>
+            <div>
+              <%= f.label :spot_type, '何がある？', class: form_label_class(@post, :spot_type) %>
+              <small class="text-danger">＊必須</small>
+            </div>
+            <% %w(ジャンプ フリップ 芝生 ラシェ 高鉄 鉄棒 レール 壁 ワークアウト).each do |spot| %>
               <div class="form-check form-check-inline">
                 <%= f.check_box :spot_type, { multiple: true, class: "form-check-input" }, spot, false %>
                 <%= f.label :spot_type, spot, value: spot, class: "form-check-label" %>
@@ -32,8 +35,7 @@
           <%# 3. ラジオボタン %>
           <div class="mb-3">
             <div>
-              <%= f.label :spot_quality, 'スポットの質', class: form_label_class(@post, :spot_quality) %>
-              <small class="text-danger">＊必須</small>
+              <%= f.label :spot_quality, 'スポットの質', class: "fw-bold form-label d-block" %>
             </div>
             <% %w(良い 普通 悪い).each do |quality| %>
               <div class="form-check form-check-inline">

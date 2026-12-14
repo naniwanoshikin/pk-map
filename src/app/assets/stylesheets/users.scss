@@ -92,6 +92,10 @@ aside section {
 // 投稿一覧 (users/show, show_reviews)
 .spot_list {
   font-size: 1em;
+  h2 {
+    margin-top: 18px;
+    margin-bottom: 12px;
+  }
 }
 
 // (shared/_view_more_button.html) (notifications/index)
