@@ -59,6 +59,61 @@ window.Stimulus   = application
 
 /***/ },
 
+/***/ "./app/javascript/controllers/clipboard_controller.js"
+/*!************************************************************!*\
+  !*** ./app/javascript/controllers/clipboard_controller.js ***!
+  \************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @hotwired/stimulus */ "./node_modules/@hotwired/stimulus/dist/stimulus.js");
+
+
+// (posts/show)
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
+  // HTML側から「コピーしたい文字」を受け取る設定
+  static values = { content: String }
+
+  // そのボタンが画面から消えるときにタイマーを片付ける（Turbo対策）
+  disconnect() {
+    clearTimeout(this.feedbackTimer)
+  }
+
+  copy(event) {
+    // ボタンがリンクやフォームの中にあっても、ページ移動などを防ぐ
+    event.preventDefault()
+
+    // ブラウザの一時メモ帳（クリップボード）に文字を書き込む
+    navigator.clipboard.writeText(this.contentValue).then(() => {
+      this.showFeedback(this.element)
+    })
+  }
+
+  // ボタンを押した直後に「コピー完了」と伝える演出
+  // this.element: data-controller="clipboard" をつけたボタン自身
+  showFeedback(button) {
+    const originalHTML = button.innerHTML
+    button.innerHTML = '<i class="fas fa-copy"></i> コピー完了'
+    button.disabled = true
+
+    // すでにタイマーが動いていたらリセットする
+    clearTimeout(this.feedbackTimer)
+
+    // 2秒後に元のボタン表示に戻す
+    this.feedbackTimer = setTimeout(() => {
+      button.innerHTML = originalHTML
+      button.disabled = false
+    }, 2000)
+  }
+}) }.default;
+
+
+/***/ },
+
 /***/ "./app/javascript/controllers/flash_behavior_controller.js"
 /*!*****************************************************************!*\
   !*** ./app/javascript/controllers/flash_behavior_controller.js ***!
@@ -117,6 +172,29 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./app/javascript/controllers/hello_controller.js"
+/*!********************************************************!*\
+  !*** ./app/javascript/controllers/hello_controller.js ***!
+  \********************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @hotwired/stimulus */ "./node_modules/@hotwired/stimulus/dist/stimulus.js");
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
+  connect() {
+    this.element.textContent = "Hello World!"
+  }
+}) }.default;
+
+
+/***/ },
+
 /***/ "./app/javascript/controllers/index.js"
 /*!*********************************************!*\
   !*** ./app/javascript/controllers/index.js ***!
@@ -126,11 +204,13 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _application__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./application */ "./app/javascript/controllers/application.js");
-/* harmony import */ var _flash_behavior_controller__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./flash_behavior_controller */ "./app/javascript/controllers/flash_behavior_controller.js");
-/* harmony import */ var _map_home_controller__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./map_home_controller */ "./app/javascript/controllers/map_home_controller.js");
-/* harmony import */ var _map_show_controller__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./map_show_controller */ "./app/javascript/controllers/map_show_controller.js");
-/* harmony import */ var _modal_closer_controller__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modal_closer_controller */ "./app/javascript/controllers/modal_closer_controller.js");
-/* harmony import */ var _star_review_controller__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./star_review_controller */ "./app/javascript/controllers/star_review_controller.js");
+/* harmony import */ var _clipboard_controller__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./clipboard_controller */ "./app/javascript/controllers/clipboard_controller.js");
+/* harmony import */ var _flash_behavior_controller__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./flash_behavior_controller */ "./app/javascript/controllers/flash_behavior_controller.js");
+/* harmony import */ var _hello_controller__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./hello_controller */ "./app/javascript/controllers/hello_controller.js");
+/* harmony import */ var _map_home_controller__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./map_home_controller */ "./app/javascript/controllers/map_home_controller.js");
+/* harmony import */ var _map_show_controller__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./map_show_controller */ "./app/javascript/controllers/map_show_controller.js");
+/* harmony import */ var _modal_closer_controller__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modal_closer_controller */ "./app/javascript/controllers/modal_closer_controller.js");
+/* harmony import */ var _star_review_controller__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./star_review_controller */ "./app/javascript/controllers/star_review_controller.js");
 // This file is auto-generated by ./bin/rails stimulus:manifest:update
 // Run that command whenever you add a new controller or create them with
 // ./bin/rails generate stimulus controllerName
@@ -138,19 +218,25 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("flash-behavior", _flash_behavior_controller__WEBPACK_IMPORTED_MODULE_1__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("clipboard", _clipboard_controller__WEBPACK_IMPORTED_MODULE_1__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("map-home", _map_home_controller__WEBPACK_IMPORTED_MODULE_2__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("flash-behavior", _flash_behavior_controller__WEBPACK_IMPORTED_MODULE_2__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("map-show", _map_show_controller__WEBPACK_IMPORTED_MODULE_3__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("hello", _hello_controller__WEBPACK_IMPORTED_MODULE_3__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("modal-closer", _modal_closer_controller__WEBPACK_IMPORTED_MODULE_4__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("map-home", _map_home_controller__WEBPACK_IMPORTED_MODULE_4__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("star-review", _star_review_controller__WEBPACK_IMPORTED_MODULE_5__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("map-show", _map_show_controller__WEBPACK_IMPORTED_MODULE_5__["default"])
+
+;
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("modal-closer", _modal_closer_controller__WEBPACK_IMPORTED_MODULE_6__["default"])
+
+;
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("star-review", _star_review_controller__WEBPACK_IMPORTED_MODULE_7__["default"])
 
 
 /***/ },

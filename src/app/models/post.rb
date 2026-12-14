@@ -8,7 +8,7 @@ class Post < ApplicationRecord
   has_many :notifications, dependent: :delete_all # SQL対策
 
   validates :address, presence: true
-  validates :spot_quality, presence: true
+  validates :spot_type, presence: true
   # validates :content, presence: true, length: { maximum: 140 }
 
   # ジオコーディングを実行
