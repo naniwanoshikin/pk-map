@@ -5,8 +5,9 @@
     <h5 class="m-0 text-truncate" title="<%= post.address %>"><%= post.address %></h5>
     <%# 削除する %>
     <% if current_user?(post.user) %>
-      <div class="dropdown ms-2">
-        <button class="btn btn-sm btn-link text-muted text-decoration-none p-0"
+      <%# 高さ調整用に使用: d-flex lh-1 %>
+      <div class="dropdown ms-2 d-flex">
+        <button class="btn btn-sm btn-link text-muted text-decoration-none p-0 lh-1"
                 type="button"
                 data-bs-toggle="dropdown"
                 <%# メニュー下ずれを防止 %>
@@ -21,7 +22,7 @@
                 form: { data: { turbo_confirm: 'この投稿を削除しますか？' } },
                 params: {
                   page: params[:page], # ページネーション
-                  from_timeline_feed: local_assigns.fetch(:from_timeline_feed, true) # ホーム画面から削除したらtrue Post(C)_destroy
+                  from_timeline_feed: local_assigns.fetch(:from_timeline_feed, true) # ホーム画面から削除したらtrue Post_destroy
                 } do %>
               <i class="far fa-trash-alt me-2"></i>削除する
             <% end %>
@@ -50,8 +51,15 @@
       <%# 画像 遅延読み込み posts(H) %>
       <%= image_tag streetview_image_ulr(post), alt: post.address, loading: "lazy" %>
 
-      <%# 文章 %>
+      <%# 情報 %>
       <div class="content text-truncate"><%= post.content %></div>
+      <% if post.spot_type.present? %>
+      <div class="my-1 d-block">
+        <% post.spot_type.each do |t| %>
+          <span class="badge bg-secondary"><%= t %></span>
+        <% end %>
+      </div>
+    <% end %>
     <% end %>
   </main>
 

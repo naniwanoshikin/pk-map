@@ -1,5 +1,17 @@
-<%# 投稿詳細 Posts(C) %>
-<h2><%= @post.address %></h2>
+<%# 投稿詳細 %>
+<% if @post.address.present? %>
+  <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 mb-1">
+    <h2 class="mb-3"><%= @post.address %></h2>
+    <button type="button"
+            class="btn btn-outline-secondary btn-sm"
+            data-controller="clipboard"
+            data-clipboard-content-value="<%= @post.address %>"
+            data-action="click->clipboard#copy"
+            title="スポットをコピー">
+      <i class="far fa-copy"></i>コピー
+    </button>
+  </div>
+<% end %>
 
 <div class="container">
   <div class="row">
@@ -43,8 +55,15 @@
           <%= simple_format @post.content, {}, wrapper_tag: :span %>
           <%# Post(M) %>
           <div class=" mt-2">場所：<%= @post.munic %></div>
+          <% if @post.spot_type.present? %>
+            <div class=" mt-2">タイプ：
+              <% @post.spot_type.each do |t| %>
+                <span class="badge bg-secondary me-1"><%= t %></span>
+              <% end %>
+            </div>
+          <% end %>
           <% if @post.spot_quality.present? %>
-            <div class=" mt-2">芝生：<%= @post.spot_quality %></div>
+            <div class=" mt-2">スポットの質：<%= @post.spot_quality %></div>
           <% end %>
         </div>
 

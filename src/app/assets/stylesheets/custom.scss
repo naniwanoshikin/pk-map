@@ -199,3 +199,10 @@ header[role="banner"] .dropdown-menu {
     }
   }
 }
+
+// 超大画面のときの最大幅をさらに広げる
+// @media (min-width: 1400px) {
+//   .container {
+//     max-width: 1600px; // 標準の1320pxから広げる
+//   }
+// }

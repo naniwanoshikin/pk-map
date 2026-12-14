@@ -1,11 +1,19 @@
-// (posts/_post), (users/show)
+// (shared/feed), (users/show)
 .posts {
   list-style: none;
-  margin-top: 20px;
+  margin-top: 18px;
   display: grid;
   gap: 10px 5px; // 余白
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-
+  // PCの時だけ 3列
+  @media (min-width: 992px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  // (posts/_post),
+  [id^="post_"] {
+    display: flex;
+    flex-direction: column;
+  }
   & > div {
     padding: 10px;
     border: 1px solid #e8e8e8;
@@ -38,6 +46,7 @@
   footer {
     display: flex;
     align-items: flex-end;
+    margin-top: auto; // 上の余白を広げ下端へ押し下げる
     .gravatar {
       margin-right: 10px;
     }
