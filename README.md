@@ -83,7 +83,7 @@
 
 ### 外部API: Google Cloud
 * **コスト・不正利用対策**: リクエスト上限（1日300回まで）を設定
-* **ブラウザ側（リファラ制限）**: Maps JavaScript API / Places API (New) / Street View Static API
+* **ブラウザ側（リファラ制限）**: Maps JavaScript API / Places API (New) / Street View Static API（スクリプト読み込みは、地図使用ページのみに限定）
 * **サーバー側（Solid Cache）**: Geocoding API
 
 ### データベース & インフラ
@@ -230,6 +230,8 @@ erDiagram
 
 <details>
 <summary><strong>具体的な改善実績と数値（クリックで詳細を表示）</strong></summary>
+
+* **フロントエンド通信量・初期表示の最適化（Lazy Load / APIスクリプト限定）**: 画像への `loading="lazy"` と縦横サイズ指定の追加、および Google Maps JS の読み込みを地図使用ページのみに限定し、不要ページの通信回数を **45回 ➔ 36回**、リソース総量を **3.5MB ➔ 1.9MB（約46%削減）**、レイアウトズレ（CLS）を **0** に改善。
 
 * 投稿削除（`posts/destroy`・ホーム画面）: **11クエリ ➔ 10クエリ / 完了時間 565ms ➔ 173ms（約3.3倍速）**
 * 投稿削除（`posts/destroy`・ユーザー詳細）: **11クエリ ➔ 6クエリ（約45%削減） / 完了時間 325ms ➔ 94ms（約3.5倍速）**

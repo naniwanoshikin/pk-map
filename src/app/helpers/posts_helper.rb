@@ -13,7 +13,7 @@ module PostsHelper
   end
 
   # (posts/_post)
-  def streetview_image_ulr(post, size: '640x480')
+  def streetview_image_url(post, size: '640x480')
     params = {
       size: size,
       heading: 160,

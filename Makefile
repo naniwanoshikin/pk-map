@@ -103,7 +103,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "投稿詳細の住所コピー機能追加とスポットタイプ必須化・カードUI改善"
+	git commit -m "画像の遅延読み込みとサイズ指定、GoogleMapsJSのページ別最適化"
 	git push origin map
 # ログ削除
 	docker-compose down

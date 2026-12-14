@@ -86,6 +86,9 @@ export default class extends Controller {
     const img = document.createElement('img')
     img.src = `https://maps.googleapis.com/maps/api/streetview?size=400x300&heading=160&fov=120&location=${lat},${lng}&key=${this.apiKeyValue}`
     img.alt = this.contentValue
+    img.width = 400
+    img.height = 300
+    img.loading = 'lazy'
 
     wrapper.append(span, img)
     return wrapper
