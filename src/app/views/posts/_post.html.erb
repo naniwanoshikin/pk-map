@@ -48,8 +48,8 @@
         </div>
       </div>
 
-      <%# 画像 遅延読み込み posts(H) %>
-      <%= image_tag streetview_image_ulr(post), alt: post.address, loading: "lazy" %>
+      <%# 画像 遅延読み込み Posts(H) %>
+      <%= image_tag streetview_image_url(post), alt: post.address, loading: "lazy", width: 640, height: 480 %>
 
       <%# 情報 %>
       <div class="content text-truncate"><%= post.content %></div>
