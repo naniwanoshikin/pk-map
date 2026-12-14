@@ -9,6 +9,13 @@ module UsersHelper
     gravatar_id = Digest::MD5.hexdigest(user.email.downcase)
     default_type = GRAVATAR_DEFAULTS[user.id.to_i % GRAVATAR_DEFAULTS.size]
     gravatar_url = "https://secure.gravatar.com/avatar/#{gravatar_id}?s=#{size}&d=#{default_type}"
-    image_tag(gravatar_url, alt: user.name, class: 'gravatar rounded-circle')
+    image_tag(
+      gravatar_url,
+      alt: user.name,
+      class: 'gravatar rounded-circle',
+      width: size,
+      height: size,
+      loading: 'lazy'
+    )
   end
 end

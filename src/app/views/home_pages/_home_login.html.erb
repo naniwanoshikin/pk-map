@@ -1,3 +1,8 @@
+<%# (layouts/_head_tags.html.erb)_地図 %>
+<% content_for :head do %>
+  <script src="https://maps.googleapis.com/maps/api/js?key=<%= ENV['GOOGLE_MAP_API'] %>&libraries=marker,places&loading=async" defer></script>
+<% end %>
+
 <%# (home_pages/home) ホーム画面 ログイン後 %>
 <%# 検索エリア<aside> と地図・タイムライン<main> の両方を、1人の司令官（map-home コントローラー）でまとめて操縦するため先頭に置いている %>
 <div class="row"

@@ -587,7 +587,7 @@ __webpack_require__.r(__webpack_exports__);
 
   // Street View画像のHTMLを作る共通部品
   streetViewImgTag(lat, lng) {
-    return `<img src="https://maps.googleapis.com/maps/api/streetview?size=640x480&heading=160&fov=120&location=${lat},${lng}&key=${this.apiKeyValue}" loading="lazy">`
+    return `<img src="https://maps.googleapis.com/maps/api/streetview?size=640x480&heading=160&fov=120&location=${lat},${lng}&key=${this.apiKeyValue}" width="640" height="480" loading="lazy">`
   }
 }) }.default;
 
@@ -602,10 +602,13 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
 /* harmony import */ var _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @hotwired/stimulus */ "./node_modules/@hotwired/stimulus/dist/stimulus.js");
 
 // コードの意味: map_home_controller.js
-/* harmony default export */ __webpack_exports__["default"] = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
 
   static values = {
     lat: Number,
@@ -691,6 +694,9 @@ __webpack_require__.r(__webpack_exports__);
     const img = document.createElement('img')
     img.src = `https://maps.googleapis.com/maps/api/streetview?size=400x300&heading=160&fov=120&location=${lat},${lng}&key=${this.apiKeyValue}`
     img.alt = this.contentValue
+    img.width = 400
+    img.height = 300
+    img.loading = 'lazy'
 
     wrapper.append(span, img)
     return wrapper

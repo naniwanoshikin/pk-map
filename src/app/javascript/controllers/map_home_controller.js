@@ -332,6 +332,6 @@ export default class extends Controller {
 
   // Street View画像のHTMLを作る共通部品
   streetViewImgTag(lat, lng) {
-    return `<img src="https://maps.googleapis.com/maps/api/streetview?size=640x480&heading=160&fov=120&location=${lat},${lng}&key=${this.apiKeyValue}" loading="lazy">`
+    return `<img src="https://maps.googleapis.com/maps/api/streetview?size=640x480&heading=160&fov=120&location=${lat},${lng}&key=${this.apiKeyValue}" width="640" height="480" loading="lazy">`
   }
 }
