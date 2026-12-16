@@ -2,11 +2,9 @@ import { Controller } from "@hotwired/stimulus"
 // (layouts/_flash) (login/out, reviews, posts)
 // (reviews/destroy.turbo_stream.erb)
 export default class extends Controller {
-  // このHTML要素が画面（DOM）に配置された瞬間に自動で1回だけ実行
   connect() {
     this.duration = 8000 // 8秒で自動消去
     this.startTimer()
-
     // (layouts/_flash) <div data-controller> を、
     // フワッと出現させる （is-visible）
     requestAnimationFrame(() => {
@@ -14,11 +12,11 @@ export default class extends Controller {
     })
   }
 
-  // 画面から消える瞬間に自動実行（タイマーの漏れ防止）
   disconnect() {
-    // console.log('clearTimeout');
+    // console.log('タイマーの漏れ防止&戻るボタンでの再表示防止');
     clearTimeout(this.autoDeleteTimer)
     clearTimeout(this.fadeOutTimer)
+    this.element.remove()
   }
 
   startTimer() {

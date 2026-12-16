@@ -103,7 +103,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "ページ遷移時のプリフェッチ無効化"
+	git commit -m "ユーザー一覧検索のデバウンス処理を追加"
 	git push origin map
 # ログ削除
 	docker-compose down

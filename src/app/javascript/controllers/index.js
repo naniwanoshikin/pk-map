@@ -7,6 +7,9 @@ import { application } from "./application"
 import ClipboardController from "./clipboard_controller"
 application.register("clipboard", ClipboardController)
 
+import DebounceSearchController from "./debounce_search_controller"
+application.register("debounce-search", DebounceSearchController)
+
 import FlashBehaviorController from "./flash_behavior_controller"
 application.register("flash-behavior", FlashBehaviorController)
 

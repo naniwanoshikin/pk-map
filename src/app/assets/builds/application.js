@@ -114,6 +114,52 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./app/javascript/controllers/debounce_search_controller.js"
+/*!******************************************************************!*\
+  !*** ./app/javascript/controllers/debounce_search_controller.js ***!
+  \******************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @hotwired/stimulus */ "./node_modules/@hotwired/stimulus/dist/stimulus.js");
+
+
+// (users/index) data-controller="debounce-search"
+// 入力が止まってから指定ミリ秒後にフォームを自動送信
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
+  static targets = ["input"]
+  // 待ち時間 0.3秒
+  static values = { delay: { type: Number, default: 300 } }
+
+  connect() {
+    this.timeout = null
+  }
+  disconnect() {
+    clearTimeout(this.timeout)
+  }
+  // 検索欄に1文字打ち込むたびに呼ばれる処理
+  search() {
+    clearTimeout(this.timeout)
+    this.timeout = setTimeout(() => {
+      this.element.requestSubmit() // 0.3秒止まったら送信！
+    }, this.delayValue)
+  }
+  // [×] ボタンを押したときに呼ばれる処理
+  clear() {
+    clearTimeout(this.timeout)
+    this.inputTarget.value = ''
+    this.inputTarget.focus()
+    this.element.requestSubmit()
+  }
+}) }.default;
+
+
+/***/ },
+
 /***/ "./app/javascript/controllers/flash_behavior_controller.js"
 /*!*****************************************************************!*\
   !*** ./app/javascript/controllers/flash_behavior_controller.js ***!
@@ -130,11 +176,9 @@ __webpack_require__.r(__webpack_exports__);
 // (layouts/_flash) (login/out, reviews, posts)
 // (reviews/destroy.turbo_stream.erb)
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
-  // このHTML要素が画面（DOM）に配置された瞬間に自動で1回だけ実行
   connect() {
     this.duration = 8000 // 8秒で自動消去
     this.startTimer()
-
     // (layouts/_flash) <div data-controller> を、
     // フワッと出現させる （is-visible）
     requestAnimationFrame(() => {
@@ -142,11 +186,11 @@ __webpack_require__.r(__webpack_exports__);
     })
   }
 
-  // 画面から消える瞬間に自動実行（タイマーの漏れ防止）
   disconnect() {
-    // console.log('clearTimeout');
+    // console.log('タイマーの漏れ防止&戻るボタンでの再表示防止');
     clearTimeout(this.autoDeleteTimer)
     clearTimeout(this.fadeOutTimer)
+    this.element.remove()
   }
 
   startTimer() {
@@ -187,8 +231,18 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
+
+  static targets = [
+    // "helloWorld", // document.getElementById("hello_world")の代わり
+    // this.helloWorldTarget としてこのファイルで使える
+  ]
+
+  // このHTML要素が画面（DOM）に配置された瞬間に自動で1回だけ実行
   connect() {
     this.element.textContent = "Hello World!"
+  }
+  disconnect() {
+    // 画面から消える瞬間に自動実行
   }
 }) }.default;
 
@@ -205,12 +259,13 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _application__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./application */ "./app/javascript/controllers/application.js");
 /* harmony import */ var _clipboard_controller__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./clipboard_controller */ "./app/javascript/controllers/clipboard_controller.js");
-/* harmony import */ var _flash_behavior_controller__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./flash_behavior_controller */ "./app/javascript/controllers/flash_behavior_controller.js");
-/* harmony import */ var _hello_controller__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./hello_controller */ "./app/javascript/controllers/hello_controller.js");
-/* harmony import */ var _map_home_controller__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./map_home_controller */ "./app/javascript/controllers/map_home_controller.js");
-/* harmony import */ var _map_show_controller__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./map_show_controller */ "./app/javascript/controllers/map_show_controller.js");
-/* harmony import */ var _modal_closer_controller__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modal_closer_controller */ "./app/javascript/controllers/modal_closer_controller.js");
-/* harmony import */ var _star_review_controller__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./star_review_controller */ "./app/javascript/controllers/star_review_controller.js");
+/* harmony import */ var _debounce_search_controller__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./debounce_search_controller */ "./app/javascript/controllers/debounce_search_controller.js");
+/* harmony import */ var _flash_behavior_controller__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./flash_behavior_controller */ "./app/javascript/controllers/flash_behavior_controller.js");
+/* harmony import */ var _hello_controller__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./hello_controller */ "./app/javascript/controllers/hello_controller.js");
+/* harmony import */ var _map_home_controller__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./map_home_controller */ "./app/javascript/controllers/map_home_controller.js");
+/* harmony import */ var _map_show_controller__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./map_show_controller */ "./app/javascript/controllers/map_show_controller.js");
+/* harmony import */ var _modal_closer_controller__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modal_closer_controller */ "./app/javascript/controllers/modal_closer_controller.js");
+/* harmony import */ var _star_review_controller__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./star_review_controller */ "./app/javascript/controllers/star_review_controller.js");
 // This file is auto-generated by ./bin/rails stimulus:manifest:update
 // Run that command whenever you add a new controller or create them with
 // ./bin/rails generate stimulus controllerName
@@ -221,22 +276,25 @@ __webpack_require__.r(__webpack_exports__);
 _application__WEBPACK_IMPORTED_MODULE_0__.application.register("clipboard", _clipboard_controller__WEBPACK_IMPORTED_MODULE_1__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("flash-behavior", _flash_behavior_controller__WEBPACK_IMPORTED_MODULE_2__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("debounce-search", _debounce_search_controller__WEBPACK_IMPORTED_MODULE_2__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("hello", _hello_controller__WEBPACK_IMPORTED_MODULE_3__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("flash-behavior", _flash_behavior_controller__WEBPACK_IMPORTED_MODULE_3__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("map-home", _map_home_controller__WEBPACK_IMPORTED_MODULE_4__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("hello", _hello_controller__WEBPACK_IMPORTED_MODULE_4__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("map-show", _map_show_controller__WEBPACK_IMPORTED_MODULE_5__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("map-home", _map_home_controller__WEBPACK_IMPORTED_MODULE_5__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("modal-closer", _modal_closer_controller__WEBPACK_IMPORTED_MODULE_6__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("map-show", _map_show_controller__WEBPACK_IMPORTED_MODULE_6__["default"])
 
 ;
-_application__WEBPACK_IMPORTED_MODULE_0__.application.register("star-review", _star_review_controller__WEBPACK_IMPORTED_MODULE_7__["default"])
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("modal-closer", _modal_closer_controller__WEBPACK_IMPORTED_MODULE_7__["default"])
+
+;
+_application__WEBPACK_IMPORTED_MODULE_0__.application.register("star-review", _star_review_controller__WEBPACK_IMPORTED_MODULE_8__["default"])
 
 
 /***/ },
@@ -757,7 +815,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
   // 星の評価操作・フォームの状態管理
-  // (review/form)より ▶︎例: hiddenScoreTarget へ
+  // (review/form) ▶︎例: hiddenScoreTarget へ
   static targets = [
     // モーダル外 ⭐︎⭐︎⭐︎⭐︎⭐︎
     "triggerContainer", // 大元 div id="openModalBtn"
@@ -772,7 +830,6 @@ __webpack_require__.r(__webpack_exports__);
   ]
 
   connect() {
-    // this.hiddenScoreTargetとは document.getElementById("hidden_score")の代わり
     this.selectedScore = Number(this.hiddenScoreTarget.value) || 0
     this.updateStars(this.selectedScore)
   }
