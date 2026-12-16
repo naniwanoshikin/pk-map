@@ -50,6 +50,17 @@ class Post < ApplicationRecord
     '住所取得エラー'
   end
 
+  # 本番DBに文字列のまま残っている古いデータも安全に配列として扱う
+  def spot_type
+    val = super
+    return [] if val.blank?
+    return val if val.is_a?(Array)
+
+    JSON.parse(val)
+  rescue JSON::ParserError
+    [val]
+  end
+
   private
 
   def fetch_and_cache_munic(cache_key)
