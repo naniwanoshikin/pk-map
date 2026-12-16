@@ -644,7 +644,7 @@ __webpack_require__.r(__webpack_exports__);
     const lng = this.lngValue
 
     if (lat === 0 || lng === 0) {
-      console.warn("警告: 投稿の座標(lat, lng)が取得できていません")
+      console.warn("警告: 座標(lat, lng)が取得できていません")
       return
     }
 
@@ -749,10 +749,13 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
 /* harmony import */ var _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @hotwired/stimulus */ "./node_modules/@hotwired/stimulus/dist/stimulus.js");
 
 
-/* harmony default export */ __webpack_exports__["default"] = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
   // 星の評価操作・フォームの状態管理
   // (review/form)より ▶︎例: hiddenScoreTarget へ
   static targets = [
@@ -763,9 +766,9 @@ __webpack_require__.r(__webpack_exports__);
     "modal", // 大元 div id="exampleModal"
     "errors", // エラー箇所 error_messages div id="modal_errors"
     "form", // form_with ここからが大元
-    "modalStar", // ⭐︎⭐︎⭐︎⭐︎⭐︎ 変わる部分 span (親要素 div class="ratings")
-    "ratingValue", // '2' 評価値 span id="rating_value"
-    "hiddenScore", // ★★☆☆☆ 星の個数 f.hidden_field id="hidden_score"
+    "modalStar", // ⭐︎⭐︎⭐︎⭐︎⭐︎ 変わる部分 span (親 div class="ratings")
+    "ratingValue", // '2' 値書き換え用 評価値 span id="rating_value"
+    "hiddenScore", // '2'/5 ★★☆☆☆ 星の個数 f.hidden_field id="hidden_score"
   ]
 
   connect() {
@@ -774,7 +777,7 @@ __webpack_require__.r(__webpack_exports__);
     this.updateStars(this.selectedScore)
   }
 
-  // 共通処理１: スコアの反映と保存
+  // メソッド１: スコアの反映と保存
   applyScore(score) {
     this.selectedScore = score
     this.hiddenScoreTarget.value = score
@@ -782,7 +785,7 @@ __webpack_require__.r(__webpack_exports__);
     this.updateStars(score)
   }
 
-  // 共通処理２: モーダル内外の星を一括更新
+  // メソッド２: モーダル内外の星を一括更新
   updateStars(score) {
     // モーダル内 ⭐︎⭐︎⭐︎⭐︎⭐︎ span
     this.renderStars(this.modalStarTargets, score)
@@ -790,7 +793,7 @@ __webpack_require__.r(__webpack_exports__);
     this.renderStars(this.triggerStarTargets, score)
   }
 
-  // 共通処理３: 指定されたスコアまで塗りつぶす
+  // メソッド３: 指定されたスコアまで塗りつぶす
   renderStars(starElements, score) {
     starElements.forEach((star, index) => {
       // index: 0,1,2,3,4
@@ -932,6 +935,77 @@ document.addEventListener("hide.bs.offcanvas", (event) => {
 
 /***/ },
 
+/***/ "./app/javascript/packs/src/form_submit_guard.js"
+/*!*******************************************************!*\
+  !*** ./app/javascript/packs/src/form_submit_guard.js ***!
+  \*******************************************************/
+() {
+
+// フォームの二重送信防止（ボタンを無効化+ 「送信中...」にする）
+// 送信中
+document.addEventListener('submit', (event) => {
+  // 箱全体 form_with
+  const form = event.target;
+
+  // 検索フォーム（GET）なら何もしない
+  if (form.method === 'get') return;
+
+  // すでに送信中なら、2回目をストップ
+  if (form.dataset.submitting) {
+    event.preventDefault(); // 送信取り消し
+    return;
+  }
+
+  // 「送信中」の付箋を貼る
+  form.dataset.submitting = 'true';
+
+  // 送信ボタン f.submitとか
+  const btn = form.querySelector('[type="submit"]');
+  if (!btn) return;
+
+  // 一瞬だけ遅らせて実行
+  setTimeout(() => {
+    // 送信ボタンを押せなく（無効化）
+    btn.disabled = true;
+
+    // INPUT型(f.submit "投稿")か、BUTTON型(f.button や button_to)
+    if (btn.tagName === 'INPUT') {
+      // 元の文字をメモ
+      btn.dataset.originalText = btn.value;
+      btn.value = '送信中...';
+      // <input type="submit" value="送信中..." data-original-text="投稿" disabled>
+    } else {
+      btn.dataset.originalText = btn.innerHTML;
+      btn.textContent = '送信中...';
+    }
+  }, 10);
+});
+
+// 送信後(エラーで戻った時含む)、後片付け
+document.addEventListener('turbo:submit-end', (event) => {
+  const form = event.target;
+  // フォームに貼っていた、メモ「送信中」を剥がす
+  delete form.dataset.submitting;
+
+  const btn = form.querySelector('[type="submit"]');
+  if (!btn) return;
+
+  btn.disabled = false; // ロック解除
+  if (btn.dataset.originalText) {
+    if (btn.tagName === 'INPUT') {
+      // 元の文字に戻す
+      btn.value = btn.dataset.originalText;
+    } else {
+      btn.innerHTML = btn.dataset.originalText;
+    }
+    delete btn.dataset.originalText; // メモを解除
+    // <input type="submit" value="投稿">
+  }
+});
+
+
+/***/ },
+
 /***/ "./app/javascript/packs/src/guest_login.js"
 /*!*************************************************!*\
   !*** ./app/javascript/packs/src/guest_login.js ***!
@@ -1027,7 +1101,6 @@ document.addEventListener("turbo:before-cache", () => {
   document.body.classList.remove("modal-open", "offcanvas-open")
   document.body.style.removeProperty("overflow")
   document.body.style.removeProperty("padding-right")
-
 })
 
 /***/ },
@@ -19819,12 +19892,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _hotwired_turbo_rails__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @hotwired/turbo-rails */ "./node_modules/@hotwired/turbo-rails/app/javascript/turbo/index.js");
 /* harmony import */ var bootstrap__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! bootstrap */ "./node_modules/bootstrap/dist/js/bootstrap.esm.js");
 /* harmony import */ var _stylesheets_application_scss__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../stylesheets/application.scss */ "./app/javascript/stylesheets/application.scss");
-/* harmony import */ var _src_drawer__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./src/drawer */ "./app/javascript/packs/src/drawer.js");
-/* harmony import */ var _src_drawer__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_src_drawer__WEBPACK_IMPORTED_MODULE_5__);
-/* harmony import */ var _src_guest_login__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./src/guest_login */ "./app/javascript/packs/src/guest_login.js");
-/* harmony import */ var _src_guest_login__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_src_guest_login__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var _src_turbo_cleanup__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./src/turbo_cleanup */ "./app/javascript/packs/src/turbo_cleanup.js");
-/* harmony import */ var _controllers__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../controllers */ "./app/javascript/controllers/index.js");
+/* harmony import */ var _controllers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../controllers */ "./app/javascript/controllers/index.js");
+/* harmony import */ var _src_drawer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./src/drawer */ "./app/javascript/packs/src/drawer.js");
+/* harmony import */ var _src_drawer__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(_src_drawer__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _src_form_submit_guard__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./src/form_submit_guard */ "./app/javascript/packs/src/form_submit_guard.js");
+/* harmony import */ var _src_form_submit_guard__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_src_form_submit_guard__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _src_guest_login__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./src/guest_login */ "./app/javascript/packs/src/guest_login.js");
+/* harmony import */ var _src_guest_login__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_src_guest_login__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var _src_turbo_cleanup__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./src/turbo_cleanup */ "./app/javascript/packs/src/turbo_cleanup.js");
 // This file is automatically compiled by Webpack, along with any other files
 // present in this directory. You're encouraged to place your actual application logic in
 // a relevant structure within app/javascript and only use these pack files to reference
@@ -19839,18 +19914,18 @@ __webpack_require__.r(__webpack_exports__);
 // 起動
 _rails_activestorage__WEBPACK_IMPORTED_MODULE_0__.start()
 
+// console.log("webpackです");
 // webpack
 ;
 
+ // Stimulus
 
 
 
- // Rails7 Stimulus(C)
+
 
 // 画像の読み込み (home/about)
 __webpack_require__("./app/javascript/images sync recursive ^\\.\\/.*$");
-
-// console.log("application.jsです");
 
 })();
 

@@ -1,19 +1,19 @@
 // (★★☆☆☆) を操作 (reviews/form)
 const initStarReview = () => {
-  // ★★☆☆☆ div モーダル開く前
+  // モーダル開く前
+  // ★★☆☆☆ div
   const btnRatingsContainer = document.getElementById('openModalBtn');
-  // ★★☆☆☆ div モーダル開いた後 くり抜き状態
-  const ratingsContainer = document.querySelector('.ratings');
-
-
-  // ★★☆☆☆ モーダル開く前 span
+  // ★★☆☆☆
   const btn_stars = btnRatingsContainer.querySelectorAll('.star_trigger');
-  // ★★☆☆☆ モーダル開いた後 span
+
+  // モーダル開いた後
+  // ★★☆☆☆ div くり抜き状態
+  const ratingsContainer = document.querySelector('.ratings');
+  // ★★☆☆☆ span
   const stars = ratingsContainer.children;
 
-  // '2' 値書き換え用
   const ratingValue = document.getElementById("rating_value");
-  // '2'/5 hidden_field ▶︎ Reviews(C)
+  // hidden_field
   const hiddenScore = document.getElementById("hidden_score");
 
 
