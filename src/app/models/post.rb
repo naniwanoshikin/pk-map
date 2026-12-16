@@ -50,7 +50,7 @@ class Post < ApplicationRecord
     '住所取得エラー'
   end
 
-  # 本番DBに文字列のまま残っている古いデータも安全に配列として扱う
+  # 本番DBにてエラー▶︎文字列で返ってきたら本物の配列に自動で戻す
   def spot_type
     val = super
     return [] if val.blank?
