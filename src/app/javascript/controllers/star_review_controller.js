@@ -11,9 +11,9 @@ export default class extends Controller {
     "modal", // 大元 div id="exampleModal"
     "errors", // エラー箇所 error_messages div id="modal_errors"
     "form", // form_with ここからが大元
-    "modalStar", // ⭐︎⭐︎⭐︎⭐︎⭐︎ 変わる部分 span (親要素 div class="ratings")
-    "ratingValue", // '2' 評価値 span id="rating_value"
-    "hiddenScore", // ★★☆☆☆ 星の個数 f.hidden_field id="hidden_score"
+    "modalStar", // ⭐︎⭐︎⭐︎⭐︎⭐︎ 変わる部分 span (親 div class="ratings")
+    "ratingValue", // '2' 値書き換え用 評価値 span id="rating_value"
+    "hiddenScore", // '2'/5 ★★☆☆☆ 星の個数 f.hidden_field id="hidden_score"
   ]
 
   connect() {
@@ -22,7 +22,7 @@ export default class extends Controller {
     this.updateStars(this.selectedScore)
   }
 
-  // 共通処理１: スコアの反映と保存
+  // メソッド１: スコアの反映と保存
   applyScore(score) {
     this.selectedScore = score
     this.hiddenScoreTarget.value = score
@@ -30,7 +30,7 @@ export default class extends Controller {
     this.updateStars(score)
   }
 
-  // 共通処理２: モーダル内外の星を一括更新
+  // メソッド２: モーダル内外の星を一括更新
   updateStars(score) {
     // モーダル内 ⭐︎⭐︎⭐︎⭐︎⭐︎ span
     this.renderStars(this.modalStarTargets, score)
@@ -38,7 +38,7 @@ export default class extends Controller {
     this.renderStars(this.triggerStarTargets, score)
   }
 
-  // 共通処理３: 指定されたスコアまで塗りつぶす
+  // メソッド３: 指定されたスコアまで塗りつぶす
   renderStars(starElements, score) {
     starElements.forEach((star, index) => {
       // index: 0,1,2,3,4

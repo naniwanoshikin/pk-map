@@ -21,7 +21,7 @@
   * 地図・ピン・吹き出しの表示
   * オートコンプリート (Places API New)
   * 現在地へジャンプ
-  * ストリートビュー
+  * ストリートビュー / 画像の遅延読み込み
   * 投稿とピンの削除 (Turbo Streams)
 * **投稿一覧ページ**
 
@@ -45,6 +45,7 @@
 * ドロワー (Bootstrap)
 * ページネーション (kaminari)
 * フラッシュ (Stimulus)
+* フォームの二重送信防止
 * **通知関連**: フォロー・レビュー・高評価
 
 ---
@@ -82,8 +83,9 @@
 * **テスト**: RSpec 8.1.0
 
 ### 外部API: Google Cloud
+* **スクリプト読み込み**: 地図使用ページのみ
 * **コスト・不正利用対策**: リクエスト上限（1日300回まで）を設定
-* **ブラウザ側（リファラ制限）**: Maps JavaScript API / Places API (New) / Street View Static API（スクリプト読み込みは、地図使用ページのみに限定）
+* **ブラウザ側（リファラ制限）**: Maps JavaScript API / Places API (New) / Street View Static API
 * **サーバー側（Solid Cache）**: Geocoding API
 
 ### データベース & インフラ
