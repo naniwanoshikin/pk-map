@@ -103,7 +103,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "フォーム別の二重送信防止（送信中表示・ボタン無効化）を実装"
+	git commit -m "ページ遷移時のプリフェッチ無効化"
 	git push origin map
 # ログ削除
 	docker-compose down
