@@ -55,7 +55,7 @@
       <div class="content text-truncate"><%= post.content %></div>
       <% if post.spot_type.present? %>
         <div class="my-1 d-block">
-          <% Array(post.spot_type).each do |t| %>
+          <% post.spot_type.each do |t| %>
             <span class="badge bg-secondary"><%= t %></span>
           <% end %>
         </div>
