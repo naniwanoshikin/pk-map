@@ -36,7 +36,7 @@ export default class extends Controller {
     const lng = this.lngValue
 
     if (lat === 0 || lng === 0) {
-      console.warn("警告: 投稿の座標(lat, lng)が取得できていません")
+      console.warn("警告: 座標(lat, lng)が取得できていません")
       return
     }
 

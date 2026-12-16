@@ -12,15 +12,15 @@ import "@hotwired/turbo-rails" // rails7.1
 // 起動
 ActiveStorage.start()
 
+// console.log("webpackです");
 // webpack
 import "bootstrap"
 import '../stylesheets/application.scss'
+import "../controllers" // Stimulus
 import './src/drawer'
+import './src/form_submit_guard'
 import './src/guest_login'
 import './src/turbo_cleanup'
-import "../controllers" // Rails7 Stimulus(C)
 
 // 画像の読み込み (home/about)
 require.context("../images", true);
-
-// console.log("application.jsです");

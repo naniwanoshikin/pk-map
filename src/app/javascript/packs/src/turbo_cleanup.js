@@ -49,5 +49,4 @@ document.addEventListener("turbo:before-cache", () => {
   document.body.classList.remove("modal-open", "offcanvas-open")
   document.body.style.removeProperty("overflow")
   document.body.style.removeProperty("padding-right")
-
 })
