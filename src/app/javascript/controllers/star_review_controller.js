@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   // 星の評価操作・フォームの状態管理
-  // (review/form)より ▶︎例: hiddenScoreTarget へ
+  // (review/form) ▶︎例: hiddenScoreTarget へ
   static targets = [
     // モーダル外 ⭐︎⭐︎⭐︎⭐︎⭐︎
     "triggerContainer", // 大元 div id="openModalBtn"
@@ -17,7 +17,6 @@ export default class extends Controller {
   ]
 
   connect() {
-    // this.hiddenScoreTargetとは document.getElementById("hidden_score")の代わり
     this.selectedScore = Number(this.hiddenScoreTarget.value) || 0
     this.updateStars(this.selectedScore)
   }

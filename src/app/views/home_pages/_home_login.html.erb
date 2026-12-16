@@ -18,7 +18,7 @@
   data-map-home-feeds-value="<%= @feed_items ? @feed_items.to_json(only: [:id, :address, :latitude, :longitude]) : '[]' %>"
 >
   <aside class="col-md-4">
-    <h2 class="my-3">スポットを調べる</h2>
+    <h2 class="my-2">スポットを調べる</h2>
     <%# 住所・スポット名入力 (home_login) %>
     <section class="m-0 p-0 mb-2">
       <%= label_tag :map_search_address, '', class: "form-label font-weight-bold d-block text-center" %>
@@ -28,7 +28,7 @@
         <%# ⚠️ ここにサジェストが自動で生える %>
         <gmp-place-autocomplete
           class="flex-grow-1"
-          placeholder="大阪城刻印広場"
+          placeholder="スポット"
           data-map-home-target="autocomplete"
           data-action="gmp-select->map-home#handlePlaceSelect">
         </gmp-place-autocomplete>

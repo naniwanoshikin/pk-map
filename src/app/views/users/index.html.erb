@@ -3,24 +3,32 @@
 
 <h2>ユーザー一覧</h2>
 
-<%= turbo_frame_tag "users_results", target: "_top" do %>
-  <%# 検索フォーム %>
-  <div class="px-2 mb-3">
-    <%= search_form_for @q, url: users_path do |f| %>
-      <div class="input-group">
-        <%= f.text_field :name_cont, placeholder: "ユーザー名", class: "form-control" %>
-        <% if params[:q].present? %>
-          <%= link_to users_path, class: "btn btn-outline-secondary" do %>
-            <i class="fas fa-times"></i>
-          <% end %>
-        <% end %>
-        <%= button_tag type: "submit", class: "btn btn-primary" do %>
-          <i class="fas fa-search"></i>
-        <% end %>
-      </div>
-    <% end %>
-  </div>
+<%# 検索フォーム %>
+<div class="px-2 mb-3">
+  <%= search_form_for @q, url: users_path, html: { data: { controller: "debounce-search", turbo_frame: "users_results" } } do |f| %>
+    <div class="input-group">
+      <%= f.text_field :name_cont,
+          placeholder: "ユーザー名",
+          class: "form-control",
+          autocomplete: "off",
+          data: {
+            debounce_search_target: "input",
+            action: "input->debounce-search#search"
+          } %>
+      <%= button_tag type: "button",
+          class: "btn btn-outline-secondary",
+          data: { action: "click->debounce-search#clear" } do %>
+        <i class="fas fa-times"></i>
+      <% end %>
+      <%= button_tag type: "submit", class: "btn btn-primary" do %>
+        <i class="fas fa-search"></i>
+      <% end %>
+    </div>
+  <% end %>
+</div>
 
+<%# ユーザー一覧結果 %>
+<%= turbo_frame_tag "users_results", target: "_top" do %>
   <% if @users.present? %>
     <ul id="users_list" class="list-unstyled m-0 px-2">
       <%= render @users %>
