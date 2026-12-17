@@ -81,8 +81,10 @@ sample2:
 # 静的解析
 rub:
 	docker-compose exec web bundle exec rubocop
-rub1:
+rubs:
 	docker-compose exec web bundle exec rubocop db/seeds.rb
+rub1:
+	docker-compose exec web bundle exec rubocop app/controllers/*
 rub2:
 	docker-compose exec web bundle exec rubocop app/models/*
 
@@ -103,7 +105,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "ユーザー一覧検索のデバウンス処理を追加"
+	git commit -m "Turboプログレスバーの調整と投稿詳細へのHTTPキャッシュ導入"
 	git push origin map
 # ログ削除
 	docker-compose down
