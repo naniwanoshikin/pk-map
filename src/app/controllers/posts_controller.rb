@@ -7,6 +7,15 @@ class PostsController < ApplicationController
 
   # 投稿詳細
   def show
+    # キャッシュ判定用の材料
+    etag_items = [
+      @post, # 投稿本体
+      current_user,
+      (helpers.unchecked_notifications.size if user_signed_in?) # 通知数
+    ]
+    # 上記のどれか1つでも変わっていれば中身を実行、変わっていなければ304を即答（現状、開発は304にできず...本番環境のみ適用？）
+    return unless stale?(etag: etag_items, last_modified: @post.updated_at, public: false)
+
     # 投稿に対するレビュー集
     @reviews = @post.reviews.recent.includes(:user, :goods, :bads)
     # レビューを新規作成

@@ -8,10 +8,8 @@ class GoodsController < ApplicationController
     @review = Review.find(params.expect(:review))
 
     current_user.good(@review)
-    # @reviewを既に低評価していれば自動解除 SQL対策
-    current_user.bads.delete_by(review_id: @review.id)
-    # @review した人に通知
-    current_user.notify_to_good!(@review)
+
+    apply_good_and_notify
 
     respond_to do |format|
       format.html { redirect_back_or_to(root_url) }
@@ -27,10 +25,23 @@ class GoodsController < ApplicationController
 
     @review = good.review
     good.delete # トランザクション省略
+    # 解除時もキャッシュを更新
+    @review.refresh_cache
 
     respond_to do |format|
       format.html { redirect_back_or_to(root_url) }
       format.turbo_stream
     end
+  end
+
+  private
+
+  def apply_good_and_notify
+    # @reviewを既に低評価していれば自動解除 SQL対策
+    deleted_bads = current_user.bads.delete_by(review_id: @review.id)
+    # 低評価が消えたときもキャッシュを更新
+    @review.refresh_cache if deleted_bads.positive?
+    # @review した人に通知
+    current_user.notify_to_good!(@review)
   end
 end

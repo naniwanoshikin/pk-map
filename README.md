@@ -13,7 +13,7 @@
 
 ### ユーザー関連
 * ユーザー登録・編集 (Devise)
-* ユーザー一覧・検索 (Turbo Frames)
+* ユーザー一覧検索・デバウンス (Turbo Frames)
 * フォロー / フォロワー
 
 ### スポット関連
@@ -44,7 +44,7 @@
 * クエリ最適化・N+1対策 (Bullet)
 * ドロワー (Bootstrap)
 * ページネーション (kaminari)
-* フラッシュ (Stimulus)
+* フラッシュと自動消去 (Stimulus)
 * フォームの二重送信防止
 * **通知関連**: フォロー・レビュー・高評価
 
@@ -83,7 +83,7 @@
 * **テスト**: RSpec 8.1.0
 
 ### 外部API: Google Cloud
-* **スクリプト読み込み**: 地図使用ページのみ
+* 地図使用ページのみスクリプト読み込み
 * **コスト・不正利用対策**: リクエスト上限（1日300回まで）を設定
 * **ブラウザ側（リファラ制限）**: Maps JavaScript API / Places API (New) / Street View Static API
 * **サーバー側（Solid Cache）**: Geocoding API

@@ -9,6 +9,9 @@ import * as ActiveStorage from "@rails/activestorage"
 import "channels"
 import "@hotwired/turbo-rails" // rails7.1
 
+// ページ遷移の読み込みバーを0.1秒で表示
+Turbo.config.drive.progressBarDelay = 100;
+
 // 起動
 ActiveStorage.start()
 
