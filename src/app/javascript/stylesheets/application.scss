@@ -43,3 +43,9 @@ p {
   font-size: 1.1em;
   line-height: 1.7em;
 }
+
+// 画面上部に出るページ遷移の読み込みバー
+.turbo-progress-bar {
+  height: 4px;       // 初期設定(3px)より少しだけ太くして見やすくする
+  background-color: #198754;  // アプリのメインカラー
+}

@@ -103,7 +103,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "ユーザー一覧検索のデバウンス処理を追加"
+	git commit -m "Turboプログレスバーの調整と投稿詳細へのHTTPキャッシュ導入"
 	git push origin map
 # ログ削除
 	docker-compose down

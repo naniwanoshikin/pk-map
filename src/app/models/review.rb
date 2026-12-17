@@ -3,7 +3,7 @@
 class Review < ApplicationRecord
   scope :recent, -> { order(created_at: :desc) }
   belongs_to :user, counter_cache: true # SQL対策
-  belongs_to :post, counter_cache: true # SQL対策
+  belongs_to :post, counter_cache: true, touch: true # SQL対策 & キャッシュ自動更新
 
   # 高, 低評価 / 通知
   has_many :goods, dependent: :delete_all

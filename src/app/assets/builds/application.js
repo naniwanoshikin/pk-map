@@ -19968,6 +19968,9 @@ __webpack_require__.r(__webpack_exports__);
 
  // rails7.1
 
+// ページ遷移の読み込みバーを0.1秒で表示
+Turbo.config.drive.progressBarDelay = 100;
+
 // 起動
 _rails_activestorage__WEBPACK_IMPORTED_MODULE_0__.start()
 

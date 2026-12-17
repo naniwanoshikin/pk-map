@@ -9,7 +9,8 @@ class GoodsController < ApplicationController
 
     current_user.good(@review)
     # @reviewを既に低評価していれば自動解除 SQL対策
-    current_user.bads.delete_by(review_id: @review.id)
+    deleted_bads = current_user.bads.delete_by(review_id: @review.id)
+    @review.touch if deleted_bads > 0 # 低評価が消えたときもキャッシュを更新
     # @review した人に通知
     current_user.notify_to_good!(@review)
 
@@ -27,6 +28,7 @@ class GoodsController < ApplicationController
 
     @review = good.review
     good.delete # トランザクション省略
+    @review.touch # 解除時もキャッシュを更新
 
     respond_to do |format|
       format.html { redirect_back_or_to(root_url) }

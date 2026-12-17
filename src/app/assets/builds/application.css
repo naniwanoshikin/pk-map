@@ -12524,4 +12524,9 @@ p {
   line-height: 1.7em;
 }
 
+.turbo-progress-bar {
+  height: 4px;
+  background-color: #198754;
+}
+
 /*# sourceMappingURL=application.css.map*/
