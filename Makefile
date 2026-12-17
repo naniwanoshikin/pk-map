@@ -81,8 +81,10 @@ sample2:
 # 静的解析
 rub:
 	docker-compose exec web bundle exec rubocop
-rub1:
+rubs:
 	docker-compose exec web bundle exec rubocop db/seeds.rb
+rub1:
+	docker-compose exec web bundle exec rubocop app/controllers/*
 rub2:
 	docker-compose exec web bundle exec rubocop app/models/*
 

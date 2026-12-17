@@ -11,19 +11,19 @@ class PostsController < ApplicationController
     etag_items = [
       @post, # 投稿本体
       current_user,
-      (helpers.unchecked_notifications.size if user_signed_in?), # 通知数
+      (helpers.unchecked_notifications.size if user_signed_in?) # 通知数
     ]
     # 上記のどれか1つでも変わっていれば中身を実行、変わっていなければ304を即答（現状、開発は304にできず...本番環境のみ適用？）
-    if stale?(etag: etag_items, last_modified: @post.updated_at, public: false)
-      # 投稿に対するレビュー集
-      @reviews = @post.reviews.recent.includes(:user, :goods, :bads)
-      # レビューを新規作成
-      @review = if user_signed_in?
-                  current_user.reviews.build
-                else
-                  Review.new
-                end
-    end
+    return unless stale?(etag: etag_items, last_modified: @post.updated_at, public: false)
+
+    # 投稿に対するレビュー集
+    @reviews = @post.reviews.recent.includes(:user, :goods, :bads)
+    # レビューを新規作成
+    @review = if user_signed_in?
+                current_user.reviews.build
+              else
+                Review.new
+              end
   end
 
   # 投稿フォーム

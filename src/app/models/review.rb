@@ -14,4 +14,9 @@ class Review < ApplicationRecord
 
   # score : 1 ~ 5 の整数ok / 0 はエラー
   validates :score, numericality: { only_integer: true, in: 1..5 }
+
+  # 評価の削除時に親のPostを含めて更新日時を最新化 Good/Bad(C)
+  def refresh_cache
+    touch # rubocop:disable Rails/SkipsModelValidations
+  end
 end
