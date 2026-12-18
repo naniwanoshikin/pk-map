@@ -105,7 +105,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "Turboプログレスバーの調整と投稿詳細へのHTTPキャッシュ導入"
+	git commit -m "ユーザー詳細のタブ切り替えをTurbo Frames化し共通パーシャルに整理"
 	git push origin map
 # ログ削除
 	docker-compose down
