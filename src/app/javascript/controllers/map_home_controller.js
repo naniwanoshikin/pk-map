@@ -180,7 +180,7 @@ export default class extends Controller {
     this.renderFeedMarkers()
   }
 
-  // ★ 1. 候補から場所が選択されたとき
+  // ★ 1. 場所: 候補リストから選択されたとき
   // (home_login)_(gmp-select)
   async handlePlaceSelect(event) {
     // 候補選択が動いたフラグを立てる（Enterキーとの二重実行防止）
@@ -199,7 +199,7 @@ export default class extends Controller {
     setTimeout(() => { this.isSelectingFromList = false; }, 300)
   }
 
-  // ★ 2. 候補リストから選ばず、Enterキーを押したとき
+  // ★ 2. 候補リストから選ばず、Enterキーを押したとき (home_login)
   handleEnterSearch(event) {
     // 検索フォームのEnterキーによる暴発リロードを防止
     event.preventDefault()
@@ -212,14 +212,14 @@ export default class extends Controller {
   }
 
 
-  // ★ 3. 入力テキストから直接検索 Places API (New)
+  // ★ 直接入力して検索 Places API (New)
   async searchByText() {
     if (!this.hasAutocompleteTarget) return
 
     // <gmp-place-autocomplete> の入力値
     const query = this.autocompleteTarget.value?.trim()
-    // 空文字や1文字だけの誤爆Enterでは通信しない（節約）
-    if (!query || query.length < 2) return
+    // 2文字未満、または直前と同じ検索ワードの連続Enter実行では通信しない（節約）
+    if (!query || query.length < 2 || this.lastSearchQuery === query) return
 
     try {
       console.log(query)
@@ -231,11 +231,15 @@ export default class extends Controller {
         maxResultCount: 1
       })
 
-      if (places?.[0]?.location) {
-        this.moveMapAndSetMarker(places[0].location, places[0].displayName)
-      } else {
+      const targetPlace = places?.[0]
+      if (!targetPlace?.location) {
         alert("該当する場所が見つかりませんでした。候補から選択してみてください。")
+        return
       }
+      // 検索に成功したワードをメモしておく
+      this.lastSearchQuery = query
+      // 地図を移動+ピン立て
+      this.moveMapAndSetMarker(targetPlace.location, targetPlace.displayName)
     } catch (error) {
       console.error("テキスト検索エラー:", error)
     }
@@ -299,6 +303,22 @@ export default class extends Controller {
   // ★ 地図を移動 + ピン立てメソッド
   moveMapAndSetMarker(location, title) {
     if (!this.map) return
+
+    // GoogleのLatLngオブジェクト(.lat())と通常のオブジェクト(.lat)のどちらでも数値を取り出す
+    const nextLat = typeof location.lat === 'function' ? location.lat() : location.lat
+    const nextLng = typeof location.lng === 'function' ? location.lng() : location.lng
+
+    // 直前の移動記録があり、ズームが同じ時
+    if (this.lastMovedLocation && this.map.getZoom() === 15) {
+      const isSameLat = Math.abs(this.lastMovedLocation.lat - nextLat) < 0.0001 // 10m以内
+      const isSameLng = Math.abs(this.lastMovedLocation.lng - nextLng) < 0.0001
+      // 直前に移動した場所とほぼ同じなら、このメソッドをスキップ
+      if (isSameLat && isSameLng) return
+    }
+
+    // 今回の移動先をメモしておく
+    this.lastMovedLocation = { lat: nextLat, lng: nextLng }
+
     // 選択された位置へスムース移動＆ズーム
     this.map.panTo(location)
     this.map.setZoom(15)
