@@ -1,0 +1,35 @@
+<%# ユーザー詳細のタブ切り替え (users/show, show_reviews) %>
+<div class="col-md-7">
+  <%= turbo_frame_tag "user_content", data: { turbo_action: "advance" } do %>
+    <div class="spot_list d-flex justify-content-around">
+      <% if active_tab == :posts %>
+        <h2 class="text-dark">投稿一覧</h2>
+        <%= link_to show_reviews_user_path(@user) do %>
+          <h2>レビュー一覧</h2>
+        <% end %>
+      <% else %>
+        <%= link_to @user do %>
+          <h2>投稿一覧</h2>
+        <% end %>
+        <h2 class="text-dark">レビュー一覧</h2>
+      <% end %>
+    </div>
+
+    <div id="user_posts_area">
+      <% if posts.present? %>
+        <div id="user_posts_list" class="posts">
+          <%# SQL対策 posts 非同期削除用フラグ ホーム画面からではありません %>
+          <%= render partial: 'posts/post', collection: posts, locals: { from_timeline_feed: false } %>
+        </div>
+        <%# もっと見るボタン %>
+        <div id="view_more_container" class="text-center mt-4 mb-4">
+          <%= render 'shared/view_more_button', items: posts %>
+        </div>
+      <% elsif active_tab == :posts %>
+        <%= render 'no_posts', user: @user %>
+      <% else %>
+        <h2 class="text-muted text-center">まだレビューしていません。</h2>
+      <% end %>
+    </div>
+  <% end %>
+</div>

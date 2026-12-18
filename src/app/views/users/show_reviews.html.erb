@@ -2,29 +2,6 @@
 <% provide(:title, @user.name) %>
 
 <div class="row">
-
   <%= render 'profile_sidebar' %>
-  <%# レビュー一覧 %>
-  <div class="col-md-7">
-    <div class="spot_list d-flex justify-content-around">
-      <%= link_to @user do %>
-        <h2>投稿一覧</h2>
-      <% end %>
-      <h2 class="text-dark">レビュー一覧</h2>
-    </div>
-    <div id="user_posts_area">
-      <% if @user_review_posts.present? %>
-        <div id="user_posts_list" class="posts">
-
-          <%= render partial: 'posts/post', collection: @user_review_posts, locals: { from_timeline_feed: false } %>
-        </div>
-        <%# もっと見るボタン %>
-        <div id="view_more_container" class="text-center mt-4 mb-4">
-          <%= render 'shared/view_more_button', items: @user_review_posts %>
-        </div>
-      <% else %>
-        <h2 class="text-muted text-center">まだレビューしていません。</h2>
-      <% end %>
-    </div>
-  </div>
+  <%= render 'user_posts_tab', posts: @user_review_posts, active_tab: :reviews %>
 </div>
