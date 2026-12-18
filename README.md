@@ -13,20 +13,20 @@
 
 ### ユーザー関連
 * ユーザー登録・編集 (Devise)
-* ユーザー一覧検索・デバウンス (Turbo Frames)
+* ユーザー検索・デバウンス (Turbo Frames)
 * フォロー / フォロワー
 
 ### スポット関連
 * **投稿一覧ページ**
-  * ストリートビュー / 画像の遅延読み込み
+  * ストリートビュー & 遅延読み込み
 
 |タイムライン|ユーザー画面|
 | :---: | :---: |
 |![タイムライン](https://user-images.githubusercontent.com/67915047/158372178-f114d3a2-51a9-4719-8618-ad869ae6a670.jpg)|![ユーザー画面](https://github.com/user-attachments/assets/87ebd7d6-b7e1-4853-a8f3-fa710a25b67c)|
-| **オートコンプリート** (Places API New) | - |
+| **オートコンプリート** (Places API New)・同一ワード検索防止 | - |
 | 地図・ピン・吹き出しの表示 | - |
 | **投稿とピンの削除** (Turbo Streams) | 投稿の削除 (Turbo Streams) |
-| - | **タブ切り替え** (Turbo Frames) |
+| - | **タブの高速切替** (Turbo Frames) |
 | 現在地へジャンプ | - |
 | **ページ切替ボタン** (Turbo Frames) | **もっと見るボタン** (Turbo Streams) |
 | **単一の索引** | **複合の索引** |

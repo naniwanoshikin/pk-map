@@ -83,6 +83,8 @@ rub:
 	docker-compose exec web bundle exec rubocop
 rubs:
 	docker-compose exec web bundle exec rubocop db/seeds.rb
+rubjs:
+	docker-compose exec web bundle exec rubocop app/javascript/*
 rub1:
 	docker-compose exec web bundle exec rubocop app/controllers/*
 rub2:
@@ -105,7 +107,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "ユーザー詳細のタブ切り替えをTurbo Frames化し共通パーシャルに整理"
+	git commit -m "(map_home_controller)地図の同一地点への連続移動ガードと同一ワードの連続検索防止を追加"
 	git push origin map
 # ログ削除
 	docker-compose down
