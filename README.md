@@ -26,9 +26,9 @@
 | **オートコンプリート** (Places API New)・同一ワード検索防止 | - |
 | 地図・ピン・吹き出しの表示 | - |
 | **投稿とピンの削除** (Turbo Streams) | 投稿の削除 (Turbo Streams) |
+| **ページ切替ボタン** (Turbo Frames) | **もっと見るボタン** (Turbo Streams) |
 | - | **タブの高速切替** (Turbo Frames) |
 | 現在地へジャンプ | - |
-| **ページ切替ボタン** (Turbo Frames) | **もっと見るボタン** (Turbo Streams) |
 | **単一の索引** | **複合の索引** |
 
 
@@ -39,15 +39,17 @@
 |![投稿詳細](https://user-images.githubusercontent.com/67915047/159012821-92dee965-7d5c-4892-b2d0-cbc16d7b5c10.jpg)|![レビュー](https://github.com/user-attachments/assets/2247d83f-d83c-4cb7-9d07-1b3c3c7ab23c)|
 | **住所名のメモ化** (Solid Cache)| **レビューする** (Turbo Streams) |
 | HTTPキャッシュ| - |
+| **複合の索引**| - |
 | ワンクリックコピー| - |
 
-
-### その他
-* **クエリ最適化・N+1対策** (Bullet)
+### その他 フロント側
 * ドロワー (Bootstrap)
-* ページネーション (kaminari)
-* フラッシュと自動消去 (Stimulus)
 * フォームの二重送信防止 / プログレスバー最適化
+### その他 サーバー側
+* **クエリ最適化・N+1対策** (Bullet)
+* **複合・単一インデックス最適化・棚卸し** (DB)
+* フラッシュと自動消去 (Stimulus)
+* ページネーション (kaminari)
 * **通知関連**: フォロー・レビュー・高評価
 
 ---

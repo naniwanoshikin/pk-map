@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_02_223337) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_131101) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,7 +21,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_02_223337) do
     t.datetime "updated_at", null: false
     t.index ["review_id"], name: "index_bads_on_review_id"
     t.index ["user_id", "review_id"], name: "index_bads_on_user_id_and_review_id", unique: true
-    t.index ["user_id"], name: "index_bads_on_user_id"
   end
 
   create_table "goods", force: :cascade do |t|
@@ -31,7 +30,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_02_223337) do
     t.datetime "updated_at", null: false
     t.index ["review_id"], name: "index_goods_on_review_id"
     t.index ["user_id", "review_id"], name: "index_goods_on_user_id_and_review_id", unique: true
-    t.index ["user_id"], name: "index_goods_on_user_id"
   end
 
   create_table "notifications", force: :cascade do |t|
@@ -45,7 +43,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_02_223337) do
     t.datetime "updated_at", null: false
     t.index ["post_id"], name: "index_notifications_on_post_id"
     t.index ["review_id"], name: "index_notifications_on_review_id"
-    t.index ["visited_id"], name: "index_notifications_on_visited_id"
+    t.index ["visited_id", "checked"], name: "index_notifications_on_visited_id_and_checked"
+    t.index ["visited_id", "created_at"], name: "index_notifications_on_visited_id_and_created_at"
     t.index ["visitor_id"], name: "index_notifications_on_visitor_id"
   end
 
@@ -62,7 +61,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_02_223337) do
     t.integer "reviews_count", default: 0, null: false
     t.index ["created_at"], name: "index_posts_on_created_at"
     t.index ["user_id", "created_at"], name: "index_posts_on_user_id_and_created_at"
-    t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
   create_table "relationships", force: :cascade do |t|
@@ -72,7 +70,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_02_223337) do
     t.datetime "updated_at", null: false
     t.index ["followed_id"], name: "index_relationships_on_followed_id"
     t.index ["follower_id", "followed_id"], name: "index_relationships_on_follower_id_and_followed_id", unique: true
-    t.index ["follower_id"], name: "index_relationships_on_follower_id"
   end
 
   create_table "reviews", force: :cascade do |t|
@@ -82,8 +79,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_02_223337) do
     t.integer "score"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["post_id"], name: "index_reviews_on_post_id"
-    t.index ["user_id"], name: "index_reviews_on_user_id"
+    t.index ["post_id", "created_at"], name: "index_reviews_on_post_id_and_created_at", order: { created_at: :desc }
+    t.index ["user_id", "created_at"], name: "index_reviews_on_user_id_and_created_at", order: { created_at: :desc }
   end
 
   create_table "solid_cache_entries", force: :cascade do |t|
