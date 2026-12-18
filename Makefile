@@ -107,7 +107,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "(map_home_controller)地図の同一地点への連続移動ガードと同一ワードの連続検索防止を追加"
+	git commit -m "（マイグレーションのみ）複合インデックス（reviews・notificationsに各2つずつ）を追加・重複した単一インデックス7つ棚卸し"
 	git push origin map
 # ログ削除
 	docker-compose down
