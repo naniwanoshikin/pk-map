@@ -1,19 +1,18 @@
 import { Controller } from "@hotwired/stimulus"
-// (layouts/_flash) (login/out, reviews, posts)
-// (reviews/destroy.turbo_stream.erb)
+// (login/out, reviews, posts) (reviews/destroy.turbo_stream.erb)
 export default class extends Controller {
   connect() {
     this.duration = 8000 // 8秒で自動消去
     this.startTimer()
-    // (layouts/_flash) <div data-controller> を、
-    // フワッと出現させる （is-visible）
+    // (layouts/_flash)_<div data-controller="flash-behavior">
     requestAnimationFrame(() => {
+      // フワッと出現させる
       this.element.classList.add('is-visible')
     })
   }
 
   disconnect() {
-    // console.log('タイマーの漏れ防止&戻るボタンでの再表示防止');
+    // console.log('タイマーをキャンセル&戻るボタンでの再表示防止');
     clearTimeout(this.autoDeleteTimer)
     clearTimeout(this.fadeOutTimer)
     this.element.remove()
@@ -26,15 +25,14 @@ export default class extends Controller {
     }, this.duration)
   }
 
-  // [×] ボタンが押されたときに実行 (layouts/flash)_action
+  // [×] ボタンが押されたときに実行
   close() {
-    // console.log("[x]を押しました");
     this.element.classList.remove('is-visible') // 表示スイッチをオフ
-    clearTimeout(this.autoDeleteTimer) // タイマーをキャンセル
+    clearTimeout(this.autoDeleteTimer)
 
     this.fadeOutTimer = setTimeout(() => {
-      // console.log("0.5秒後にHTMLから削除");
+      // console.log("[x]を押してから0.5秒後に削除");
       this.element.remove()
-    }, 500) // 実行時間
+    }, 500)
   }
 }

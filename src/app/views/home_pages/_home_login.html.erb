@@ -4,7 +4,7 @@
 <% end %>
 
 <%# (home_pages/home) ホーム画面 ログイン後 %>
-<%# 検索エリア<aside> と地図・タイムライン<main> の両方を、1人の司令官（map-home コントローラー）でまとめて操縦するため先頭に置いている %>
+<%# 検索エリア<aside>  + 地図・タイムライン<main> の両方を、1人の司令官（map-home コントローラー）でまとめて操縦するため先頭に置いている %>
 <div class="row"
   id="home_dashboard_container"
   data-controller="map-home"
@@ -32,6 +32,14 @@
           data-map-home-target="autocomplete"
           data-action="gmp-select->map-home#handlePlaceSelect">
         </gmp-place-autocomplete>
+
+        <%# 入力クリアボタン %>
+        <%= button_tag type: "button",
+                       class: "btn btn-outline-secondary",
+                       title: "検索をクリア",
+                       data: { action: "click->map-home#clearSearch" } do %>
+          <i class="fas fa-times"></i>
+        <% end %>
         <%# 虫眼鏡ボタン %>
         <%= button_tag type: "button",
                        class: "btn btn-primary",
