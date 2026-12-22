@@ -89,12 +89,12 @@ __webpack_require__.r(__webpack_exports__);
 
     // ブラウザの一時メモ帳（クリップボード）に文字を書き込む
     navigator.clipboard.writeText(this.contentValue).then(() => {
+      // this.element: ボタン <button data-controller="clipboard"...>
       this.showFeedback(this.element)
     })
   }
 
   // ボタンを押した直後に「コピー完了」と伝える演出
-  // this.element: data-controller="clipboard" をつけたボタン自身
   showFeedback(button) {
     const originalHTML = button.innerHTML
     button.innerHTML = '<i class="fas fa-copy"></i> コピー完了'
@@ -176,7 +176,7 @@ __webpack_require__.r(__webpack_exports__);
 // (login/out, reviews, posts) (reviews/destroy.turbo_stream.erb)
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = { default: (class extends _hotwired_stimulus__WEBPACK_IMPORTED_MODULE_0__.Controller {
   connect() {
-    this.duration = 8000 // 8秒で自動消去
+    this.duration = 8000
     this.startTimer()
     // (layouts/_flash)_<div data-controller="flash-behavior">
     requestAnimationFrame(() => {
@@ -193,7 +193,7 @@ __webpack_require__.r(__webpack_exports__);
   }
 
   startTimer() {
-    // ?秒後に自動実行
+    // 8秒後に自動消去
     this.autoDeleteTimer = setTimeout(() => {
       this.close()
     }, this.duration)

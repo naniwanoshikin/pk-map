@@ -16,12 +16,12 @@ export default class extends Controller {
 
     // ブラウザの一時メモ帳（クリップボード）に文字を書き込む
     navigator.clipboard.writeText(this.contentValue).then(() => {
+      // this.element: ボタン <button data-controller="clipboard"...>
       this.showFeedback(this.element)
     })
   }
 
   // ボタンを押した直後に「コピー完了」と伝える演出
-  // this.element: data-controller="clipboard" をつけたボタン自身
   showFeedback(button) {
     const originalHTML = button.innerHTML
     button.innerHTML = '<i class="fas fa-copy"></i> コピー完了'
