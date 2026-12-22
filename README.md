@@ -23,13 +23,13 @@
 |タイムライン|ユーザー画面|
 | :---: | :---: |
 |![タイムライン](https://user-images.githubusercontent.com/67915047/158372178-f114d3a2-51a9-4719-8618-ad869ae6a670.jpg)|![ユーザー画面](https://github.com/user-attachments/assets/87ebd7d6-b7e1-4853-a8f3-fa710a25b67c)|
-| **オートコンプリート** (Places API New)・同一ワード検索防止 | - |
+| **オートコンプリート** (Places API New)・検索クリア | - |
 | 地図・ピン・吹き出しの表示 | - |
 | **投稿とピンの削除** (Turbo Streams) | 投稿の削除 (Turbo Streams) |
 | **ページ切替ボタン** (Turbo Frames) | **もっと見るボタン** (Turbo Streams) |
 | - | **タブの高速切替** (Turbo Frames) |
 | 現在地へジャンプ | - |
-| **単一の索引** | **複合の索引** |
+| **単一インデックス** | **複合インデックス** |
 
 
 * **投稿詳細ページ**
@@ -37,18 +37,18 @@
 |投稿詳細|モーダル画面|
 | :---: | :---: |
 |![投稿詳細](https://user-images.githubusercontent.com/67915047/159012821-92dee965-7d5c-4892-b2d0-cbc16d7b5c10.jpg)|![レビュー](https://github.com/user-attachments/assets/2247d83f-d83c-4cb7-9d07-1b3c3c7ab23c)|
-| **住所名のメモ化** (Solid Cache)| **レビューする** (Turbo Streams) |
+| **住所名のメモ化** (Solid Cache)| - |
+| **レビュー一覧・削除** (Turbo Streams)| **レビューする** (Turbo Streams) |
 | HTTPキャッシュ| - |
-| **複合の索引**| - |
 | ワンクリックコピー| - |
 
 ### その他 フロント側
 * ドロワー (Bootstrap)
 * フォームの二重送信防止 / プログレスバー最適化
+* フラッシュの自動消去 (Stimulus)
 ### その他 サーバー側
 * **クエリ最適化・N+1対策** (Bullet)
-* **複合・単一インデックス最適化・棚卸し** (DB)
-* フラッシュと自動消去 (Stimulus)
+* **複合・単一インデックス最適化**
 * ページネーション (kaminari)
 * **通知関連**: フォロー・レビュー・高評価
 
@@ -87,7 +87,7 @@
 * **テスト**: RSpec 8.1.0
 
 ### 外部API: Google Cloud
-* 地図使用ページのみスクリプト読み込み
+* 対象: タイムライン / 投稿詳細ページ
 * **コスト・不正利用対策**: リクエスト上限（1日300回まで）を設定
 * **ブラウザ側（リファラ制限）**: Maps JavaScript API / Places API (New) / Street View Static API
 * **サーバー側（Solid Cache）**: Geocoding API
@@ -237,6 +237,7 @@ erDiagram
 <details>
 <summary><strong>具体的な改善実績と数値（クリックで詳細を表示）</strong></summary>
 
+* **複合インデックス追加と重複インデックス棚卸し**: `reviews`（`[user_id, created_at]` / `[post_id, created_at]`）および `notifications`（`[visited_id, checked]` / `[visited_id, created_at]`）へ複合インデックスを導入しつつ重複単一インデックス7件を削除。レビュー投稿一覧のメインSQLを **6.6ms ➔ 2.2ms（約3倍速）**、通知一覧のDB処理時間を **15.0ms ➔ 6.2ms（約59%短縮）** に改善。
 * **HTTPキャッシュによる投稿詳細の高速化（`stale?` / `touch` 連動）**: `PostsController#show` に条件付きGETを導入し、未更新時のサーバー応答時間を **1237ms ➔ 15ms（約98.8%短縮）**、DBクエリ数を **10クエリ ➔ 4クエリ**、HTML描画・転送量をゼロに削減。
 * **フロントエンド通信量・初期表示の最適化（Lazy Load / APIスクリプト限定）**: 画像への `loading="lazy"` と縦横サイズ指定の追加、および Google Maps JS の読み込みを地図使用ページのみに限定し、不要ページの通信回数を **45回 ➔ 36回**、リソース総量を **3.5MB ➔ 1.9MB（約46%削減）**、レイアウトズレ（CLS）を **0** に改善。
 * 投稿削除（`posts/destroy`・ホーム画面）: **11クエリ ➔ 10クエリ / 完了時間 565ms ➔ 173ms（約3.3倍速）**
