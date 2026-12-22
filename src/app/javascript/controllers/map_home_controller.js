@@ -2,10 +2,11 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
 
-  // [地図(div id='pkmap'), 検索, ピン更新(shared/feed), 現在へジャンプボタン]
+  // [地図, 検索, ピン更新(shared/feed), 現在へジャンプボタン]
+  // this.canvasTarget: <div id='pkmap'>のこと
   static targets = ["canvas", "autocomplete", "feedUpdater", "currentLocationBtn"]
 
-  // 型変換 HTMLの data-map-home-xxx-value から自動的に型変換
+  // (home_login)_data-map-home-xxx-value から自動的に型変換
   static values = {
     userLat: Number,
     userLng: Number,
@@ -14,45 +15,66 @@ export default class extends Controller {
     feeds: Array
   }
   connect() {
+    this.retryCount = 0
     this.initMapOnLoad()
   }
-  // this: コントローラー全体の持ち物 / let(メソッドの中だけのメモ)の代わり
-  // this.element: <div id='pkmap'>のこと
-  // Google Maps API のロード完了を待って初期化
+  disconnect() {
+    if (this.mapLoadTimer) {
+      // 画面遷移した時にタイマーを止める（Turbo対策）
+      clearTimeout(this.mapLoadTimer)
+    }
+
+    // 1. 検索ピンとフィードピンを地図から外して箱を空にする
+    this.removeSearchMarker()
+    if (this.feedMarkers) {
+      this.feedMarkers.forEach(marker => { marker.map = null })
+    }
+    this.feedMarkers = []
+    // 2. 吹き出しと地図本体を解放する
+    this.infowindow = null
+    this.map = null
+
+    // 確認用 全部 null や [] になっているか？
+    console.log('お片付けチェック:', {
+      // map: this.map,
+      feedMarkers: this.feedMarkers,
+      // searchMarker: this.searchMarker,
+    })
+    console.log('吹き出しの状態:', {
+      isOpen: this.infowindow?.isOpen, // false なら閉じてる
+      content: this.infowindow?.getContent(), // ストリートビュー画像などのHTMLが丸ごと残っている
+      map: this.infowindow?.getMap() // 古い地図との紐づけが残っている
+    })
+  }
   initMapOnLoad() {
-    if (typeof window.google === 'undefined' || !window.google.maps || !window.google.maps.marker) {
-      setTimeout(() => this.initMapOnLoad(), 100)
+    if (!window.google?.maps?.marker) {
+      // 50回（5秒）待っても読み込めなければ（無限ループ防止）
+      if (this.retryCount >= 50) {
+        console.warn("APIの読み込みをタイムアウト")
+        return
+      }
+      this.retryCount++
+      // 読み込めなければ0.1秒ごとにチェックし続ける
+      this.mapLoadTimer = setTimeout(() => this.initMapOnLoad(), 100)
+      // console.log('APIのロード完了できません...')
       return
     }
     this.initMap()
   }
 
   initMap() {
-    // console.log('地図初期化');
-    // (home_login)_data-map-home-xxx-value
-    // static values の値を取得 (this.userLatValue のようにアクセス)
+    // console.log('初期化します');
+    // static values の値を取得
     // 自身の住所
     const userLat = this.userLatValue || 0
     const userLng = this.userLngValue || 0
     const user_LatLng = { lat: userLat, lng: userLng }
     const userAddress = this.userAddressValue
-    const feeds = this.feedsValue
 
     // ⚠️ 座標が正常に取得できない場合
     if (isNaN(userLat) || isNaN(userLng) || (userLat === 0 && userLng === 0)) {
       console.warn("警告: 自身の座標が取得できません")
       return;
-    }
-
-    // 最新フィードの住所を判定
-    let latest_feed_address = null
-    if (feeds && feeds.length > 0) {
-      const feedLat = parseFloat(feeds[0].latitude)
-      const feedLng = parseFloat(feeds[0].longitude)
-      // 緯度経度が有効な数値（NaNでない）場合
-      if (!isNaN(feedLat) && !isNaN(feedLng)) {
-        latest_feed_address = { lat: feedLat, lng: feedLng }
-      }
     }
 
     // 右側: グローバル(Google が用意したスクリプト)
@@ -64,8 +86,7 @@ export default class extends Controller {
 
     // 地図の生成 中心位置を表示
     this.map = new Map(this.canvasTarget, {
-      // 最新フィード なければあなた自身の住所
-      center: latest_feed_address || user_LatLng,
+      center: this.getInitialCenter(), // 最新フィード、無ければ自分の住所
       zoom: 12,
       mapTypeControl: false, // 地図|写真
       streetViewControl: false, // ストリートビューマーク
@@ -245,6 +266,46 @@ export default class extends Controller {
     }
   }
 
+  // ★ 検索をクリアして初期位置へ戻す（API課金ゼロ）
+  clearSearch() {
+    // 1. 検索ボックスの文字を空にする
+    if (this.hasAutocompleteTarget) {
+      this.autocompleteTarget.value = ''
+    }
+    // 2. 連続検索・連続移動防止のメモをリセット
+    this.lastMovedLocation = null
+    this.lastSearchQuery = null
+
+    // 3. 既存の赤ピンを消す
+    this.removeSearchMarker()
+
+    // 4. 地図のカメラを初期位置（最新フィード or 自分の住所）へ戻す
+    if (!this.map) return
+
+    // 地図の読み込みが終わってから
+    this.map.panTo(this.getInitialCenter())
+    this.map.setZoom(12)
+  }
+
+  // 初期位置の中心座標を返すメソッド
+  getInitialCenter() {
+    // 自身の住所
+    const userLat = this.userLatValue || 0
+    const userLng = this.userLngValue || 0
+    const feeds = this.feedsValue
+
+    if (feeds && feeds.length > 0) {
+      const feedLat = parseFloat(feeds[0].latitude)
+      const feedLng = parseFloat(feeds[0].longitude)
+      // 緯度経度が有効な数値（NaNでない）場合、最新フィード
+      if (!isNaN(feedLat) && !isNaN(feedLng)) {
+        return { lat: feedLat, lng: feedLng }
+      }
+    }
+    // 無ければ自分の住所
+    return { lat: userLat, lng: userLng }
+  }
+
   // ★ 現在地へジャンプ（ブラウザ標準GPS機能のみ使用・API課金ゼロ）
   moveToCurrentLocation(event) {
     if (!navigator.geolocation) {
@@ -323,15 +384,23 @@ export default class extends Controller {
     this.map.panTo(location)
     this.map.setZoom(15)
 
-    // 4. 既存の検索ピンがあれば消してから新しく立てる
-    if (this.searchMarker) {
-      this.searchMarker.map = null
-    }
+    // 4. 既存のピンを消してから新しく立てる
+    this.removeSearchMarker()
     this.searchMarker = new google.maps.marker.AdvancedMarkerElement({
       map: this.map,
       position: location,
       title: title
     })
+  }
+
+  // 検索で立てた既存の赤いピンを片付けるメソッド
+  removeSearchMarker() {
+    if (this.searchMarker) {
+      // 「地図からピンを消す」
+      this.searchMarker.map = null
+      // 「ピンを入れている手元の箱を空っぽにする」
+      this.searchMarker = null
+    }
   }
 
   // 吹き出し表示 共通

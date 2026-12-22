@@ -107,7 +107,7 @@ rspech:
 # バージョン管理
 p:
 	git add .
-	git commit -m "（マイグレーションのみ）複合インデックス（reviews・notificationsに各2つずつ）を追加・重複した単一インデックス7つ棚卸し"
+	git commit -m "ホーム画面に検索[×]ボタンを追加・map_home_controllerのdisconnect実装・メソッド共通化"
 	git push origin map
 # ログ削除
 	docker-compose down

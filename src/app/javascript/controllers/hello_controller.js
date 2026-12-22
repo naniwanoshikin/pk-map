@@ -3,6 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
 
   static targets = [
+    // this: コントローラー全体の持ち物 / let(メソッドの中だけのメモ)の代わり
     // "helloWorld", // document.getElementById("hello_world")の代わり
     // this.helloWorldTarget としてこのファイルで使える
   ]
