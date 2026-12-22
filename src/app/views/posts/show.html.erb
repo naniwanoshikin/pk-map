@@ -61,7 +61,7 @@
           <%# Post(M) %>
           <div class=" mt-2">場所：<%= @post.munic %></div>
           <% if @post.spot_type.present? %>
-            <div class=" mt-2">タイプ：
+            <div class=" mt-2">
               <% @post.spot_type.each do |t| %>
                 <span class="badge bg-secondary me-1"><%= t %></span>
               <% end %>
@@ -72,9 +72,18 @@
           <% end %>
         </div>
 
-        <div class="mx-2">
+        <div class="d-flex align-items-center gap-3 mx-2">
+          <%# コピーボタン %>
+          <button type="button"
+                  class="btn btn-outline-secondary btn-sm"
+                  data-controller="clipboard"
+                  data-clipboard-content-value="<%= request.original_url %>"
+                  data-action="click->clipboard#copy"
+                  title="投稿URLをコピー">
+            <i class="fas fa-link"></i> URL
+          </button>
           <%# helper %>
-          <%= link_to post_share_url(@post), title: "Twitter", target: "_blank", rel: "noopener" do %>
+          <%= link_to post_share_url(@post), title: "Xでシェア", target: "_blank", rel: "noopener noreferrer" do %>
             <i class="fab fa-twitter fa-lg"></i>
           <% end %>
         </div>

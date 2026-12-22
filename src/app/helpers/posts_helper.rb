@@ -9,7 +9,7 @@ module PostsHelper
       url: request.original_url,
       via: 'power_of_shikin'
     }
-    "https://twitter.com/share?#{params.to_query}"
+    "https://x.com/share?#{params.to_query}"
   end
 
   # (posts/_post)
